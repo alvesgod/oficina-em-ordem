@@ -36,7 +36,7 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action, cla
 type ErrorStateProps = {
   title?: string;
   description?: string;
-  onRetry?: () => void;
+  onRetry?: (() => void) | undefined;
   className?: string;
 };
 

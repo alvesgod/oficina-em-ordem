@@ -100,7 +100,7 @@ function ToggleRow({ title, text, defaultChecked }: { title: string; text: strin
         <span className="block text-base font-medium text-foreground">{title}</span>
         <span className="block text-sm text-muted-foreground">{text}</span>
       </span>
-      <Switch defaultChecked={defaultChecked} className="mt-1" />
+      <Switch defaultChecked={defaultChecked ?? false} className="mt-1" />
     </label>
   );
 }
