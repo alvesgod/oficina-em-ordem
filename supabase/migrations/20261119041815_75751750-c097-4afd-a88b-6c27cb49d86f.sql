@@ -1,0 +1,1 @@
+ALTER FUNCTION public.service_order_access() SECURITY INVOKER;

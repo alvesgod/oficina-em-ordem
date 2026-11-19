@@ -46,7 +46,7 @@ describe.skipIf(!enabled)('PostgreSQL service order rules', () => {
   afterAll(async () => {
     if (!admin) return;
     for (const org of organizations) {
-      for (const table of ['service_orders', 'vehicles', 'customers', 'audit_logs', 'subscriptions', 'organization_members']) {
+      for (const table of ['service_order_items', 'service_orders', 'vehicles', 'customers', 'audit_logs', 'subscriptions', 'organization_members']) {
         const result = await admin.from(table).delete().eq('organization_id', org);
         if (result.error) throw result.error;
       }
@@ -132,5 +132,47 @@ describe.skipIf(!enabled)('PostgreSQL service order rules', () => {
     const removed = await f.client.from('service_orders').delete().eq('organization_id', f.organizationId).eq('number', 16);
     expect(removed.error).toBeNull();
     expect((await order(f)).number).toBe(17);
+  });
+
+  it('saves new customer, vehicle and categorized items atomically', async () => {
+    const f = fixture();
+    const result = await f.client.rpc('save_service_order', { payload: {
+      customer_id: null, vehicle_id: null, customer: { name: 'Cliente transacional', phone: '11987654321', document: '', email: '' },
+      vehicle: { plate: 'NEW1B23', make: 'Fiat', model: 'Uno', year: 2015, mileage: 50000 },
+      complaint: 'Ruído no motor', diagnosis: 'Troca de filtro', notes: 'Retirar à tarde', status: 'awaiting_approval', discount: 15,
+      items: [{ category: 'labor', description: 'Mão de obra', quantity: 2, unit_price: 80 }, { category: 'part', description: 'Filtro', quantity: 1, unit_price: 45 }],
+    } });
+    expect(result.error).toBeNull();
+    const row = await f.client.from('service_orders').select('*,service_order_items(*)').eq('id', result.data).single();
+    expect(row.data?.number).toBe(18);
+    expect(row.data?.customer_snapshot.name).toBe('Cliente transacional');
+    expect(row.data?.vehicle_snapshot.plate).toBe('NEW1B23');
+    expect(row.data?.service_order_items).toHaveLength(2);
+    expect(row.data?.discount).toBe(15);
+  });
+  it('rejects cross-organization order reads and writes through RPC', async () => {
+    const own = fixture(), other = fixture(1);
+    const hidden = await own.client.from('service_orders').select('id').eq('organization_id', other.organizationId);
+    expect(hidden.data).toEqual([]);
+    const rejected = await own.client.rpc('save_service_order', { payload: { customer_id: other.customerId, vehicle_id: other.vehicleId, complaint: '', diagnosis: '', notes: '', status: 'draft', discount: 0, items: [] } });
+    expect(rejected.error).not.toBeNull();
+  });
+  it('edits preserve snapshots, numbering and reject stale revisions', async () => {
+    const f = fixture();
+    const saved = await f.client.from('service_orders').select('*').eq('organization_id', f.organizationId).eq('number', 18).single();
+    const row = saved.data; expect(row).toBeTruthy();
+    if (!row) throw new Error('Missing order');
+    await f.client.from('customers').update({ name: 'Nome novo no CRM' }).eq('id', row.customer_id);
+    const data = { id: row.id, revision: row.revision, complaint: row.complaint, diagnosis: 'Diagnóstico atualizado', notes: '', status: 'approved', discount: 10, items: [{ category: 'service', description: 'Revisão completa', quantity: 1, unit_price: 250 }] };
+    const edit = await f.client.rpc('save_service_order', { payload: data });
+    expect(edit.error).toBeNull();
+    const readback = await f.client.from('service_orders').select('*,service_order_items(*)').eq('id', row.id).single();
+    expect(readback.data?.number).toBe(18);
+    expect(readback.data?.customer_snapshot.name).toBe('Cliente transacional');
+    expect(readback.data?.diagnosis).toBe('Diagnóstico atualizado');
+    expect(readback.data?.revision).toBe(row.revision + 1);
+    expect(readback.data?.service_order_items).toHaveLength(1);
+    const stale = await f.client.rpc('save_service_order', { payload: data });
+    expect(stale.error?.code).toBe('40001');
   });
 });
