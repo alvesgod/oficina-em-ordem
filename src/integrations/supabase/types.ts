@@ -282,6 +282,7 @@ export type Database = {
           document: string | null
           id: string
           legal_name: string | null
+          logo_data: string | null
           name: string
           phone: string | null
           service_order_last_number: number
@@ -295,6 +296,7 @@ export type Database = {
           document?: string | null
           id?: string
           legal_name?: string | null
+          logo_data?: string | null
           name: string
           phone?: string | null
           service_order_last_number?: number
@@ -308,6 +310,7 @@ export type Database = {
           document?: string | null
           id?: string
           legal_name?: string | null
+          logo_data?: string | null
           name?: string
           phone?: string | null
           service_order_last_number?: number
@@ -498,30 +501,36 @@ export type Database = {
       }
       service_order_items: {
         Row: {
+          category: string
           created_at: string
           description: string
           id: string
           organization_id: string
+          position: number
           quantity: number
           service_order_id: string
           unit_price: number
           updated_at: string
         }
         Insert: {
+          category?: string
           created_at?: string
           description: string
           id?: string
           organization_id: string
+          position?: number
           quantity: number
           service_order_id: string
           unit_price: number
           updated_at?: string
         }
         Update: {
+          category?: string
           created_at?: string
           description?: string
           id?: string
           organization_id?: string
+          position?: number
           quantity?: number
           service_order_id?: string
           unit_price?: number
@@ -546,37 +555,58 @@ export type Database = {
       }
       service_orders: {
         Row: {
+          change_history: Json
+          complaint: string
           created_at: string
           customer_id: string
+          customer_snapshot: Json
+          diagnosis: string
+          discount: number
           id: string
           notes: string | null
           number: number
           organization_id: string
+          revision: number
           status: string
           updated_at: string
           vehicle_id: string
+          vehicle_snapshot: Json
         }
         Insert: {
+          change_history?: Json
+          complaint?: string
           created_at?: string
           customer_id: string
+          customer_snapshot?: Json
+          diagnosis?: string
+          discount?: number
           id?: string
           notes?: string | null
           number: number
           organization_id: string
+          revision?: number
           status?: string
           updated_at?: string
           vehicle_id: string
+          vehicle_snapshot?: Json
         }
         Update: {
+          change_history?: Json
+          complaint?: string
           created_at?: string
           customer_id?: string
+          customer_snapshot?: Json
+          diagnosis?: string
+          discount?: number
           id?: string
           notes?: string | null
           number?: number
           organization_id?: string
+          revision?: number
           status?: string
           updated_at?: string
           vehicle_id?: string
+          vehicle_snapshot?: Json
         }
         Relationships: [
           {
@@ -747,6 +777,8 @@ export type Database = {
         Args: { allowed?: string[]; org: string }
         Returns: boolean
       }
+      save_service_order: { Args: { payload: Json }; Returns: string }
+      service_order_access: { Args: never; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
