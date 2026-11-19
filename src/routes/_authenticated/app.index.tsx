@@ -9,7 +9,7 @@ import { StatCard } from "@/components/system/stat-card";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/app/")({
+export const Route = createFileRoute("/_authenticated/app/")({
   head: () => pageHead("Painel", "Visão geral da oficina: ordens em andamento, faturamento e lembretes.", { noindex: true }),
   component: Painel,
 });

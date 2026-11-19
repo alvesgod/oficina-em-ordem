@@ -1,11 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { AuthLayout } from "@/components/layout/auth-layout";
 import { FormField } from "@/components/system/form-field";
 import { PasswordInput } from "@/components/system/password-input";
-import { notifyNotAvailableYet } from "@/components/system/pending";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -19,6 +20,9 @@ export const Route = createFileRoute("/cadastro")({
 });
 
 function Cadastro() {
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
   const { register, handleSubmit, control, formState } = useForm<SignupValues>({
     resolver: zodResolver(signupSchema),
     defaultValues: { phone: "" },
@@ -31,7 +35,13 @@ function Cadastro() {
       description="Cadastre-se e configure sua oficina em poucos minutos."
       footer={<>Já tem conta? <Link to="/entrar" className="font-semibold text-primary hover:underline">Entrar</Link></>}
     >
-      <form noValidate onSubmit={handleSubmit(() => notifyNotAvailableYet("O cadastro"))} className="space-y-5">
+      {message ? <p role="status" className="text-base text-foreground">{message}</p> : <form noValidate onSubmit={handleSubmit(async (values) => {
+        setError("");
+        const result = await supabase.auth.signUp({ email: values.email, password: values.password, options: { emailRedirectTo: `${window.location.origin}/entrar`, data: { name: values.name, shop_name: values.shopName, phone: values.phone.replace(/\D/g, ""), plan_code: "trial" } } });
+        if (result.error) { setError(result.error.code === "over_email_send_rate_limit" ? "O limite de envio de e-mails foi atingido. Aguarde alguns minutos e tente novamente." : "Não foi possível criar a conta. Confira os dados e tente novamente."); return; }
+        if (result.data.session) await navigate({ to: "/onboarding" });
+        else setMessage("Confira seu e-mail e confirme o cadastro para acessar sua oficina.");
+      })} className="space-y-5">
         <FormField label="Seu nome" error={errors.name?.message} required>
           <Input autoComplete="name" placeholder="Nome e sobrenome" {...register("name")} />
         </FormField>
@@ -83,8 +93,10 @@ function Cadastro() {
             </div>
           )}
         />
-        <Button type="submit" size="lg" className="w-full">Criar conta</Button>
-      </form>
+        <p className="text-sm text-muted-foreground">Plano de teste · 15 dias · Sem cobrança</p>
+        {error && <p role="alert" className="text-destructive">{error}</p>}
+        <Button type="submit" size="lg" className="w-full" loading={formState.isSubmitting}>Criar conta</Button>
+      </form>}
     </AuthLayout>
   );
 }

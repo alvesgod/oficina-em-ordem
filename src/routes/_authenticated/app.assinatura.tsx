@@ -9,8 +9,10 @@ import { EmptyState } from "@/components/system/states";
 import { PaymentBadge, type PaymentStatus } from "@/components/system/status-badge";
 import { formatBRL, formatDate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
+import { getOrganization } from "@/lib/organization.functions";
 
-export const Route = createFileRoute("/app/assinatura")({
+export const Route = createFileRoute("/_authenticated/app/assinatura")({
+  loader: () => getOrganization(),
   head: () => pageHead("Assinatura", "Plano contratado, forma de pagamento e faturas do sistema.", { noindex: true }),
   component: Assinatura,
 });
@@ -24,6 +26,7 @@ const invoiceColumns: Column<InvoiceRow>[] = [
 ];
 
 function Assinatura() {
+  const { subscription } = Route.useLoaderData();
   return (
     <div className="space-y-6">
       <PageHeader title="Assinatura" description="Seu plano, forma de pagamento e faturas." />
@@ -32,7 +35,7 @@ function Assinatura() {
       </Notice>
       <div className="grid gap-6 lg:grid-cols-2">
         <SectionCard title="Plano atual">
-          <EmptyState icon={CreditCard} title="Nenhuma assinatura ativa" description="Quando a contratação for liberada, seu plano e a próxima cobrança aparecerão aqui." className="border-0 py-6" />
+          {subscription ? <div className="space-y-2"><p className="text-lg font-semibold">{subscription.plans?.name ?? "Plano de teste"}</p><p className="text-muted-foreground">Teste: {formatDate(subscription.trial_start)} a {formatDate(subscription.trial_end)}</p><p className="text-sm text-muted-foreground">{new Date(subscription.trial_end) > new Date() ? "Período de teste em andamento" : "Período de teste encerrado"}</p></div> : <p className="text-muted-foreground">Sem permissão para consultar a assinatura.</p>}
         </SectionCard>
         <SectionCard title="Forma de pagamento">
           <EmptyState icon={CreditCard} title="Nenhuma forma de pagamento" description="Você poderá pagar por Pix, boleto ou cartão de crédito." className="border-0 py-6" />

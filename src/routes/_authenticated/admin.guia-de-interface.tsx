@@ -30,7 +30,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { formatBRL, formatCNPJ, formatCPF, formatDate, formatDateTime, formatPhone, formatPlate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/guia-de-interface")({
+export const Route = createFileRoute("/_authenticated/admin/guia-de-interface")({
   head: () => pageHead("Guia de interface", "Cores, tipografia e componentes do sistema.", { noindex: true }),
   component: Guia,
 });

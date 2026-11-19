@@ -6,6 +6,7 @@ import { Brand } from "@/components/system/brand";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { APP_NAME, APP_TAGLINE } from "@/config/app";
+import { useAccount } from "@/lib/auth-state";
 
 const links = [
   { to: "/", label: "Início" },
@@ -13,6 +14,7 @@ const links = [
 ] as const;
 
 export function PublicLayout({ children }: { children: ReactNode }) {
+  const user = useAccount();
   return (
     <div className="flex min-h-svh flex-col bg-background">
       <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
@@ -31,8 +33,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="ml-auto hidden items-center gap-2 md:flex">
-            <Button variant="ghost" asChild><Link to="/entrar">Entrar</Link></Button>
-            <Button asChild><Link to="/cadastro">Criar conta</Link></Button>
+            <Button variant="ghost" asChild><Link to={user ? "/app" : "/entrar"}>{user ? "Minha oficina" : "Entrar"}</Link></Button>
+            {!user && <Button asChild><Link to="/cadastro">Criar conta</Link></Button>}
           </div>
           <Sheet>
             <SheetTrigger asChild>
@@ -48,8 +50,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                 ))}
               </nav>
               <div className="mt-6 flex flex-col gap-2">
-                <Button variant="outline" asChild><Link to="/entrar">Entrar</Link></Button>
-                <Button asChild><Link to="/cadastro">Criar conta</Link></Button>
+                <Button variant="outline" asChild><Link to={user ? "/app" : "/entrar"}>{user ? "Minha oficina" : "Entrar"}</Link></Button>
+                {!user && <Button asChild><Link to="/cadastro">Criar conta</Link></Button>}
               </div>
             </SheetContent>
           </Sheet>

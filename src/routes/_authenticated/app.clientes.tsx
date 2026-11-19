@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { formatCNPJ, formatCPF, formatDate, formatPhone } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/app/clientes")({
+export const Route = createFileRoute("/_authenticated/app/clientes")({
   head: () => pageHead("Clientes", "Cadastro de clientes da oficina com contato e histórico.", { noindex: true }),
   component: Clientes,
 });

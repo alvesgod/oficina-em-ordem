@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { formatBRL, formatDate, formatPlate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/app/ordens-de-servico")({
+export const Route = createFileRoute("/_authenticated/app/ordens-de-servico")({
   head: () => pageHead("Ordens de serviço", "Orçamentos, aprovações e serviços em execução na oficina.", { noindex: true }),
   component: OrdensDeServico,
 });

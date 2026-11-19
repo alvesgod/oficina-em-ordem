@@ -17,9 +17,7 @@ export const REMINDER_TYPES = [
 ] as const;
 
 export const TEAM_ROLES = [
-  { value: "proprietario", label: "Proprietário", text: "Acesso total, incluindo assinatura" },
-  { value: "gerente", label: "Gerente", text: "Gestão da oficina e do financeiro" },
-  { value: "atendente", label: "Atendente", text: "Clientes, veículos e ordens de serviço" },
-  { value: "mecanico", label: "Mecânico", text: "Consulta e atualização das ordens atribuídas" },
-  { value: "financeiro", label: "Financeiro", text: "Lançamentos, contas e relatórios" },
+  { value: "owner", label: "Proprietário", text: "Responsável pela oficina" },
+  { value: "admin", label: "Administrador", text: "Gestão da oficina e do financeiro" },
+  { value: "staff", label: "Equipe", text: "Clientes, veículos e ordens de serviço" },
 ] as const;

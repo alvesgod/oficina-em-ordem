@@ -9,7 +9,7 @@ import { SubscriptionBadge, type SubscriptionStatus } from "@/components/system/
 import { formatDate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/oficinas")({
+export const Route = createFileRoute("/_authenticated/admin/oficinas")({
   head: () => pageHead("Superadmin — Oficinas", "Todas as oficinas cadastradas na plataforma.", { noindex: true }),
   component: AdminOficinas,
 });

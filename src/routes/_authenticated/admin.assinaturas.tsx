@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { formatBRL, formatDate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/assinaturas")({
+export const Route = createFileRoute("/_authenticated/admin/assinaturas")({
   head: () => pageHead("Superadmin — Assinaturas", "Assinaturas das oficinas, situação e próximas cobranças.", { noindex: true }),
   component: AdminAssinaturas,
 });

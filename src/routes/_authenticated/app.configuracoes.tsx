@@ -19,7 +19,7 @@ import { TEAM_ROLES } from "@/config/finance";
 import { formatCEP, formatDocument, formatPhone } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/app/configuracoes")({
+export const Route = createFileRoute("/_authenticated/app/configuracoes")({
   head: () => pageHead("Configurações", "Dados da oficina, equipe, preferências e notificações.", { noindex: true }),
   component: Configuracoes,
 });

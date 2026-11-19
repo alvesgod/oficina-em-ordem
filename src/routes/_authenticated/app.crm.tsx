@@ -17,7 +17,7 @@ import { REMINDER_TYPES } from "@/config/finance";
 import { formatDate, formatPlate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/app/crm")({
+export const Route = createFileRoute("/_authenticated/app/crm")({
   head: () => pageHead("CRM e lembretes", "Lembretes de manutenção e histórico de contato com clientes.", { noindex: true }),
   component: Crm,
 });

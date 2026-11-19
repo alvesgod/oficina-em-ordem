@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Place all private shop routes under the client-only `_authenticated` layout; preserve public paths so SSR never calls protected loaders without a bearer token.
+- Use authenticated server functions and resolve the single organization from membership, never from browser input; database RLS and composite foreign keys remain the final tenant boundary.
+- Provision signup atomically in an Auth lifecycle trigger with a fixed owner role and an allowlisted trial plan; never derive privileges from editable metadata.
+- Keep organization roles only in organization_members and deny platform-admin routes until a separate platform authorization model is specified.

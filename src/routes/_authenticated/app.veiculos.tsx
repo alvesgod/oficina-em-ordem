@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { formatPlate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/app/veiculos")({
+export const Route = createFileRoute("/_authenticated/app/veiculos")({
   head: () => pageHead("Veículos", "Veículos atendidos pela oficina, com placa, modelo e quilometragem.", { noindex: true }),
   component: Veiculos,
 });

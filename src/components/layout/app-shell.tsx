@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAccount } from "@/lib/auth-state";
 import { ArrowLeftRight, Bell, CircleUser, CreditCard, LogOut, Menu, Settings, ShieldCheck } from "lucide-react";
 
 import { Brand } from "@/components/system/brand";
@@ -109,7 +112,7 @@ function AppSidebar({ nav, area }: { nav: NavGroup[]; area: Area }) {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border">
+      {area === "admin" && <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip={area === "admin" ? "Voltar para a oficina" : "Área do superadmin"} className="h-10 text-sidebar-muted hover:text-sidebar-accent-foreground">
@@ -120,7 +123,7 @@ function AppSidebar({ nav, area }: { nav: NavGroup[]; area: Area }) {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-      </SidebarFooter>
+      </SidebarFooter>}
       <SidebarRail />
     </Sidebar>
   );
@@ -174,6 +177,9 @@ function NotificationsButton() {
 }
 
 function UserMenu({ area }: { area: Area }) {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const user = useAccount();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -183,7 +189,7 @@ function UserMenu({ area }: { area: Area }) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="text-sm">Minha conta</DropdownMenuLabel>
+        <DropdownMenuLabel className="truncate text-sm">{user?.user_metadata['name'] ?? "Minha conta"}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild className="h-10 cursor-pointer">
           <Link to="/app/configuracoes"><Settings />Configurações</Link>
@@ -191,16 +197,9 @@ function UserMenu({ area }: { area: Area }) {
         <DropdownMenuItem asChild className="h-10 cursor-pointer">
           <Link to="/app/assinatura"><CreditCard />Assinatura</Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className="h-10 cursor-pointer">
-          {area === "admin" ? (
-            <Link to="/app"><ArrowLeftRight />Voltar para a oficina</Link>
-          ) : (
-            <Link to="/admin"><ShieldCheck />Área do superadmin</Link>
-          )}
-        </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild className="h-10 cursor-pointer text-destructive focus:text-destructive">
-          <Link to="/entrar"><LogOut />Sair</Link>
+        <DropdownMenuItem onSelect={() => { void (async () => { await queryClient.cancelQueries(); queryClient.clear(); const result = await supabase.auth.signOut(); if (!result.error) await navigate({ to: "/auth", replace: true }); })(); }} className="h-10 cursor-pointer text-destructive focus:text-destructive">
+          <LogOut />Sair
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

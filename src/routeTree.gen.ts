@@ -10,41 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AppRouteImport } from './routes/app'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as EntrarRouteImport } from './routes/entrar'
-import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
 import { Route as RecursosRouteImport } from './routes/recursos'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminAssinaturasRouteImport } from './routes/admin.assinaturas'
-import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
-import { Route as AdminGuiaDeInterfaceRouteImport } from './routes/admin.guia-de-interface'
-import { Route as AdminOficinasRouteImport } from './routes/admin.oficinas'
-import { Route as AppIndexRouteImport } from './routes/app.index'
-import { Route as AppAssinaturaRouteImport } from './routes/app.assinatura'
-import { Route as AppClientesRouteImport } from './routes/app.clientes'
-import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
-import { Route as AppCrmRouteImport } from './routes/app.crm'
-import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
-import { Route as AppOrdensDeServicoRouteImport } from './routes/app.ordens-de-servico'
-import { Route as AppVeiculosRouteImport } from './routes/app.veiculos'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
+import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminAssinaturasRouteImport } from './routes/_authenticated/admin.assinaturas'
+import { Route as AuthenticatedAdminAuditoriaRouteImport } from './routes/_authenticated/admin.auditoria'
+import { Route as AuthenticatedAdminGuiaDeInterfaceRouteImport } from './routes/_authenticated/admin.guia-de-interface'
+import { Route as AuthenticatedAdminOficinasRouteImport } from './routes/_authenticated/admin.oficinas'
+import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
+import { Route as AuthenticatedAppAssinaturaRouteImport } from './routes/_authenticated/app.assinatura'
+import { Route as AuthenticatedAppClientesRouteImport } from './routes/_authenticated/app.clientes'
+import { Route as AuthenticatedAppConfiguracoesRouteImport } from './routes/_authenticated/app.configuracoes'
+import { Route as AuthenticatedAppCrmRouteImport } from './routes/_authenticated/app.crm'
+import { Route as AuthenticatedAppFinanceiroRouteImport } from './routes/_authenticated/app.financeiro'
+import { Route as AuthenticatedAppOrdensDeServicoRouteImport } from './routes/_authenticated/app.ordens-de-servico'
+import { Route as AuthenticatedAppVeiculosRouteImport } from './routes/_authenticated/app.veiculos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CadastroRoute = CadastroRouteImport.update({
@@ -55,11 +57,6 @@ const CadastroRoute = CadastroRouteImport.update({
 const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnboardingRoute = OnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
@@ -77,155 +74,194 @@ const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   path: '/redefinir-senha',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AdminAssinaturasRoute = AdminAssinaturasRouteImport.update({
-  id: '/assinaturas',
-  path: '/assinaturas',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAuditoriaRoute = AdminAuditoriaRouteImport.update({
-  id: '/auditoria',
-  path: '/auditoria',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminGuiaDeInterfaceRoute = AdminGuiaDeInterfaceRouteImport.update({
-  id: '/guia-de-interface',
-  path: '/guia-de-interface',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminOficinasRoute = AdminOficinasRouteImport.update({
-  id: '/oficinas',
-  path: '/oficinas',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AppIndexRoute = AppIndexRouteImport.update({
+const AuthenticatedAdminAssinaturasRoute =
+  AuthenticatedAdminAssinaturasRouteImport.update({
+    id: '/assinaturas',
+    path: '/assinaturas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAuditoriaRoute =
+  AuthenticatedAdminAuditoriaRouteImport.update({
+    id: '/auditoria',
+    path: '/auditoria',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminGuiaDeInterfaceRoute =
+  AuthenticatedAdminGuiaDeInterfaceRouteImport.update({
+    id: '/guia-de-interface',
+    path: '/guia-de-interface',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminOficinasRoute =
+  AuthenticatedAdminOficinasRouteImport.update({
+    id: '/oficinas',
+    path: '/oficinas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => AuthenticatedAppRoute,
 } as any)
-const AppAssinaturaRoute = AppAssinaturaRouteImport.update({
-  id: '/assinatura',
-  path: '/assinatura',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppClientesRoute = AppClientesRouteImport.update({
-  id: '/clientes',
-  path: '/clientes',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCrmRoute = AppCrmRouteImport.update({
+const AuthenticatedAppAssinaturaRoute =
+  AuthenticatedAppAssinaturaRouteImport.update({
+    id: '/assinatura',
+    path: '/assinatura',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppClientesRoute =
+  AuthenticatedAppClientesRouteImport.update({
+    id: '/clientes',
+    path: '/clientes',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppConfiguracoesRoute =
+  AuthenticatedAppConfiguracoesRouteImport.update({
+    id: '/configuracoes',
+    path: '/configuracoes',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppCrmRoute = AuthenticatedAppCrmRouteImport.update({
   id: '/crm',
   path: '/crm',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => AuthenticatedAppRoute,
 } as any)
-const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppOrdensDeServicoRoute = AppOrdensDeServicoRouteImport.update({
-  id: '/ordens-de-servico',
-  path: '/ordens-de-servico',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppVeiculosRoute = AppVeiculosRouteImport.update({
-  id: '/veiculos',
-  path: '/veiculos',
-  getParentRoute: () => AppRoute,
-} as any)
+const AuthenticatedAppFinanceiroRoute =
+  AuthenticatedAppFinanceiroRouteImport.update({
+    id: '/financeiro',
+    path: '/financeiro',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppOrdensDeServicoRoute =
+  AuthenticatedAppOrdensDeServicoRouteImport.update({
+    id: '/ordens-de-servico',
+    path: '/ordens-de-servico',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppVeiculosRoute =
+  AuthenticatedAppVeiculosRouteImport.update({
+    id: '/veiculos',
+    path: '/veiculos',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/app': typeof AppRouteWithChildren
+  '/auth': typeof AuthRoute
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
-  '/onboarding': typeof OnboardingRoute
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/recursos': typeof RecursosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
-  '/admin/assinaturas': typeof AdminAssinaturasRoute
-  '/admin/auditoria': typeof AdminAuditoriaRoute
-  '/admin/guia-de-interface': typeof AdminGuiaDeInterfaceRoute
-  '/admin/oficinas': typeof AdminOficinasRoute
-  '/app/assinatura': typeof AppAssinaturaRoute
-  '/app/clientes': typeof AppClientesRoute
-  '/app/configuracoes': typeof AppConfiguracoesRoute
-  '/app/crm': typeof AppCrmRoute
-  '/app/financeiro': typeof AppFinanceiroRoute
-  '/app/ordens-de-servico': typeof AppOrdensDeServicoRoute
-  '/app/veiculos': typeof AppVeiculosRoute
-  '/admin/': typeof AdminIndexRoute
-  '/app/': typeof AppIndexRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/app': typeof AuthenticatedAppRouteWithChildren
+  '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
+  '/admin/auditoria': typeof AuthenticatedAdminAuditoriaRoute
+  '/admin/guia-de-interface': typeof AuthenticatedAdminGuiaDeInterfaceRoute
+  '/admin/oficinas': typeof AuthenticatedAdminOficinasRoute
+  '/app/assinatura': typeof AuthenticatedAppAssinaturaRoute
+  '/app/clientes': typeof AuthenticatedAppClientesRoute
+  '/app/configuracoes': typeof AuthenticatedAppConfiguracoesRoute
+  '/app/crm': typeof AuthenticatedAppCrmRoute
+  '/app/financeiro': typeof AuthenticatedAppFinanceiroRoute
+  '/app/ordens-de-servico': typeof AuthenticatedAppOrdensDeServicoRoute
+  '/app/veiculos': typeof AuthenticatedAppVeiculosRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
-  '/onboarding': typeof OnboardingRoute
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/recursos': typeof RecursosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
-  '/admin/assinaturas': typeof AdminAssinaturasRoute
-  '/admin/auditoria': typeof AdminAuditoriaRoute
-  '/admin/guia-de-interface': typeof AdminGuiaDeInterfaceRoute
-  '/admin/oficinas': typeof AdminOficinasRoute
-  '/app/assinatura': typeof AppAssinaturaRoute
-  '/app/clientes': typeof AppClientesRoute
-  '/app/configuracoes': typeof AppConfiguracoesRoute
-  '/app/crm': typeof AppCrmRoute
-  '/app/financeiro': typeof AppFinanceiroRoute
-  '/app/ordens-de-servico': typeof AppOrdensDeServicoRoute
-  '/app/veiculos': typeof AppVeiculosRoute
-  '/admin': typeof AdminIndexRoute
-  '/app': typeof AppIndexRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
+  '/admin/auditoria': typeof AuthenticatedAdminAuditoriaRoute
+  '/admin/guia-de-interface': typeof AuthenticatedAdminGuiaDeInterfaceRoute
+  '/admin/oficinas': typeof AuthenticatedAdminOficinasRoute
+  '/app/assinatura': typeof AuthenticatedAppAssinaturaRoute
+  '/app/clientes': typeof AuthenticatedAppClientesRoute
+  '/app/configuracoes': typeof AuthenticatedAppConfiguracoesRoute
+  '/app/crm': typeof AuthenticatedAppCrmRoute
+  '/app/financeiro': typeof AuthenticatedAppFinanceiroRoute
+  '/app/ordens-de-servico': typeof AuthenticatedAppOrdensDeServicoRoute
+  '/app/veiculos': typeof AuthenticatedAppVeiculosRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/app': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/app': typeof AppRouteWithChildren
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
-  '/onboarding': typeof OnboardingRoute
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/recursos': typeof RecursosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
-  '/admin/assinaturas': typeof AdminAssinaturasRoute
-  '/admin/auditoria': typeof AdminAuditoriaRoute
-  '/admin/guia-de-interface': typeof AdminGuiaDeInterfaceRoute
-  '/admin/oficinas': typeof AdminOficinasRoute
-  '/app/assinatura': typeof AppAssinaturaRoute
-  '/app/clientes': typeof AppClientesRoute
-  '/app/configuracoes': typeof AppConfiguracoesRoute
-  '/app/crm': typeof AppCrmRoute
-  '/app/financeiro': typeof AppFinanceiroRoute
-  '/app/ordens-de-servico': typeof AppOrdensDeServicoRoute
-  '/app/veiculos': typeof AppVeiculosRoute
-  '/admin/': typeof AdminIndexRoute
-  '/app/': typeof AppIndexRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
+  '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
+  '/_authenticated/admin/auditoria': typeof AuthenticatedAdminAuditoriaRoute
+  '/_authenticated/admin/guia-de-interface': typeof AuthenticatedAdminGuiaDeInterfaceRoute
+  '/_authenticated/admin/oficinas': typeof AuthenticatedAdminOficinasRoute
+  '/_authenticated/app/assinatura': typeof AuthenticatedAppAssinaturaRoute
+  '/_authenticated/app/clientes': typeof AuthenticatedAppClientesRoute
+  '/_authenticated/app/configuracoes': typeof AuthenticatedAppConfiguracoesRoute
+  '/_authenticated/app/crm': typeof AuthenticatedAppCrmRoute
+  '/_authenticated/app/financeiro': typeof AuthenticatedAppFinanceiroRoute
+  '/_authenticated/app/ordens-de-servico': typeof AuthenticatedAppOrdensDeServicoRoute
+  '/_authenticated/app/veiculos': typeof AuthenticatedAppVeiculosRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
-    | '/app'
+    | '/auth'
     | '/cadastro'
     | '/entrar'
-    | '/onboarding'
     | '/recuperar-senha'
     | '/recursos'
     | '/redefinir-senha'
+    | '/reset-password'
+    | '/admin'
+    | '/app'
+    | '/onboarding'
     | '/admin/assinaturas'
     | '/admin/auditoria'
     | '/admin/guia-de-interface'
@@ -242,12 +278,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/cadastro'
     | '/entrar'
-    | '/onboarding'
     | '/recuperar-senha'
     | '/recursos'
     | '/redefinir-senha'
+    | '/reset-password'
+    | '/onboarding'
     | '/admin/assinaturas'
     | '/admin/auditoria'
     | '/admin/guia-de-interface'
@@ -264,39 +302,42 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/admin'
-    | '/app'
+    | '/_authenticated'
+    | '/auth'
     | '/cadastro'
     | '/entrar'
-    | '/onboarding'
     | '/recuperar-senha'
     | '/recursos'
     | '/redefinir-senha'
-    | '/admin/assinaturas'
-    | '/admin/auditoria'
-    | '/admin/guia-de-interface'
-    | '/admin/oficinas'
-    | '/app/assinatura'
-    | '/app/clientes'
-    | '/app/configuracoes'
-    | '/app/crm'
-    | '/app/financeiro'
-    | '/app/ordens-de-servico'
-    | '/app/veiculos'
-    | '/admin/'
-    | '/app/'
+    | '/reset-password'
+    | '/_authenticated/admin'
+    | '/_authenticated/app'
+    | '/_authenticated/onboarding'
+    | '/_authenticated/admin/assinaturas'
+    | '/_authenticated/admin/auditoria'
+    | '/_authenticated/admin/guia-de-interface'
+    | '/_authenticated/admin/oficinas'
+    | '/_authenticated/app/assinatura'
+    | '/_authenticated/app/clientes'
+    | '/_authenticated/app/configuracoes'
+    | '/_authenticated/app/crm'
+    | '/_authenticated/app/financeiro'
+    | '/_authenticated/app/ordens-de-servico'
+    | '/_authenticated/app/veiculos'
+    | '/_authenticated/admin/'
+    | '/_authenticated/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRouteWithChildren
-  AppRoute: typeof AppRouteWithChildren
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CadastroRoute: typeof CadastroRoute
   EntrarRoute: typeof EntrarRoute
-  OnboardingRoute: typeof OnboardingRoute
   RecuperarSenhaRoute: typeof RecuperarSenhaRoute
   RecursosRoute: typeof RecursosRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -308,18 +349,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cadastro': {
@@ -334,13 +375,6 @@ declare module '@tanstack/react-router' {
       path: '/entrar'
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onboarding': {
-      id: '/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recuperar-senha': {
@@ -364,152 +398,198 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RedefinirSenhaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app': {
+      id: '/_authenticated/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthenticatedAppRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/onboarding': {
+      id: '/_authenticated/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/admin/assinaturas': {
-      id: '/admin/assinaturas'
+    '/_authenticated/admin/assinaturas': {
+      id: '/_authenticated/admin/assinaturas'
       path: '/assinaturas'
       fullPath: '/admin/assinaturas'
-      preLoaderRoute: typeof AdminAssinaturasRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminAssinaturasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/admin/auditoria': {
-      id: '/admin/auditoria'
+    '/_authenticated/admin/auditoria': {
+      id: '/_authenticated/admin/auditoria'
       path: '/auditoria'
       fullPath: '/admin/auditoria'
-      preLoaderRoute: typeof AdminAuditoriaRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminAuditoriaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/admin/guia-de-interface': {
-      id: '/admin/guia-de-interface'
+    '/_authenticated/admin/guia-de-interface': {
+      id: '/_authenticated/admin/guia-de-interface'
       path: '/guia-de-interface'
       fullPath: '/admin/guia-de-interface'
-      preLoaderRoute: typeof AdminGuiaDeInterfaceRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminGuiaDeInterfaceRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/admin/oficinas': {
-      id: '/admin/oficinas'
+    '/_authenticated/admin/oficinas': {
+      id: '/_authenticated/admin/oficinas'
       path: '/oficinas'
       fullPath: '/admin/oficinas'
-      preLoaderRoute: typeof AdminOficinasRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminOficinasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/app/': {
-      id: '/app/'
+    '/_authenticated/app/': {
+      id: '/_authenticated/app/'
       path: '/'
       fullPath: '/app/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
-    '/app/assinatura': {
-      id: '/app/assinatura'
+    '/_authenticated/app/assinatura': {
+      id: '/_authenticated/app/assinatura'
       path: '/assinatura'
       fullPath: '/app/assinatura'
-      preLoaderRoute: typeof AppAssinaturaRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppAssinaturaRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
-    '/app/clientes': {
-      id: '/app/clientes'
+    '/_authenticated/app/clientes': {
+      id: '/_authenticated/app/clientes'
       path: '/clientes'
       fullPath: '/app/clientes'
-      preLoaderRoute: typeof AppClientesRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppClientesRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
-    '/app/configuracoes': {
-      id: '/app/configuracoes'
+    '/_authenticated/app/configuracoes': {
+      id: '/_authenticated/app/configuracoes'
       path: '/configuracoes'
       fullPath: '/app/configuracoes'
-      preLoaderRoute: typeof AppConfiguracoesRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppConfiguracoesRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
-    '/app/crm': {
-      id: '/app/crm'
+    '/_authenticated/app/crm': {
+      id: '/_authenticated/app/crm'
       path: '/crm'
       fullPath: '/app/crm'
-      preLoaderRoute: typeof AppCrmRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppCrmRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
-    '/app/financeiro': {
-      id: '/app/financeiro'
+    '/_authenticated/app/financeiro': {
+      id: '/_authenticated/app/financeiro'
       path: '/financeiro'
       fullPath: '/app/financeiro'
-      preLoaderRoute: typeof AppFinanceiroRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
-    '/app/ordens-de-servico': {
-      id: '/app/ordens-de-servico'
+    '/_authenticated/app/ordens-de-servico': {
+      id: '/_authenticated/app/ordens-de-servico'
       path: '/ordens-de-servico'
       fullPath: '/app/ordens-de-servico'
-      preLoaderRoute: typeof AppOrdensDeServicoRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppOrdensDeServicoRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
-    '/app/veiculos': {
-      id: '/app/veiculos'
+    '/_authenticated/app/veiculos': {
+      id: '/_authenticated/app/veiculos'
       path: '/veiculos'
       fullPath: '/app/veiculos'
-      preLoaderRoute: typeof AppVeiculosRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AuthenticatedAppVeiculosRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
   }
 }
 
-interface AdminRouteChildren {
-  AdminAssinaturasRoute: typeof AdminAssinaturasRoute
-  AdminAuditoriaRoute: typeof AdminAuditoriaRoute
-  AdminGuiaDeInterfaceRoute: typeof AdminGuiaDeInterfaceRoute
-  AdminOficinasRoute: typeof AdminOficinasRoute
-  AdminIndexRoute: typeof AdminIndexRoute
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAssinaturasRoute: typeof AuthenticatedAdminAssinaturasRoute
+  AuthenticatedAdminAuditoriaRoute: typeof AuthenticatedAdminAuditoriaRoute
+  AuthenticatedAdminGuiaDeInterfaceRoute: typeof AuthenticatedAdminGuiaDeInterfaceRoute
+  AuthenticatedAdminOficinasRoute: typeof AuthenticatedAdminOficinasRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminAssinaturasRoute: AdminAssinaturasRoute,
-  AdminAuditoriaRoute: AdminAuditoriaRoute,
-  AdminGuiaDeInterfaceRoute: AdminGuiaDeInterfaceRoute,
-  AdminOficinasRoute: AdminOficinasRoute,
-  AdminIndexRoute: AdminIndexRoute,
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAssinaturasRoute: AuthenticatedAdminAssinaturasRoute,
+  AuthenticatedAdminAuditoriaRoute: AuthenticatedAdminAuditoriaRoute,
+  AuthenticatedAdminGuiaDeInterfaceRoute:
+    AuthenticatedAdminGuiaDeInterfaceRoute,
+  AuthenticatedAdminOficinasRoute: AuthenticatedAdminOficinasRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
-interface AppRouteChildren {
-  AppAssinaturaRoute: typeof AppAssinaturaRoute
-  AppClientesRoute: typeof AppClientesRoute
-  AppConfiguracoesRoute: typeof AppConfiguracoesRoute
-  AppCrmRoute: typeof AppCrmRoute
-  AppFinanceiroRoute: typeof AppFinanceiroRoute
-  AppOrdensDeServicoRoute: typeof AppOrdensDeServicoRoute
-  AppVeiculosRoute: typeof AppVeiculosRoute
-  AppIndexRoute: typeof AppIndexRoute
+interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppAssinaturaRoute: typeof AuthenticatedAppAssinaturaRoute
+  AuthenticatedAppClientesRoute: typeof AuthenticatedAppClientesRoute
+  AuthenticatedAppConfiguracoesRoute: typeof AuthenticatedAppConfiguracoesRoute
+  AuthenticatedAppCrmRoute: typeof AuthenticatedAppCrmRoute
+  AuthenticatedAppFinanceiroRoute: typeof AuthenticatedAppFinanceiroRoute
+  AuthenticatedAppOrdensDeServicoRoute: typeof AuthenticatedAppOrdensDeServicoRoute
+  AuthenticatedAppVeiculosRoute: typeof AuthenticatedAppVeiculosRoute
+  AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppAssinaturaRoute: AppAssinaturaRoute,
-  AppClientesRoute: AppClientesRoute,
-  AppConfiguracoesRoute: AppConfiguracoesRoute,
-  AppCrmRoute: AppCrmRoute,
-  AppFinanceiroRoute: AppFinanceiroRoute,
-  AppOrdensDeServicoRoute: AppOrdensDeServicoRoute,
-  AppVeiculosRoute: AppVeiculosRoute,
-  AppIndexRoute: AppIndexRoute,
+const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppAssinaturaRoute: AuthenticatedAppAssinaturaRoute,
+  AuthenticatedAppClientesRoute: AuthenticatedAppClientesRoute,
+  AuthenticatedAppConfiguracoesRoute: AuthenticatedAppConfiguracoesRoute,
+  AuthenticatedAppCrmRoute: AuthenticatedAppCrmRoute,
+  AuthenticatedAppFinanceiroRoute: AuthenticatedAppFinanceiroRoute,
+  AuthenticatedAppOrdensDeServicoRoute: AuthenticatedAppOrdensDeServicoRoute,
+  AuthenticatedAppVeiculosRoute: AuthenticatedAppVeiculosRoute,
+  AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
 }
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const AuthenticatedAppRouteWithChildren =
+  AuthenticatedAppRoute._addFileChildren(AuthenticatedAppRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
+  AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
+  AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRouteWithChildren,
-  AppRoute: AppRouteWithChildren,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   CadastroRoute: CadastroRoute,
   EntrarRoute: EntrarRoute,
-  OnboardingRoute: OnboardingRoute,
   RecuperarSenhaRoute: RecuperarSenhaRoute,
   RecursosRoute: RecursosRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

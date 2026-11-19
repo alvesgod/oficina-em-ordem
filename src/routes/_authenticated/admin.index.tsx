@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/system/states";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/")({
+export const Route = createFileRoute("/_authenticated/admin/")({
   head: () => pageHead("Superadmin — Visão geral", "Indicadores da plataforma: oficinas, assinaturas e receita recorrente.", { noindex: true }),
   component: AdminHome,
 });

@@ -1,0 +1,1 @@
+CREATE POLICY webhook_events_block_users ON public.webhook_events FOR ALL TO authenticated USING(false) WITH CHECK(false); REVOKE ALL ON FUNCTION public.touch_updated_at() FROM PUBLIC;

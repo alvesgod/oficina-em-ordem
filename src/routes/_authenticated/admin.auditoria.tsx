@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/system/states";
 import { formatDateTime } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/admin/auditoria")({
+export const Route = createFileRoute("/_authenticated/admin/auditoria")({
   head: () => pageHead("Superadmin — Auditoria", "Registro de ações administrativas e financeiras da plataforma.", { noindex: true }),
   component: AdminAuditoria,
 });

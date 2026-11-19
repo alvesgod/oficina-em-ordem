@@ -17,7 +17,7 @@ import { PAYMENT_METHODS } from "@/config/finance";
 import { formatBRL, formatDate } from "@/lib/format";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/app/financeiro")({
+export const Route = createFileRoute("/_authenticated/app/financeiro")({
   head: () => pageHead("Financeiro", "Entradas, saídas, contas a pagar e a receber da oficina.", { noindex: true }),
   component: Financeiro,
 });
