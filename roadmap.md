@@ -5,5 +5,5 @@
 - [ ] Verify delivered confirmation and recovery links end-to-end: blocked by external email sending limits and unavailable authorized recovery-link test.
 
 # Service order database corrections
-- [ ] Inspect and migrate atomic per-organization numbering and standardized statuses without changing the interface.
-- [ ] Validate sequential/concurrent numbering, client tampering, statuses and record preservation; document results.
+- [x] Inspect and migrate atomic per-organization numbering and standardized statuses without changing the interface.
+- [x] Validate sequential/concurrent numbering, client tampering, statuses and record preservation; document results in SERVICE_ORDER_DATABASE.md.

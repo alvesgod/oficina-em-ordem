@@ -284,6 +284,7 @@ export type Database = {
           legal_name: string | null
           name: string
           phone: string | null
+          service_order_last_number: number
           services: string[]
           setup_completed: boolean
           updated_at: string
@@ -296,6 +297,7 @@ export type Database = {
           legal_name?: string | null
           name: string
           phone?: string | null
+          service_order_last_number?: number
           services?: string[]
           setup_completed?: boolean
           updated_at?: string
@@ -308,6 +310,7 @@ export type Database = {
           legal_name?: string | null
           name?: string
           phone?: string | null
+          service_order_last_number?: number
           services?: string[]
           setup_completed?: boolean
           updated_at?: string

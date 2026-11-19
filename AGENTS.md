@@ -34,3 +34,4 @@ use the editor.
 - Use authenticated server functions and resolve the single organization from membership, never from browser input; database RLS and composite foreign keys remain the final tenant boundary.
 - Provision signup atomically in an Auth lifecycle trigger with a fixed owner role and an allowlisted trial plan; never derive privileges from editable metadata.
 - Keep organization roles only in organization_members and deny platform-admin routes until a separate platform authorization model is specified.
+- Generate service order numbers only through the PostgreSQL trigger and protected organization counter; row locking makes tenant numbering transactional, and numbers/tenant assignments are immutable.
