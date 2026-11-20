@@ -13,3 +13,12 @@
 - [ ] Implement authenticated listing, creation, editing, details, status changes and plan-gated date filters/audit.
 - [ ] Generate Portuguese PDF and manual WhatsApp/file sharing with logo and shop details.
 - [ ] Verify authenticated create/edit, calculations, statuses, tenant isolation, PDF and sharing on desktop/mobile in both themes.
+
+# User-testing improvements
+- [ ] Connect Professional customer/vehicle lists and deduplicate order entries.
+- [ ] Replace empty dashboard indicators with real counts and separate received amounts.
+- [ ] Implement custom reminders, appointments, calendar/list and one-day in-app notifications.
+- [ ] Add Professional-only private parts costs and profitability.
+- [ ] Improve PDF pagination and currency editing.
+- [ ] Prepare confirmation email and report external email configuration.
+- [ ] Validate using temporary accounts and document remaining blockers.
