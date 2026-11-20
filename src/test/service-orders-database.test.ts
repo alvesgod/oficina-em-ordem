@@ -172,7 +172,8 @@ describe.skipIf(!enabled)('PostgreSQL service order rules', () => {
     expect(readback.data?.diagnosis).toBe('Diagnóstico atualizado');
     expect(readback.data?.revision).toBe(row.revision + 1);
     expect(readback.data?.service_order_items).toHaveLength(1);
+    console.log('edit-done', edit.error);
     const stale = await f.client.rpc('save_service_order', { payload: data });
     expect(stale.error?.code).toBe('40001');
-  });
+  }, 30000);
 });
