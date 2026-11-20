@@ -68,7 +68,7 @@ export const saveOrder = createServerFn({ method: 'POST' }).middleware([requireS
   await membership(context.supabase, context.userId);
   const result = await context.supabase.rpc('save_service_order', { payload: JSON.parse(JSON.stringify(data)) });
   if (result.error) {
-    if (result.error.code === '40001') throw new Error('Esta ordem foi alterada por outra pessoa. Atualize a página antes de salvar.');
+    if (result.error.code === 'PT409') throw new Error('Esta ordem foi alterada por outra pessoa. Atualize a página antes de salvar.');
     if (result.error.code === '23505') throw new Error('Cliente ou placa já cadastrados. Selecione o cadastro existente.');
     throw new Error('Não foi possível salvar a ordem. Confira os dados e tente novamente.');
   }
