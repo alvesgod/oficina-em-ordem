@@ -46,5 +46,10 @@
       "oficina-grande-ig": "2026-12-03 20:30 BRT"
     },
     "tiktok": "manual (sem API ainda)"
+  },
+  "links": {
+    "site": "https://oficinaemordem.lovable.app",
+    "bio_instagram": "https://oficinaemordem.lovable.app/?utm_source=instagram&utm_medium=bio",
+    "bio_tiktok": "https://oficinaemordem.lovable.app/?utm_source=tiktok&utm_medium=bio"
   }
 }
