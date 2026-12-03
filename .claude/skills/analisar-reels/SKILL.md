@@ -52,4 +52,5 @@ Rode a análise. Nota <75 ou qualquer falha nos critérios 1, 3 ou 9 → corrigi
 - Concorrentes (Garage App, Motex, omnia, WorkMotor…): dor do papel + teste grátis + CTA WhatsApp. Ninguém mostra o PDF que o cliente recebe nem o preço.
 - Nosso reel 1 (papel-para-pdf v2, 3D): 23 s, 173 palavras/min, −14 LUFS, 6,1 mudanças/10 s, mas 6,1 s parado no trecho do celular (critério 4).
 - Nosso reel 2 (4-dinheiros, motion graphics): 28,5 s, 174 palavras/min, −14 LUFS, 3,5 mudanças/10 s, 6 s parado na lista final.
-- Regra derivada: em todo reel novo, quebrar qualquer trecho >4 s com zoom, troca de ângulo ou elemento novo entrando.
+- Mercado (109 anúncios para mecânicos, Biblioteca Meta 03/12/2026): mediana 55 s, **8,7 mudanças visuais/10 s**, 84% em 9:16, 58 no ar há >90 dias. Ganchos que mais duram: chamado direto ao público em faixa fixa, cena do amanhã, objeto do balcão, “Como NÃO fazer…”. Detalhes: marketing/copy/top10-concorrentes/.
+- Regra derivada: em todo reel novo, quebrar qualquer trecho >4 s e mirar ≥8 mudanças visuais/10 s (o mercado está nesse ritmo).

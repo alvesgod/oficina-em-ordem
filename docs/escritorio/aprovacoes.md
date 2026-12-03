@@ -2,3 +2,14 @@
 
 | Data | Peça | Versão | Decisão | Nota | Motivo |
 |---|---|---|---|---|---|
+| 03/12 | top10 #1 Como NÃO mandar orçamento | v1 | APROVADO | 88 | card final: "a partir de R$ 49,90/mês no plano anual" |
+| 03/12 | top10 #3 Oficina pequena, orçamento grande | v1 | APROVADO | 87 | segurar 1 s de pausa para chegar a 20 s |
+| 03/12 | top10 #2 Atenção mecânico | v1 | VOLTAR | 70 | gancho 8 palavras; assinatura é linha em branco, não assinatura pelo app |
+| 03/12 | top10 #4 Amanhã… | v1 | VOLTAR | 73 | gancho 8 palavras, frase do concorrente, CTA sem prazo |
+| 03/12 | top10 #5 Orçamento esquecido | v1 | VOLTAR | 42 | prometia lista e "um toque" que o app não tem |
+| 03/12 | top10 #6 Desafio | v1 | VOLTAR | 64 | soava garantia de resultado; dois prazos |
+| 03/12 | top10 #7 Bloquinho | v1 | VOLTAR | 76 | curto; "direto pro WhatsApp" exagerado |
+| 03/12 | top10 #8 Close de mãos | v1 | VOLTAR | 56 | prometia mais aprovação; curto |
+| 03/12 | top10 #9 POV | v1 | VOLTAR | 58 | "nem pechincha" = promessa |
+| 03/12 | top10 #10 Lista de públicos | v1 | VOLTAR | 55 | gancho 11 palavras, quase igual ao concorrente |
+| 03/12 | top10 #2,#4–#10 | v2 | PENDENTE | – | correções aplicadas; revisão rodada 2 no pacote da manhã |
