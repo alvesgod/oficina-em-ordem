@@ -20,5 +20,5 @@ Aquele bloquinho de orçamento aí no balcão? Pode aposentar. 📄➡️📱 Te
 **Instagram (oficina-grande-ig.mp4) — 19h30**
 Seu cliente não vê o tamanho da sua oficina. Ele vê o orçamento que você manda.
 Logo, dados da oficina, peças, mão de obra, validade e garantia. Tudo num PDF. ✅
-🔧 Quinze dias grátis, sem cartão. Link na bio.
+🔧 15 dias grátis, sem cartão. Link na bio.
 #oficinamecanica #mecanico #oficinapequena #orcamento #mecanicoautomotivo #autocenter

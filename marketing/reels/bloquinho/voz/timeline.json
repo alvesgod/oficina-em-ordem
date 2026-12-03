@@ -5,26 +5,26 @@
    "text": "Aquele bloquinho de orçamento aí no balcão?",
    "speed": 0.88,
    "pause": 0.25,
-   "file": "voz/00.wav",
+   "file": "bloquinho/voz/00.wav",
    "start": 0.35,
-   "end": 2.637
+   "end": 2.684
   },
   {
    "id": "virada",
    "text": "Pode aposentar.",
    "speed": 0.85,
    "pause": 0.3,
-   "file": "voz/01.wav",
-   "start": 2.887,
-   "end": 4.025
+   "file": "bloquinho/voz/01.wav",
+   "start": 2.934,
+   "end": 4.083
   },
   {
    "id": "corpo",
-   "text": "Agora o orçamento sai do celular, em PDF, com a tua logo, e você manda no WhatsApp do cliente.",
+   "text": "Agora o orçamento sai do celular, em PDF, com a sua logo, e você manda no WhatsApp do cliente.",
    "speed": 0.9,
    "pause": 0.2,
-   "file": "voz/02.wav",
-   "start": 4.325,
+   "file": "bloquinho/voz/02.wav",
+   "start": 4.383,
    "end": 9.666
   },
   {
@@ -32,18 +32,18 @@
    "text": "Peça, mão de obra, total, validade e garantia. Tudo certinho.",
    "speed": 0.92,
    "pause": 0.25,
-   "file": "voz/03.wav",
+   "file": "bloquinho/voz/03.wav",
    "start": 9.866,
-   "end": 14.126
+   "end": 14.161
   },
   {
    "id": "cta",
    "text": "Teste grátis por quinze dias. Link no perfil!",
    "speed": 0.9,
-   "file": "voz/04.wav",
-   "start": 14.376,
-   "end": 17.755
+   "file": "bloquinho/voz/04.wav",
+   "start": 14.411,
+   "end": 17.662
   }
  ],
- "duration": 20.53
+ "duration": 20.44
 }

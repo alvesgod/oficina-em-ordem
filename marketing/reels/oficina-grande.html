@@ -30,6 +30,7 @@
 </head>
 <body>
 <div id="bg"></div>
+<div id="floor" style="position:absolute;left:0;right:0;top:1262px;bottom:0;background:linear-gradient(#0e2c52,#07172c 40%);border-top:8px solid #F7931E;opacity:0"></div>
 <div class="abs big" id="w1">Oficina <b>pequena,</b></div>
 <div class="abs big" id="w2">orçamento de<b>oficina grande</b></div>
 <div class="abs" id="cli"><i>👀</i><span>O cliente não vê o <s>tamanho</s> da oficina.</span></div>
@@ -71,7 +72,7 @@ const tTudo = Wd('prova', /Tudo/);
 const W = 1080, Hh = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setSize(W, Hh); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.domElement.id = 'gl'; document.body.insertBefore(renderer.domElement, $('w1'));
+renderer.domElement.id = 'gl'; document.body.insertBefore(renderer.domElement, $('floor'));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, W / Hh, 0.1, 100);
 scene.add(new THREE.AmbientLight(0xffffff, 1.2));
@@ -122,9 +123,10 @@ window.renderFrame = (t) => {
   const phOn = t >= tGrande && t < F.start;
   phone.visible = phOn;
   const inGarage = t >= C1.start && t < C2.start;
-  phone.scale.setScalar(phOn ? (inGarage ? .35 : grow * .78) : 0);
+  $('floor').style.opacity = phOn && !inGarage && t > H.end ? 1 : 0; $('floor').style.background = k % 2 ? 'linear-gradient(#0e2c52,#07172c 40%)' : 'linear-gradient(#1b4f8c,#0b2242 45%)';
+  phone.scale.setScalar(phOn ? (inGarage ? .35 : grow * .62) : 0);
   const inHook = t < H.end + .25;
-  phone.position.set(inGarage ? 1.6 : 0, inGarage ? -.9 : inHook ? -1.3 : -.1 + Math.sin(t * 1.2) * .05, inGarage ? .5 : 0);
+  phone.position.set(inGarage ? 1.6 : 0, inGarage ? -.9 : inHook ? -1.3 : .38 + Math.sin(t * 1.2) * .05, inGarage ? .5 : 0);
   const spin = t >= tTudo ? ease((t - tTudo) / 1.1) * Math.PI * 2 : 0;
   phone.rotation.set(-.08, (1 - clamp(grow)) * 2.5 - .18 + Math.sin(t * .7) * .1 + spin, .03);
   // recorte do PDF na tela
@@ -147,7 +149,7 @@ window.renderFrame = (t) => {
   if (cl) { let wi = cl.ws.findLastIndex(w => t >= w.a); if (wi < 0) wi = 0; const c0 = Math.floor(wi / 4) * 4; ch = { key: cl.l.id + c0, ws: cl.ws.slice(c0, c0 + 4), end: cl.ws[c0 + 4] ? cl.ws[c0 + 4].a : cl.l.end }; }
   const key = ch ? ch.key : ''; if (key !== cap.dataset.k) { cap.innerHTML = ch ? ch.ws.map(w => `<span>${w.w}</span>`).join(' ') : ''; cap.dataset.k = key; }
   cap.style.display = ch ? 'block' : 'none';
-  if (ch) ch.ws.forEach((w, i) => { const s = cap.children[i]; s.style.opacity = clamp((t - w.a) / .08); s.style.transform = `scale(${.6 + .4 * back((t - w.a) / .15)})`; s.classList.toggle('on', t >= w.a && t < (ch.ws[i + 1] ? ch.ws[i + 1].a : ch.end)); }); }
+  if (ch) ch.ws.forEach((w, i) => { const s = cap.children[i]; s.style.opacity = 1; s.style.transform = `scale(${1 + .12 * pulse(t, w.a, .18)})`; s.classList.toggle('on', t >= w.a && t < (ch.ws[i + 1] ? ch.ws[i + 1].a : ch.end)); }); }
 
 };
 window.ready = true;

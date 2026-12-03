@@ -8,7 +8,7 @@
   #bg { position: absolute; inset: 0; }
   #stage { position: absolute; inset: 0; transform-origin: 50% 45%; }
   .abs { position: absolute; }
-  #top { left: 0; right: 0; top: 170px; text-align: center; font-weight: 900; font-size: 118px; letter-spacing: -4px; line-height: .95; text-transform: uppercase; opacity: 0; padding: 0 40px; }
+  #top { left: 0; right: 0; top: 310px; text-align: center; font-weight: 900; font-size: 118px; letter-spacing: -4px; line-height: .95; text-transform: uppercase; opacity: 0; padding: 0 40px; }
   #top .o { color: #F7931E; }
   /* balcão + bloquinho */
   #counter { left: -40px; right: -40px; top: 1290px; height: 700px; background: linear-gradient(#8b5a2b, #5e3a1a); border-top: 18px solid #a86b33; opacity: 0; }
@@ -19,14 +19,14 @@
   #pad .smudge { position: absolute; width: 180px; height: 120px; border-radius: 50%; background: rgba(60,40,20,.28); right: 60px; bottom: 120px; }
   #stamp { left: 120px; top: 880px; border: 20px solid #ff3b2f; color: #ff3b2f; font-weight: 900; font-size: 128px; padding: 10px 40px; border-radius: 30px; opacity: 0; background: rgba(255,255,255,.1); white-space: nowrap; }
   /* celular */
-  #phone { left: 200px; top: 540px; width: 680px; height: 1180px; border-radius: 80px; background: #111; padding: 22px; box-shadow: 0 50px 100px rgba(0,0,0,.55); opacity: 0; }
+  #phone { left: 200px; top: 590px; transform-origin: 50% 0; width: 680px; height: 1180px; border-radius: 80px; background: #111; padding: 22px; box-shadow: 0 50px 100px rgba(0,0,0,.55); opacity: 0; }
   #scr { width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #fff; position: relative; }
   #scr img { width: 100%; position: absolute; left: 0; top: 0; }
   .chip { background: #F7931E; color: #fff; font-weight: 900; font-size: 82px; padding: 14px 44px; border-radius: 999px; letter-spacing: -2px; opacity: 0; white-space: nowrap; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
-  #wa { right: 40px; top: 1180px; background: #DCF8C6; color: #111; border-radius: 34px 34px 8px 34px; padding: 26px 34px; font: 700 44px Inter, sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.45); opacity: 0; display: flex; gap: 18px; align-items: center; }
+  #wa { right: 40px; top: 1100px; background: #DCF8C6; color: #111; border-radius: 34px 34px 8px 34px; padding: 26px 34px; font: 700 44px Inter, sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.45); opacity: 0; display: flex; gap: 18px; align-items: center; }
   #wa b { background: #e74c3c; color: #fff; font-size: 28px; padding: 8px 12px; border-radius: 8px; }
   /* zooms do PDF */
-  #zoom { inset: 0; overflow: hidden; opacity: 0; background: #fff; }
+  #zoom { left: 0; right: 0; top: 0; height: 1230px; overflow: hidden; opacity: 0; background: #fff; border-radius: 0 0 50px 50px; }
   #zoom img { position: absolute; left: 0; top: 0; width: 1075px; transform-origin: 0 0; }
   #hl { position: absolute; border: 12px solid #F7931E; border-radius: 26px; box-shadow: 0 0 0 4000px rgba(7,23,44,.5); }
   #lbl { position: absolute; left: 40px; right: 40px; top: 330px; text-align: center; }
@@ -54,9 +54,9 @@
   <div class="abs" id="stamp">APOSENTADO</div>
   <div class="abs" id="top"></div>
   <div class="abs" id="phone"><div id="scr"><img id="ph" src="../assets/pdf-1.png" alt=""></div></div>
-  <div class="abs chip" id="ch1" style="left:40px;top:250px">NO CELULAR</div>
-  <div class="abs chip" id="ch2" style="right:40px;top:250px">EM PDF</div>
-  <div class="abs chip" id="ch3" style="left:220px;top:390px">COM A TUA LOGO</div>
+  <div class="abs chip" id="ch1" style="left:40px;top:320px">NO CELULAR</div>
+  <div class="abs chip" id="ch2" style="right:40px;top:320px">EM PDF</div>
+  <div class="abs chip" id="ch3" style="left:190px;top:450px">COM A SUA LOGO</div>
   <div class="abs" id="wa"><b>PDF</b>orcamento-128.pdf ✓✓</div>
   <div class="abs" id="zoom"><img id="pg1" src="../assets/pdf-1.png" alt=""><img id="pg2" src="../assets/pdf-2.png" alt=""><div id="hl"></div><div id="lbl"><span id="lbltxt"></span></div></div>
   <div class="abs" id="okall">TUDO<br><span>CERTINHO ✓</span></div>
@@ -109,7 +109,7 @@ window.renderFrame = (t) => {
 
   // celular com o PDF + chips
   const pOn = t >= C.start && t < zooms[0][0];
-  vis($('phone'), pOn ? 1 : 0, `translateY(${(1 - pop(t, C.start, .35)) * 1000}px) rotate(${t < tWa ? 2 : -3}deg) translateX(${t >= tWa ? -80 : 0}px)`);
+  vis($('phone'), pOn ? 1 : 0, `translateY(${(1 - pop(t, C.start, .35)) * 1000}px) rotate(${t < tWa ? 2 : -3}deg) translateX(${t >= tWa ? -80 : 0}px) scale(.6)`);
   $('ph').style.transform = `translateY(${-clamp((t - tPdf) / 3) * 500}px)`;
   [['ch1', tCel], ['ch2', tPdf], ['ch3', tLogo]].forEach(([id, a], i) => vis($(id), pOn && t >= a ? 1 : 0, `rotate(${i % 2 ? 5 : -5}deg) scale(${pop(t, a, .22)})`));
   vis($('wa'), pOn && t >= tWa ? 1 : 0, `scale(${pop(t, tWa, .3)})`);
@@ -122,8 +122,8 @@ window.renderFrame = (t) => {
     const [a, pg, x, y, w, h, lab] = zooms[zi];
     const s = Math.min(900 / w, 2.6) * (1 + .06 * clamp((t - a) / .5));
     $('pg1').style.display = pg === 1 ? 'block' : 'none'; $('pg2').style.display = pg === 2 ? 'block' : 'none';
-    (pg === 1 ? $('pg1') : $('pg2')).style.transform = `translate(${540 - (x + w / 2) * s}px, ${1000 - (y + h / 2) * s}px) scale(${s})`;
-    const hl = $('hl'); hl.style.left = 540 - w * s / 2 - 20 + 'px'; hl.style.top = 1000 - h * s / 2 - 20 + 'px'; hl.style.width = w * s + 40 + 'px'; hl.style.height = h * s + 40 + 'px';
+    (pg === 1 ? $('pg1') : $('pg2')).style.transform = `translate(${540 - (x + w / 2) * s}px, ${740 - (y + h / 2) * s}px) scale(${s})`;
+    const hl = $('hl'); hl.style.left = 540 - w * s / 2 - 20 + 'px'; hl.style.top = 740 - h * s / 2 - 20 + 'px'; hl.style.width = w * s + 40 + 'px'; hl.style.height = h * s + 40 + 'px';
     $('lbltxt').textContent = lab; $('lbl').style.transform = `scale(${pop(t, a, .2)})`;
   }
   vis($('okall'), t >= tOk && t < F.start - .05 ? 1 : 0, `scale(${2 - pop(t, tOk, .25)})`);
@@ -136,7 +136,7 @@ window.renderFrame = (t) => {
   if (cl) { let wi = cl.ws.findLastIndex(w => t >= w.a); if (wi < 0) wi = 0; const c0 = Math.floor(wi / 4) * 4; ch = { key: cl.l.id + c0, ws: cl.ws.slice(c0, c0 + 4), end: cl.ws[c0 + 4] ? cl.ws[c0 + 4].a : cl.l.end }; }
   const key = ch ? ch.key : ''; if (key !== cap.dataset.k) { cap.innerHTML = ch ? ch.ws.map(w => `<span>${w.w}</span>`).join(' ') : ''; cap.dataset.k = key; }
   cap.style.display = ch ? 'block' : 'none';
-  if (ch) ch.ws.forEach((w, i) => { const s = cap.children[i]; s.style.opacity = clamp((t - w.a) / .08); s.style.transform = `scale(${.6 + .4 * back((t - w.a) / .15)})`; s.classList.toggle('on', t >= w.a && t < (ch.ws[i + 1] ? ch.ws[i + 1].a : ch.end)); }); }
+  if (ch) ch.ws.forEach((w, i) => { const s = cap.children[i]; s.style.opacity = 1; s.style.transform = `scale(${1 + .12 * pulse(t, w.a, .18)})`; s.classList.toggle('on', t >= w.a && t < (ch.ws[i + 1] ? ch.ws[i + 1].a : ch.end)); }); }
 
 };
 window.ready = true;

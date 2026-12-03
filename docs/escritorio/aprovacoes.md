@@ -18,3 +18,5 @@
 | 03/12 | top10 #6 Teste de 15 dias | v2 | VOLTAR | – | contador 1→15 e título → v3 feita |
 | 03/12 | vídeos pacote 03/12 (4) | v1 | VOLTAR | 81–86 | legendas nas zonas da interface, faltou "total", PDF tarde, ritmo |
 | 03/12 | legendas.md pacote 03/12 | v1 | APROVADO | 88 | ajustes opcionais aplicados ("sem cartão", CTA TikTok) |
+| 03/12 | vídeos pacote 03/12 (4) | v2 | VOLTAR | 72–84 | carimbo/gancho no topo, PDF em 42%, legenda sobre PDF/total, "tua"≠"sua" → v3 feita |
+| 03/12 | legendas.md pacote 03/12 | v2 | APROVADO | 88 | "Quinze" → "15" aplicado |

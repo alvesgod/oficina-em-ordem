@@ -1,17 +1,17 @@
 {
  "arquivo": "bloquinho-tt.mp4",
- "duracao_s": 20.53,
+ "duracao_s": 20.43,
  "resolucao": "1080x1920",
  "vertical_9x16": true,
- "cortes": 9,
- "primeiro_corte_s": 2.23,
- "cortes_por_10s": 4.4,
- "maior_trecho_sem_corte_s": 3.7,
+ "cortes": 7,
+ "primeiro_corte_s": 2.27,
+ "cortes_por_10s": 3.4,
+ "maior_trecho_sem_corte_s": 5.47,
  "tem_audio": true,
  "mudancas_visuais": 17,
  "mudancas_por_10s": 8.3,
  "maior_trecho_parado_s": 3.75,
- "volume_LUFS": -13.6,
+ "volume_LUFS": -13.8,
  "silencio_inicial_s": 0,
  "fala": [
   {
@@ -19,15 +19,15 @@
    "texto": "Aquele bloquinho de orçamento aí no balcão pode aposentar."
   },
   {
-   "t": 4.1,
-   "texto": "Agora o orçamento sai do celular em PDF com o atual logo e você manda no WhatsApp do cliente."
+   "t": 4.2,
+   "texto": "Agora o orçamento sai do celular em PDF com a sua logo e você manda no WhatsApp do cliente."
   },
   {
-   "t": 10.0,
-   "texto": "Essa mão de obra total validade e garantia."
+   "t": 9.9,
+   "texto": "Essa não de obra total validade e garantia."
   },
   {
-   "t": 13.0,
+   "t": 13.1,
    "texto": "Tudo certinho."
   },
   {
@@ -40,5 +40,5 @@
   }
  ],
  "primeira_palavra_s": 0.0,
- "palavras_por_min": 158
+ "palavras_por_min": 159
 }
