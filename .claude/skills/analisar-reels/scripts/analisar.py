@@ -32,6 +32,8 @@ if has_audio:
         from faster_whisper import WhisperModel
         pcm = subprocess.run(["ffmpeg", "-i", vid, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
         audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+        lim = float(os.environ.get('ANALISE_MAX_S', 0) or 0)
+        if lim: audio = audio[: int(16000 * lim)]  # lote grande: transcreve só o começo
         segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(audio, language="pt", word_timestamps=True)
         segs = list(segs); words = [x for s in segs for x in (s.words or [])]
         m["fala"] = [{"t": round(s.start, 1), "texto": s.text.strip()} for s in segs]
