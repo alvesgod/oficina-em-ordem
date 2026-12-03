@@ -37,17 +37,20 @@ export async function generateOrderPdf(order: OrderDetail): Promise<Uint8Array> 
   // Faixa de cor no topo: dá cara de documento de oficina grande.
   page.drawRectangle({ x: 0, y: 830, width: 595.28, height: 12, color: accent });
   let headingX = 48;
+  let logoBottom = y;
   if (order.shop.logo_data) {
     const logo = order.shop.logo_data.startsWith('data:image/png') ? await pdf.embedPng(order.shop.logo_data) : await pdf.embedJpg(order.shop.logo_data);
     const scale = Math.min(58 / logo.width, 58 / logo.height);
     page.drawImage(logo, { x: 48, y: y - 42, width: logo.width * scale, height: logo.height * scale });
     headingX = 120;
+    logoBottom = y - 42;
   }
   text(order.shop.name, 20, true, 547 - headingX, headingX);
   if (order.shop.legal_name) text(order.shop.legal_name, 10, false, 547 - headingX, headingX);
   text([order.shop.document && formatDocument(order.shop.document), order.shop.phone && formatPhone(order.shop.phone)].filter(Boolean).join(' · '), 10, false, 547 - headingX, headingX);
   const address = order.shop.address as Record<string, unknown>;
-  text(['street', 'number', 'neighborhood', 'city', 'uf', 'cep'].map(key => address[key]).filter(Boolean).join(', '));
+  text(['street', 'number', 'neighborhood', 'city', 'uf', 'cep'].map(key => address[key]).filter(Boolean).join(', '), 10, false, 547 - headingX, headingX);
+  if (headingX > 48) y = Math.min(y, logoBottom - 6);
   section(`${docTitle} Nº ${order.number}`);
   text(`Emissão: ${formatDate(order.created_at)} · Situação: ${orderLabels[order.status as OrderInput['status']]}`, 11);
   if (isQuote && quote.quote_validity_days > 0) {
