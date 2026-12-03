@@ -15,20 +15,22 @@ import { saveOrder, type OrderDetail } from '@/lib/service-orders.functions';
 import { blankOrder, calculateOrder, itemLabels, orderLabels, orderStatuses, saveOrderSchema, type OrderInput } from '@/lib/service-orders';
 import { formatBRL } from '@/lib/format';
 
-export function OrderForm({ existing }: { existing?: OrderDetail }) {
+export function OrderForm({ existing, preset }: { existing?: OrderDetail; preset?: { customer?: string; vehicle?: string } }) {
   const catalog = useSuspenseQuery(catalogOptions()).data;
-  const [value, setValue] = useState<OrderInput>(() => existing ? { id: existing.id, revision: existing.revision, customer_id: existing.customer_id, vehicle_id: existing.vehicle_id, customer: existing.customer, vehicle: existing.vehicle, complaint: existing.complaint, diagnosis: existing.diagnosis, notes: existing.notes ?? '', status: existing.status as OrderInput['status'], discount: existing.discount, items: existing.items.map(item => ({ category: item.category as keyof typeof itemLabels, description: item.description, quantity: item.quantity, unit_price: item.unit_price })) } : blankOrder());
+  const [value, setValue] = useState<OrderInput>(() => existing ? fromExisting(existing) : fromPreset(catalog, preset));
+  function fromExisting(existing: OrderDetail): OrderInput { return { id: existing.id, revision: existing.revision, customer_id: existing.customer_id, vehicle_id: existing.vehicle_id, customer: existing.customer, vehicle: existing.vehicle, complaint: existing.complaint, diagnosis: existing.diagnosis, notes: existing.notes ?? '', status: existing.status as OrderInput['status'], discount: existing.discount, items: existing.items.map(item => ({ category: item.category as keyof typeof itemLabels, description: item.description, quantity: item.quantity, unit_price: item.unit_price })) }; }
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const navigate = useNavigate(); const queryClient = useQueryClient(); const save = useServerFn(saveOrder);
   const totals = calculateOrder(value.items, value.discount);
+  const queryKeys = [['service-orders'], ['service-order'], ['dashboard'], ['customer'], ['vehicle'], ['quick-search']];
   const patch = (update: Partial<OrderInput>) => setValue(old => ({ ...old, ...update }));
   async function submit(event: FormEvent) {
     event.preventDefault();
     const parsed = saveOrderSchema.safeParse(value);
     if (!parsed.success) { setErrors(Object.fromEntries(parsed.error.issues.map(issue => [issue.path.join('.'), issue.message]))); toast.error('Confira os campos destacados'); return; }
     setErrors({}); setSaving(true);
-    try { const result = await save({ data: parsed.data }); await queryClient.invalidateQueries(); toast.success(existing ? 'Ordem atualizada' : 'Ordem criada'); await navigate({ to: '/app/ordens-de-servico/$id', params: { id: result.id } }); }
+    try { const result = await save({ data: parsed.data }); await Promise.all(queryKeys.map(queryKey => queryClient.invalidateQueries({ queryKey }))); toast.success(existing ? 'Orçamento atualizado' : 'Orçamento criado'); await navigate({ to: '/app/ordens-de-servico/$id', params: { id: result.id } }); }
     catch (error) { const message = error instanceof Error ? error.message : 'Não foi possível salvar'; setErrors({ general: message }); toast.error(message); }
     finally { setSaving(false); }
   }
@@ -78,4 +80,16 @@ export function OrderForm({ existing }: { existing?: OrderDetail }) {
     <FormField label="Observações adicionais" error={errors['notes']}><Textarea value={value.notes} maxLength={5000} rows={3} onChange={e => patch({ notes: e.target.value })} /></FormField>
     <div className="flex justify-end gap-3 border-t pt-5"><Button type="button" variant="outline" onClick={() => navigate({ to: '/app/ordens-de-servico' })}>Cancelar</Button><Button type="submit" loading={saving}><Save />Salvar ordem</Button></div>
   </form>;
+}
+type Catalog = { customers: { id: string; name: string; document: string | null; phone: string | null; email: string | null }[]; vehicles: { id: string; customer_id: string; plate: string; make: string | null; model: string | null; year: number | null; mileage: number | null }[] };
+/** Pre-fills customer/vehicle when opened from a customer, vehicle or appointment page. */
+function fromPreset(catalog: Catalog, preset?: { customer?: string; vehicle?: string }): OrderInput {
+  const order = blankOrder();
+  const customer = catalog.customers.find(c => c.id === preset?.customer);
+  if (!customer) return order;
+  order.customer_id = customer.id;
+  order.customer = { name: customer.name, document: customer.document ?? '', phone: customer.phone ?? '', email: customer.email ?? '' };
+  const vehicle = catalog.vehicles.find(v => v.id === preset?.vehicle && v.customer_id === customer.id);
+  if (vehicle) { order.vehicle_id = vehicle.id; order.vehicle = { plate: vehicle.plate, make: vehicle.make ?? '', model: vehicle.model ?? '', year: vehicle.year, mileage: vehicle.mileage }; }
+  return order;
 }

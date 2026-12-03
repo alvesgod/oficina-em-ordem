@@ -6,6 +6,11 @@ import { catalogOptions } from '@/lib/service-orders.queries';
 import { pageHead } from '@/lib/seo';
 export const Route = createFileRoute('/_authenticated/app/ordens-de-servico_/nova')({
   head: () => pageHead('Nova ordem de serviço', 'Registre a entrada, diagnóstico, serviços e peças.', { noindex: true }),
+  validateSearch: (search: Record<string, unknown>): { customer?: string; vehicle?: string } => ({
+    ...(typeof search['customer'] === 'string' ? { customer: search['customer'] } : {}),
+    ...(typeof search['vehicle'] === 'string' ? { vehicle: search['vehicle'] } : {}),
+  }),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions()),
-  component: OrderForm, errorComponent: OrderRouteError, notFoundComponent: OrderRouteNotFound, pendingComponent: LoadingState,
+  component: NewOrder, errorComponent: OrderRouteError, notFoundComponent: OrderRouteNotFound, pendingComponent: LoadingState,
 });
+function NewOrder() { return <OrderForm preset={Route.useSearch()} />; }

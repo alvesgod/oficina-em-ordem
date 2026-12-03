@@ -1,5 +1,5 @@
 import {
-  BellRing,
+  CalendarDays,
   Building2,
   Car,
   ClipboardList,
@@ -10,7 +10,6 @@ import {
   Settings,
   ShieldCheck,
   Users,
-  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import type { LinkProps } from "@tanstack/react-router";
@@ -31,16 +30,10 @@ export const appNavigation: NavGroup[] = [
     label: "Operação",
     items: [
       { title: "Painel", url: "/app", icon: LayoutDashboard, mobile: true },
-      { title: "Ordens de serviço", url: "/app/ordens-de-servico", icon: ClipboardList, mobile: true },
-      { title: "Clientes", url: "/app/clientes", icon: Users, mobile: true },
-      { title: "Veículos", url: "/app/veiculos", icon: Car, mobile: true },
-    ],
-  },
-  {
-    label: "Gestão",
-    items: [
-      { title: "Financeiro", url: "/app/financeiro", icon: Wallet },
-      { title: "CRM e lembretes", url: "/app/crm", icon: BellRing },
+      { title: "Orçamentos", url: "/app/ordens-de-servico", icon: ClipboardList, mobile: true },
+      { title: "Agenda", url: "/app/agenda", icon: CalendarDays, mobile: true },
+      { title: "Clientes", url: "/app/clientes", icon: Users },
+      { title: "Veículos", url: "/app/veiculos", icon: Car },
     ],
   },
   {

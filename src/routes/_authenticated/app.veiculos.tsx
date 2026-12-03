@@ -1,74 +1,104 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { Car, Plus } from "lucide-react";
 
+import { VehicleDialog } from "@/components/registry/vehicle-dialog";
 import { DataTable, type Column } from "@/components/system/data-table";
-import { FormDialog } from "@/components/system/form-dialog";
-import { FormField } from "@/components/system/form-field";
 import { PageHeader } from "@/components/system/page-header";
-import { notifyNotAvailableYet } from "@/components/system/pending";
 import { SearchInput } from "@/components/system/search-input";
 import { EmptyState } from "@/components/system/states";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { formatPlate } from "@/lib/format";
+import { vehiclesOptions } from "@/lib/registry.queries";
 import { pageHead } from "@/lib/seo";
+import { useDebounced } from "@/lib/use-debounced";
 
 export const Route = createFileRoute("/_authenticated/app/veiculos")({
-  head: () => pageHead("Veículos", "Veículos atendidos pela oficina, com placa, modelo e quilometragem.", { noindex: true }),
+  head: () => pageHead("Veículos", "Veículos atendidos e histórico de cada um.", { noindex: true }),
   component: Veiculos,
 });
 
-type VehicleRow = { id: string; plate: string; model: string; year: number; owner: string; mileage: number };
-
+type Row = {
+  id: string;
+  plate: string;
+  make: string | null;
+  model: string | null;
+  year: number | null;
+  owner: string;
+};
 const km = new Intl.NumberFormat("pt-BR");
-
-const columns: Column<VehicleRow>[] = [
-  { key: "plate", header: "Placa", cell: (r) => <span className="rounded border bg-muted px-2 py-0.5 font-mono font-semibold">{formatPlate(r.plate)}</span> },
-  { key: "model", header: "Marca / modelo", cell: (r) => r.model },
-  { key: "year", header: "Ano", cell: (r) => r.year, hideOnMobile: true },
+const columns: Column<Row & { mileage: number | null }>[] = [
+  {
+    key: "plate",
+    header: "Placa",
+    cell: (r) => (
+      <Link
+        to="/app/veiculos/$id"
+        params={{ id: r.id }}
+        className="rounded border bg-muted px-2 py-0.5 font-mono font-semibold"
+      >
+        {formatPlate(r.plate)}
+      </Link>
+    ),
+  },
+  {
+    key: "model",
+    header: "Veículo",
+    cell: (r) => [r.make, r.model].filter(Boolean).join(" ") || "—",
+  },
   { key: "owner", header: "Cliente", cell: (r) => r.owner, hideOnMobile: true },
-  { key: "mileage", header: "Km atual", cell: (r) => `${km.format(r.mileage)} km`, align: "right", hideOnMobile: true },
+  {
+    key: "mileage",
+    header: "Km",
+    cell: (r) => (r.mileage === null ? "—" : `${km.format(r.mileage)} km`),
+    align: "right",
+    hideOnMobile: true,
+  },
 ];
 
-function NewVehicleDialog() {
-  const [plate, setPlate] = useState("");
-  return (
-    <FormDialog
-      trigger={<Button><Plus />Novo veículo</Button>}
-      title="Novo veículo"
-      submitLabel="Cadastrar veículo"
-      onSubmit={() => notifyNotAvailableYet("O cadastro de veículos")}
-    >
-      <FormField label="Placa" required hint="Mercosul ou modelo antigo.">
-        <Input className="font-mono uppercase" placeholder="ABC1D23" value={plate} onChange={(e) => setPlate(formatPlate(e.target.value))} />
-      </FormField>
-      <FormField label="Cliente" required><Input placeholder="Busque pelo nome" /></FormField>
-      <FormField label="Marca" required><Input placeholder="Ex.: Volkswagen" /></FormField>
-      <FormField label="Modelo" required><Input placeholder="Ex.: Gol 1.0" /></FormField>
-      <FormField label="Ano"><Input inputMode="numeric" placeholder="Ex.: 2019" /></FormField>
-      <FormField label="Cor"><Input /></FormField>
-      <FormField label="Quilometragem atual"><Input inputMode="numeric" placeholder="Ex.: 45000" /></FormField>
-      <FormField label="Chassi"><Input className="font-mono uppercase" /></FormField>
-    </FormDialog>
-  );
-}
-
 function Veiculos() {
+  const [q, setQ] = useState("");
+  const term = useDebounced(q.trim());
+  const { data, isLoading, isError, refetch } = useQuery(vehiclesOptions(term));
+  const create = (
+    <VehicleDialog
+      trigger={
+        <Button>
+          <Plus />
+          Novo veículo
+        </Button>
+      }
+    />
+  );
   return (
     <div className="space-y-6">
-      <PageHeader title="Veículos" description="Histórico de cada carro que passa pela oficina." actions={<NewVehicleDialog />} />
-      <DataTable<VehicleRow>
+      <PageHeader
+        title="Veículos"
+        description="Toque na placa para ver tudo o que já foi feito no carro."
+        actions={create}
+      />
+      <DataTable
         columns={columns}
-        rows={[]}
+        rows={data ?? []}
+        loading={isLoading}
+        error={isError}
+        onRetry={() => refetch()}
         getRowId={(r) => r.id}
-        toolbar={<SearchInput label="Buscar veículos" placeholder="Buscar por placa, modelo ou cliente" />}
+        toolbar={
+          <SearchInput
+            label="Buscar veículos"
+            placeholder="Placa, modelo ou nome do cliente"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        }
         empty={
           <EmptyState
             icon={Car}
-            title="Nenhum veículo cadastrado"
-            description="Cadastre veículos para registrar quilometragem e histórico de serviços."
-            action={<NewVehicleDialog />}
+            title={term ? "Nenhum veículo encontrado" : "Nenhum veículo cadastrado"}
+            description="Cadastre aqui ou direto no orçamento."
+            action={term ? undefined : create}
           />
         }
       />

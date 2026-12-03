@@ -26,3 +26,31 @@ export const saveOrganization = createServerFn({ method: "POST" }).middleware([r
   if (result.error) throw new Error("Não foi possível salvar a oficina");
   return { saved: true };
 });
+import { loose } from "./tenant";
+import { defaultQuoteSettings, quoteSettingsSchema, type QuoteSettings } from "./registry";
+
+/** Reads the PDF quote settings; falls back to defaults until the migration is applied. */
+export async function readQuoteSettings(client: Parameters<typeof loose>[0], organizationId: string): Promise<QuoteSettings> {
+  const result = await loose(client).from("organizations").select("quote_validity_days,warranty_days,show_signature,quote_footer").eq("id", organizationId).maybeSingle();
+  if (result.error || !result.data) return defaultQuoteSettings;
+  const parsed = quoteSettingsSchema.safeParse(result.data);
+  return parsed.success ? parsed.data : defaultQuoteSettings;
+}
+
+export const getShopSettings = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const membership = await context.supabase.from("organization_members").select("organization_id,role").eq("user_id", context.userId).single();
+  if (membership.error) throw new Error("Oficina não encontrada");
+  const organization = await context.supabase.from("organizations").select("name,legal_name,document,phone,address,services,logo_data").eq("id", membership.data.organization_id).single();
+  if (organization.error) throw new Error("Não foi possível carregar a oficina");
+  return { organization: organization.data, quote: await readQuoteSettings(context.supabase, membership.data.organization_id), canEdit: ["owner", "admin"].includes(membership.data.role) };
+});
+
+export const saveShopSettings = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => z.object({ shop: shopSetupSchema, quote: quoteSettingsSchema }).parse(input)).handler(async ({ data, context }) => {
+  const membership = await context.supabase.from("organization_members").select("organization_id,role").eq("user_id", context.userId).single();
+  if (membership.error || !["owner", "admin"].includes(membership.data.role)) throw new Error("Somente o dono ou administrador pode alterar a oficina");
+  const shop = await context.supabase.from("organizations").update({ ...data.shop, setup_completed: true }).eq("id", membership.data.organization_id).select("id").single();
+  if (shop.error) throw new Error("Não foi possível salvar os dados da oficina");
+  const quote = await loose(context.supabase).from("organizations").update(data.quote).eq("id", membership.data.organization_id);
+  if (quote.error) throw new Error("Dados salvos, mas as opções do orçamento ainda não estão disponíveis (atualização do banco pendente)");
+  return { saved: true };
+});

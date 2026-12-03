@@ -1,7 +1,7 @@
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import type { OrderDetail } from './service-orders.functions';
 import { itemLabels, orderLabels, type OrderInput } from './service-orders';
-import { formatBRL, formatDate, formatPlate } from './format';
+import { formatBRL, formatDate, formatDocument, formatPhone, formatPlate } from './format';
 
 export async function generateOrderPdf(order: OrderDetail): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
@@ -29,7 +29,13 @@ export async function generateOrderPdf(order: OrderDetail): Promise<Uint8Array> 
     if (current) lines.push(current);
     for (const row of lines) { space(size + 6); page.drawText(row, { x, y, size, font, color: strong ? ink : muted }); y -= size + 5; }
   };
-  const section = (title: string) => { space(55); y -= 14; page.drawLine({ start: { x: 48, y: y + 8 }, end: { x: 547, y: y + 8 }, thickness: 0.7, color: line }); text(title, 12, true); y -= 5; };
+  const section = (title: string) => { space(55); y -= 14; page.drawLine({ start: { x: 48, y: y + 8 }, end: { x: 547, y: y + 8 }, thickness: 0.7, color: line }); y -= 8; text(title, 12, true); y -= 5; };
+  const accent = rgb(0.11, 0.31, 0.55);
+  const isQuote = ['draft', 'awaiting_approval'].includes(order.status);
+  const docTitle = isQuote ? 'ORÇAMENTO' : 'ORDEM DE SERVIÇO';
+  const quote = order.quote;
+  // Faixa de cor no topo: dá cara de documento de oficina grande.
+  page.drawRectangle({ x: 0, y: 830, width: 595.28, height: 12, color: accent });
   let headingX = 48;
   if (order.shop.logo_data) {
     const logo = order.shop.logo_data.startsWith('data:image/png') ? await pdf.embedPng(order.shop.logo_data) : await pdf.embedJpg(order.shop.logo_data);
@@ -38,18 +44,22 @@ export async function generateOrderPdf(order: OrderDetail): Promise<Uint8Array> 
     headingX = 120;
   }
   text(order.shop.name, 20, true, 547 - headingX, headingX);
-  text(order.shop.legal_name || '', 10, false, 547 - headingX, headingX);
-  text([order.shop.document, order.shop.phone].filter(Boolean).join(' · '), 10, false, 547 - headingX, headingX);
+  if (order.shop.legal_name) text(order.shop.legal_name, 10, false, 547 - headingX, headingX);
+  text([order.shop.document && formatDocument(order.shop.document), order.shop.phone && formatPhone(order.shop.phone)].filter(Boolean).join(' · '), 10, false, 547 - headingX, headingX);
   const address = order.shop.address as Record<string, unknown>;
   text(['street', 'number', 'neighborhood', 'city', 'uf', 'cep'].map(key => address[key]).filter(Boolean).join(', '));
-  section(`ORDEM DE SERVIÇO Nº ${order.number}`);
-  text(`Abertura: ${formatDate(order.created_at)} · ${orderLabels[order.status as OrderInput['status']]}`, 11);
+  section(`${docTitle} Nº ${order.number}`);
+  text(`Emissão: ${formatDate(order.created_at)} · Situação: ${orderLabels[order.status as OrderInput['status']]}`, 11);
+  if (isQuote && quote.quote_validity_days > 0) {
+    const until = new Date(new Date(order.created_at).getTime() + quote.quote_validity_days * 86400000);
+    text(`Orçamento válido por ${quote.quote_validity_days} dias (até ${formatDate(until)}).`, 11, true);
+  }
   section('Cliente');
   text(order.customer.name, 12, true);
-  text([order.customer.document, order.customer.phone, order.customer.email].filter(Boolean).join(' · '));
+  text([order.customer.document && formatDocument(order.customer.document), order.customer.phone && formatPhone(order.customer.phone), order.customer.email].filter(Boolean).join(' · '));
   section('Veículo');
   text(`${formatPlate(order.vehicle.plate)} · ${order.vehicle.make} ${order.vehicle.model}`, 12, true);
-  text(`Ano: ${order.vehicle.year ?? 'Não informado'} · Quilometragem: ${order.vehicle.mileage ?? 'Não informada'}`);
+  text(`Ano: ${order.vehicle.year ?? 'Não informado'} · Quilometragem: ${order.vehicle.mileage === null ? 'Não informada' : `${new Intl.NumberFormat('pt-BR').format(order.vehicle.mileage)} km`}`);
   section('Relato do cliente'); text(order.complaint);
   section('Diagnóstico técnico'); text(order.diagnosis);
   section('Serviços, mão de obra e peças');
@@ -70,18 +80,22 @@ export async function generateOrderPdf(order: OrderDetail): Promise<Uint8Array> 
   text(`Desconto: ${formatBRL(order.totals.discount)}`, 11);
   text(`VALOR FINAL: ${formatBRL(order.totals.total)}`, 15, true);
   section('Observações'); text(order.notes || 'Sem observações adicionais.');
-  space(120); y -= 22;
-  text('Data: _____ / _____ / __________'); y -= 20;
-  page.drawLine({ start: { x: 48, y }, end: { x: 275, y }, thickness: 0.7, color: line });
-  page.drawLine({ start: { x: 320, y }, end: { x: 547, y }, thickness: 0.7, color: line });
-  y -= 18; page.drawText('Assinatura do cliente', { x: 48, y, size: 10, font: regular, color: muted });
-  page.drawText('Responsável pela oficina', { x: 320, y, size: 10, font: regular, color: muted });
+  if (quote.warranty_days > 0) { section('Garantia'); text(`Serviços executados com garantia de ${quote.warranty_days} dias a partir da entrega do veículo, conforme o Código de Defesa do Consumidor. Peças conforme garantia do fabricante.`); }
+  if (quote.quote_footer) { y -= 6; text(quote.quote_footer, 10); }
+  if (quote.show_signature) {
+    space(120); y -= 22;
+    text(isQuote ? 'Aprovo o orçamento acima. Data: _____ / _____ / __________' : 'Data: _____ / _____ / __________'); y -= 20;
+    page.drawLine({ start: { x: 48, y }, end: { x: 275, y }, thickness: 0.7, color: line });
+    page.drawLine({ start: { x: 320, y }, end: { x: 547, y }, thickness: 0.7, color: line });
+    y -= 18; page.drawText('Assinatura do cliente', { x: 48, y, size: 10, font: regular, color: muted });
+    page.drawText('Responsável pela oficina', { x: 320, y, size: 10, font: regular, color: muted });
+  }
   const pages = pdf.getPages();
-  pages.forEach((p, index) => p.drawText(`OS ${order.number} · ${index + 1} / ${pages.length}`, { x: 48, y: 32, size: 9, font: regular, color: muted }));
-  pdf.setTitle(`Ordem de serviço ${order.number} - ${order.shop.name}`);
+  pages.forEach((p, index) => p.drawText(`${isQuote ? 'Orçamento' : 'OS'} ${order.number} · ${order.shop.name.slice(0, 60)} · ${index + 1} / ${pages.length}`, { x: 48, y: 32, size: 9, font: regular, color: muted }));
+  pdf.setTitle(`${isQuote ? 'Orçamento' : 'Ordem de serviço'} ${order.number} - ${order.shop.name}`);
   return pdf.save();
 }
-export function pdfFile(bytes: Uint8Array, number: number) { return new File([new Uint8Array(bytes)], `ordem-de-servico-${number}.pdf`, { type: 'application/pdf' }); }
+export function pdfFile(bytes: Uint8Array, number: number) { return new File([new Uint8Array(bytes)], `orcamento-${number}.pdf`, { type: 'application/pdf' }); }
 export function downloadFile(file: File) {
   const url = URL.createObjectURL(file); const a = document.createElement('a'); a.href = url; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000);
 }

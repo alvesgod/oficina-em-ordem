@@ -27,6 +27,7 @@ import { Route as AuthenticatedAdminAuditoriaRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminGuiaDeInterfaceRouteImport } from './routes/_authenticated/admin.guia-de-interface'
 import { Route as AuthenticatedAdminOficinasRouteImport } from './routes/_authenticated/admin.oficinas'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
+import { Route as AuthenticatedAppAgendaRouteImport } from './routes/_authenticated/app.agenda'
 import { Route as AuthenticatedAppAssinaturaRouteImport } from './routes/_authenticated/app.assinatura'
 import { Route as AuthenticatedAppClientesRouteImport } from './routes/_authenticated/app.clientes'
 import { Route as AuthenticatedAppConfiguracoesRouteImport } from './routes/_authenticated/app.configuracoes'
@@ -34,8 +35,10 @@ import { Route as AuthenticatedAppCrmRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedAppFinanceiroRouteImport } from './routes/_authenticated/app.financeiro'
 import { Route as AuthenticatedAppOrdensDeServicoRouteImport } from './routes/_authenticated/app.ordens-de-servico'
 import { Route as AuthenticatedAppVeiculosRouteImport } from './routes/_authenticated/app.veiculos'
+import { Route as AuthenticatedAppClientesIdRouteImport } from './routes/_authenticated/app.clientes_.$id'
 import { Route as AuthenticatedAppOrdensDeServicoIdRouteImport } from './routes/_authenticated/app.ordens-de-servico_.$id'
 import { Route as AuthenticatedAppOrdensDeServicoNovaRouteImport } from './routes/_authenticated/app.ordens-de-servico_.nova'
+import { Route as AuthenticatedAppVeiculosIdRouteImport } from './routes/_authenticated/app.veiculos_.$id'
 import { Route as AuthenticatedAppOrdensDeServicoIdEditarRouteImport } from './routes/_authenticated/app.ordens-de-servico_.$id_.editar'
 
 const IndexRoute = IndexRouteImport.update({
@@ -131,6 +134,11 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppAgendaRoute = AuthenticatedAppAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppAssinaturaRoute =
   AuthenticatedAppAssinaturaRouteImport.update({
     id: '/assinatura',
@@ -172,6 +180,12 @@ const AuthenticatedAppVeiculosRoute =
     path: '/veiculos',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppClientesIdRoute =
+  AuthenticatedAppClientesIdRouteImport.update({
+    id: '/clientes_/$id',
+    path: '/clientes/$id',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppOrdensDeServicoIdRoute =
   AuthenticatedAppOrdensDeServicoIdRouteImport.update({
     id: '/ordens-de-servico_/$id',
@@ -182,6 +196,12 @@ const AuthenticatedAppOrdensDeServicoNovaRoute =
   AuthenticatedAppOrdensDeServicoNovaRouteImport.update({
     id: '/ordens-de-servico_/nova',
     path: '/ordens-de-servico/nova',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppVeiculosIdRoute =
+  AuthenticatedAppVeiculosIdRouteImport.update({
+    id: '/veiculos_/$id',
+    path: '/veiculos/$id',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
 const AuthenticatedAppOrdensDeServicoIdEditarRoute =
@@ -207,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/admin/auditoria': typeof AuthenticatedAdminAuditoriaRoute
   '/admin/guia-de-interface': typeof AuthenticatedAdminGuiaDeInterfaceRoute
   '/admin/oficinas': typeof AuthenticatedAdminOficinasRoute
+  '/app/agenda': typeof AuthenticatedAppAgendaRoute
   '/app/assinatura': typeof AuthenticatedAppAssinaturaRoute
   '/app/clientes': typeof AuthenticatedAppClientesRoute
   '/app/configuracoes': typeof AuthenticatedAppConfiguracoesRoute
@@ -216,8 +237,10 @@ export interface FileRoutesByFullPath {
   '/app/veiculos': typeof AuthenticatedAppVeiculosRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/app/clientes/$id': typeof AuthenticatedAppClientesIdRoute
   '/app/ordens-de-servico/$id': typeof AuthenticatedAppOrdensDeServicoIdRoute
   '/app/ordens-de-servico/nova': typeof AuthenticatedAppOrdensDeServicoNovaRoute
+  '/app/veiculos/$id': typeof AuthenticatedAppVeiculosIdRoute
   '/app/ordens-de-servico/$id/editar': typeof AuthenticatedAppOrdensDeServicoIdEditarRoute
 }
 export interface FileRoutesByTo {
@@ -234,6 +257,7 @@ export interface FileRoutesByTo {
   '/admin/auditoria': typeof AuthenticatedAdminAuditoriaRoute
   '/admin/guia-de-interface': typeof AuthenticatedAdminGuiaDeInterfaceRoute
   '/admin/oficinas': typeof AuthenticatedAdminOficinasRoute
+  '/app/agenda': typeof AuthenticatedAppAgendaRoute
   '/app/assinatura': typeof AuthenticatedAppAssinaturaRoute
   '/app/clientes': typeof AuthenticatedAppClientesRoute
   '/app/configuracoes': typeof AuthenticatedAppConfiguracoesRoute
@@ -243,8 +267,10 @@ export interface FileRoutesByTo {
   '/app/veiculos': typeof AuthenticatedAppVeiculosRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/app/clientes/$id': typeof AuthenticatedAppClientesIdRoute
   '/app/ordens-de-servico/$id': typeof AuthenticatedAppOrdensDeServicoIdRoute
   '/app/ordens-de-servico/nova': typeof AuthenticatedAppOrdensDeServicoNovaRoute
+  '/app/veiculos/$id': typeof AuthenticatedAppVeiculosIdRoute
   '/app/ordens-de-servico/$id/editar': typeof AuthenticatedAppOrdensDeServicoIdEditarRoute
 }
 export interface FileRoutesById {
@@ -265,6 +291,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/auditoria': typeof AuthenticatedAdminAuditoriaRoute
   '/_authenticated/admin/guia-de-interface': typeof AuthenticatedAdminGuiaDeInterfaceRoute
   '/_authenticated/admin/oficinas': typeof AuthenticatedAdminOficinasRoute
+  '/_authenticated/app/agenda': typeof AuthenticatedAppAgendaRoute
   '/_authenticated/app/assinatura': typeof AuthenticatedAppAssinaturaRoute
   '/_authenticated/app/clientes': typeof AuthenticatedAppClientesRoute
   '/_authenticated/app/configuracoes': typeof AuthenticatedAppConfiguracoesRoute
@@ -274,8 +301,10 @@ export interface FileRoutesById {
   '/_authenticated/app/veiculos': typeof AuthenticatedAppVeiculosRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/app/clientes_/$id': typeof AuthenticatedAppClientesIdRoute
   '/_authenticated/app/ordens-de-servico_/$id': typeof AuthenticatedAppOrdensDeServicoIdRoute
   '/_authenticated/app/ordens-de-servico_/nova': typeof AuthenticatedAppOrdensDeServicoNovaRoute
+  '/_authenticated/app/veiculos_/$id': typeof AuthenticatedAppVeiculosIdRoute
   '/_authenticated/app/ordens-de-servico_/$id_/editar': typeof AuthenticatedAppOrdensDeServicoIdEditarRoute
 }
 export interface FileRouteTypes {
@@ -296,6 +325,7 @@ export interface FileRouteTypes {
     | '/admin/auditoria'
     | '/admin/guia-de-interface'
     | '/admin/oficinas'
+    | '/app/agenda'
     | '/app/assinatura'
     | '/app/clientes'
     | '/app/configuracoes'
@@ -305,8 +335,10 @@ export interface FileRouteTypes {
     | '/app/veiculos'
     | '/admin/'
     | '/app/'
+    | '/app/clientes/$id'
     | '/app/ordens-de-servico/$id'
     | '/app/ordens-de-servico/nova'
+    | '/app/veiculos/$id'
     | '/app/ordens-de-servico/$id/editar'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -323,6 +355,7 @@ export interface FileRouteTypes {
     | '/admin/auditoria'
     | '/admin/guia-de-interface'
     | '/admin/oficinas'
+    | '/app/agenda'
     | '/app/assinatura'
     | '/app/clientes'
     | '/app/configuracoes'
@@ -332,8 +365,10 @@ export interface FileRouteTypes {
     | '/app/veiculos'
     | '/admin'
     | '/app'
+    | '/app/clientes/$id'
     | '/app/ordens-de-servico/$id'
     | '/app/ordens-de-servico/nova'
+    | '/app/veiculos/$id'
     | '/app/ordens-de-servico/$id/editar'
   id:
     | '__root__'
@@ -353,6 +388,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/auditoria'
     | '/_authenticated/admin/guia-de-interface'
     | '/_authenticated/admin/oficinas'
+    | '/_authenticated/app/agenda'
     | '/_authenticated/app/assinatura'
     | '/_authenticated/app/clientes'
     | '/_authenticated/app/configuracoes'
@@ -362,8 +398,10 @@ export interface FileRouteTypes {
     | '/_authenticated/app/veiculos'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
+    | '/_authenticated/app/clientes_/$id'
     | '/_authenticated/app/ordens-de-servico_/$id'
     | '/_authenticated/app/ordens-de-servico_/nova'
+    | '/_authenticated/app/veiculos_/$id'
     | '/_authenticated/app/ordens-de-servico_/$id_/editar'
   fileRoutesById: FileRoutesById
 }
@@ -507,6 +545,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/agenda': {
+      id: '/_authenticated/app/agenda'
+      path: '/agenda'
+      fullPath: '/app/agenda'
+      preLoaderRoute: typeof AuthenticatedAppAgendaRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/assinatura': {
       id: '/_authenticated/app/assinatura'
       path: '/assinatura'
@@ -556,6 +601,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppVeiculosRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/clientes_/$id': {
+      id: '/_authenticated/app/clientes_/$id'
+      path: '/clientes/$id'
+      fullPath: '/app/clientes/$id'
+      preLoaderRoute: typeof AuthenticatedAppClientesIdRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/ordens-de-servico_/$id': {
       id: '/_authenticated/app/ordens-de-servico_/$id'
       path: '/ordens-de-servico/$id'
@@ -568,6 +620,13 @@ declare module '@tanstack/react-router' {
       path: '/ordens-de-servico/nova'
       fullPath: '/app/ordens-de-servico/nova'
       preLoaderRoute: typeof AuthenticatedAppOrdensDeServicoNovaRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/veiculos_/$id': {
+      id: '/_authenticated/app/veiculos_/$id'
+      path: '/veiculos/$id'
+      fullPath: '/app/veiculos/$id'
+      preLoaderRoute: typeof AuthenticatedAppVeiculosIdRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/app/ordens-de-servico_/$id_/editar': {
@@ -601,6 +660,7 @@ const AuthenticatedAdminRouteWithChildren =
   AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppAgendaRoute: typeof AuthenticatedAppAgendaRoute
   AuthenticatedAppAssinaturaRoute: typeof AuthenticatedAppAssinaturaRoute
   AuthenticatedAppClientesRoute: typeof AuthenticatedAppClientesRoute
   AuthenticatedAppConfiguracoesRoute: typeof AuthenticatedAppConfiguracoesRoute
@@ -609,12 +669,15 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppOrdensDeServicoRoute: typeof AuthenticatedAppOrdensDeServicoRoute
   AuthenticatedAppVeiculosRoute: typeof AuthenticatedAppVeiculosRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppClientesIdRoute: typeof AuthenticatedAppClientesIdRoute
   AuthenticatedAppOrdensDeServicoIdRoute: typeof AuthenticatedAppOrdensDeServicoIdRoute
   AuthenticatedAppOrdensDeServicoNovaRoute: typeof AuthenticatedAppOrdensDeServicoNovaRoute
+  AuthenticatedAppVeiculosIdRoute: typeof AuthenticatedAppVeiculosIdRoute
   AuthenticatedAppOrdensDeServicoIdEditarRoute: typeof AuthenticatedAppOrdensDeServicoIdEditarRoute
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppAgendaRoute: AuthenticatedAppAgendaRoute,
   AuthenticatedAppAssinaturaRoute: AuthenticatedAppAssinaturaRoute,
   AuthenticatedAppClientesRoute: AuthenticatedAppClientesRoute,
   AuthenticatedAppConfiguracoesRoute: AuthenticatedAppConfiguracoesRoute,
@@ -623,10 +686,12 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppOrdensDeServicoRoute: AuthenticatedAppOrdensDeServicoRoute,
   AuthenticatedAppVeiculosRoute: AuthenticatedAppVeiculosRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppClientesIdRoute: AuthenticatedAppClientesIdRoute,
   AuthenticatedAppOrdensDeServicoIdRoute:
     AuthenticatedAppOrdensDeServicoIdRoute,
   AuthenticatedAppOrdensDeServicoNovaRoute:
     AuthenticatedAppOrdensDeServicoNovaRoute,
+  AuthenticatedAppVeiculosIdRoute: AuthenticatedAppVeiculosIdRoute,
   AuthenticatedAppOrdensDeServicoIdEditarRoute:
     AuthenticatedAppOrdensDeServicoIdEditarRoute,
 }

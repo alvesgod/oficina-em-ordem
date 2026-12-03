@@ -1,15 +1,10 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { readQuoteSettings } from './organization.functions';
+import { membership } from './tenant';
 import { calculateOrder, customerSchema, vehicleSchema, orderSearchSchema, saveOrderSchema } from './service-orders';
-import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from '@/integrations/supabase/types';
 
-async function membership(client: SupabaseClient<Database>, userId: string) {
-  const result = await client.from('organization_members').select('organization_id,role').eq('user_id', userId).single();
-  if (result.error) throw new Error('Oficina não encontrada');
-  return result.data;
-}
 function snapshotCustomer(value: unknown) {
   const row = value as Record<string, unknown>;
   return customerSchema.parse({ name: row['name'] ?? '', document: row['document'] ?? '', phone: row['phone'] ?? '', email: row['email'] ?? '' });
@@ -50,11 +45,11 @@ export const getOrder = createServerFn({ method: 'GET' }).middleware([requireSup
   const result = await context.supabase.from('service_orders').select('id,organization_id,customer_id,vehicle_id,number,status,created_at,updated_at,complaint,diagnosis,notes,discount,revision,customer_snapshot,vehicle_snapshot,service_order_items(id,category,description,quantity,unit_price,position)').eq('organization_id', member.organization_id).eq('id', data.id).maybeSingle();
   if (result.error) throw new Error('Não foi possível carregar a ordem');
   if (!result.data) throw new Error('Ordem não encontrada nesta oficina');
-  const [shop, access] = await Promise.all([context.supabase.from('organizations').select('name,legal_name,document,phone,address,logo_data').eq('id', member.organization_id).single(), context.supabase.rpc('service_order_access')]);
+  const [shop, access, quote] = await Promise.all([context.supabase.from('organizations').select('name,legal_name,document,phone,address,logo_data').eq('id', member.organization_id).single(), context.supabase.rpc('service_order_access'), readQuoteSettings(context.supabase, member.organization_id)]);
   if (shop.error || access.error) throw new Error('Não foi possível carregar os dados da oficina');
   const row = result.data;
   const items = row.service_order_items.sort((a, b) => a.position - b.position);
-  return { ...row, customer: snapshotCustomer(row.customer_snapshot), vehicle: snapshotVehicle(row.vehicle_snapshot), items, totals: calculateOrder(items, row.discount), shop: shop.data, advanced: access.data === true };
+  return { ...row, customer: snapshotCustomer(row.customer_snapshot), vehicle: snapshotVehicle(row.vehicle_snapshot), items, totals: calculateOrder(items, row.discount), shop: shop.data, quote, advanced: access.data === true };
 });
 export const getOrderAudit = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input)).handler(async ({ data, context }) => {
   const member = await membership(context.supabase, context.userId);
