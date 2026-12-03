@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BellRing, Building2, Car, ClipboardList, ShieldCheck, Users, Wallet } from "lucide-react";
+import { Building2, CalendarDays, Car, FileText, History, ShieldCheck, Users } from "lucide-react";
 
 import { PublicLayout } from "@/components/layout/public-layout";
 import { Button } from "@/components/ui/button";
@@ -9,18 +9,72 @@ export const Route = createFileRoute("/recursos")({
   head: () =>
     pageHead(
       "Recursos do sistema",
-      "Conheça os módulos: ordens de serviço, clientes, veículos, financeiro, CRM com lembretes de revisão e gestão da equipe.",
+      "Orçamento em PDF com a sua logo, clientes, veículos, histórico pela placa e agenda de visitas.",
     ),
   component: Recursos,
 });
 
 const modules = [
-  { icon: ClipboardList, title: "Ordens de serviço", items: ["Orçamento com peças e mão de obra", "Aprovação do cliente registrada", "Status do pátio em tempo real", "Impressão e envio da OS"] },
-  { icon: Users, title: "Clientes", items: ["Pessoa física (CPF) ou jurídica (CNPJ)", "Telefone e WhatsApp", "Histórico de atendimentos", "Observações internas"] },
-  { icon: Car, title: "Veículos", items: ["Placa Mercosul ou modelo antigo", "Marca, modelo, ano e cor", "Quilometragem a cada visita", "Serviços já realizados"] },
-  { icon: Wallet, title: "Financeiro", items: ["Contas a receber e a pagar", "Formas de pagamento brasileiras", "Fluxo de caixa do mês", "Valores sempre em reais"] },
-  { icon: BellRing, title: "CRM e lembretes", items: ["Lembretes de troca de óleo", "Revisões por data ou quilometragem", "Registro de contatos", "Clientes inativos"] },
-  { icon: Building2, title: "Gestão da oficina", items: ["Dados da empresa e endereço", "Equipe com níveis de acesso", "Preferências de atendimento", "Assinatura do sistema"] },
+  {
+    icon: FileText,
+    title: "Orçamento em PDF",
+    items: [
+      "Peças e mão de obra com total automático",
+      "Logo e dados da sua oficina",
+      "Validade, garantia e assinatura do cliente",
+      "Envio pelo WhatsApp",
+    ],
+  },
+  {
+    icon: Users,
+    title: "Clientes",
+    items: [
+      "Pessoa física (CPF) ou jurídica (CNPJ)",
+      "Telefone e WhatsApp",
+      "Todos os carros do cliente",
+      "Orçamentos já feitos",
+    ],
+  },
+  {
+    icon: Car,
+    title: "Veículos",
+    items: [
+      "Placa Mercosul ou modelo antigo",
+      "Marca, modelo, ano e cor",
+      "Quilometragem a cada visita",
+      "Busca pela placa na tela inicial",
+    ],
+  },
+  {
+    icon: History,
+    title: "Histórico do carro",
+    items: [
+      "Tudo o que já foi feito",
+      "Data, quilometragem e valor",
+      "Refaça um orçamento em 1 toque",
+      "Fim do “quanto cobrei da última vez?”",
+    ],
+  },
+  {
+    icon: CalendarDays,
+    title: "Agenda",
+    items: [
+      "Visitas da semana",
+      "Marcação em 10 segundos",
+      "Confirmação pelo WhatsApp",
+      "Atendido, não veio ou cancelado",
+    ],
+  },
+  {
+    icon: Building2,
+    title: "Sua oficina",
+    items: [
+      "Dados e endereço no orçamento",
+      "Mensagem no rodapé",
+      "Funciona no celular e no computador",
+      "Assinatura mensal, semestral ou anual",
+    ],
+  },
 ];
 
 function Recursos() {
@@ -30,8 +84,7 @@ function Recursos() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h1 className="text-4xl font-extrabold text-foreground">Recursos</h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-            Cada módulo foi desenhado para a rotina da oficina: rápido no balcão, claro no pátio e confiável no
-            fechamento do caixa.
+            Só o que a oficina usa no dia a dia: rápido no balcão, claro para o cliente.
           </p>
         </div>
       </section>
@@ -61,10 +114,14 @@ function Recursos() {
             <ShieldCheck className="mt-0.5 size-6 shrink-0 text-success" aria-hidden />
             <div>
               <h2 className="text-lg font-semibold">Seus dados separados e protegidos</h2>
-              <p className="text-base text-muted-foreground">Cada oficina acessa somente as próprias informações.</p>
+              <p className="text-base text-muted-foreground">
+                Cada oficina acessa somente as próprias informações.
+              </p>
             </div>
           </div>
-          <Button asChild><Link to="/cadastro">Criar conta</Link></Button>
+          <Button asChild>
+            <Link to="/cadastro">Testar grátis por 15 dias</Link>
+          </Button>
         </div>
       </section>
     </PublicLayout>
