@@ -7,30 +7,22 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { ShareOrderDialog } from '@/components/service-orders/share-order';
 import { PageHeader } from '@/components/system/page-header';
 import { getOrderAudit, saveOrder, saveOrderLogo, type OrderDetail } from '@/lib/service-orders.functions';
-import { itemLabels, orderLabels, orderStatuses, whatsappMessage, whatsappUrl, type OrderInput } from '@/lib/service-orders';
+import { itemLabels, orderLabels, orderStatuses, type OrderInput } from '@/lib/service-orders';
 import { formatBRL, formatDateTime, formatPlate } from '@/lib/format';
-import { downloadFile, generateOrderPdf, pdfFile } from '@/lib/service-order-pdf';
+import { downloadFile, orderPdf } from '@/lib/service-order-pdf';
 
 export function OrderDetailView({ order }: { order: OrderDetail }) {
   const save = useServerFn(saveOrder); const logoSave = useServerFn(saveOrderLogo); const auditRead = useServerFn(getOrderAudit);
   const queryClient = useQueryClient(); const logoInput = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false); const [sharing, setSharing] = useState(false); const [audit, setAudit] = useState<unknown[] | null>(null); const [shareOpen, setShareOpen] = useState(false); const [file, setFile] = useState<File | null>(null);
-  const message = whatsappMessage(order.number, order.shop.name, order.customer.name, order.totals.total);
+  const [busy, setBusy] = useState(false); const [audit, setAudit] = useState<unknown[] | null>(null); const [shareOpen, setShareOpen] = useState(false); const [file, setFile] = useState<File | null>(null);
   async function pdf() {
-    const result = pdfFile(await generateOrderPdf(order), order.number); setFile(result); return result;
+    const result = await orderPdf(order); setFile(result); return result;
   }
   async function download() { setBusy(true); try { downloadFile(await pdf()); toast.success('PDF gerado'); } catch { toast.error('Não foi possível gerar o PDF. Confira o logotipo.'); } finally { setBusy(false); } }
   async function prepareShare() { setBusy(true); try { await pdf(); setShareOpen(true); } catch { toast.error('Não foi possível preparar o PDF'); } finally { setBusy(false); } }
-  async function shareFile() {
-    if (!file) return; setSharing(true);
-    try {
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: message, title: `OS #${order.number}` });
-      else { downloadFile(file); window.open(whatsappUrl(order.customer.phone, message), '_blank', 'noopener,noreferrer'); toast.info('PDF baixado. Anexe o arquivo à conversa.'); }
-    } catch (error) { if (!(error instanceof Error && error.name === 'AbortError')) toast.error(error instanceof Error ? error.message : 'Não foi possível compartilhar'); }
-    finally { setSharing(false); }
-  }
   async function changeStatus(status: string) {
     setBusy(true);
     try {
@@ -66,7 +58,7 @@ export function OrderDetailView({ order }: { order: OrderDetail }) {
     <section className="space-y-2 border-t pt-6"><h2 className="font-display text-lg font-semibold">Observações</h2><p className="whitespace-pre-wrap break-words">{order.notes || 'Sem observações adicionais'}</p></section>
     <section className="space-y-3 border-t pt-6"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-lg font-semibold">Histórico da ordem</h2>{order.advanced && <Button variant="outline" loading={busy} onClick={showAudit}><History />Alterações detalhadas</Button>}</div><p className="text-sm text-muted-foreground">Criada em {formatDateTime(order.created_at)}</p><p className="text-sm text-muted-foreground">Última atualização em {formatDateTime(order.updated_at)} · Revisão {order.revision}</p></section>
     <Button variant="outline" asChild><Link to="/app/ordens-de-servico">Voltar às ordens</Link></Button>
-    <Dialog open={shareOpen} onOpenChange={setShareOpen}><DialogContent><DialogHeader><DialogTitle>Compartilhar OS #{order.number}</DialogTitle><DialogDescription>Envio manual ao cliente</DialogDescription></DialogHeader><p className="whitespace-pre-wrap text-sm">{message}</p><p className="text-sm text-muted-foreground">No celular, escolha WhatsApp no menu de compartilhamento. No computador, o PDF será baixado para anexar à conversa.</p><Button loading={sharing} onClick={shareFile}><MessageCircle />Compartilhar mensagem e PDF</Button><Button variant="outline" onClick={() => file && downloadFile(file)}><Download />Baixar PDF</Button></DialogContent></Dialog>
+    <ShareOrderDialog order={order} file={file} open={shareOpen} onOpenChange={setShareOpen} />
     <Dialog open={audit !== null} onOpenChange={open => !open && setAudit(null)}><DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>Alterações detalhadas</DialogTitle><DialogDescription>Histórico registrado pela oficina</DialogDescription></DialogHeader>{audit?.map((entry, index) => {
       const row = entry as Record<string, unknown>; const before = row['before'] as Record<string, unknown> | undefined; const after = row['after'] as Record<string, unknown> | undefined;
       const fields = { complaint: 'Relato', diagnosis: 'Diagnóstico', notes: 'Observações', discount: 'Desconto', status: 'Status' };

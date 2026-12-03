@@ -5,6 +5,7 @@ import { DataTable, type Column } from '@/components/system/data-table';
 import { PageHeader } from '@/components/system/page-header';
 import { EmptyState, LoadingState } from '@/components/system/states';
 import { OrderRouteError, OrderRouteNotFound } from '@/components/service-orders/route-states';
+import { ResendWhatsAppButton } from '@/components/service-orders/share-order';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -30,6 +31,7 @@ const columns: Column<Row>[] = [
   { key: 'status', header: 'Status', cell: row => <Badge variant="neutral" className="max-w-44 whitespace-normal">{orderLabels[row.status as keyof typeof orderLabels]}</Badge> },
   { key: 'date', header: 'Abertura', cell: row => formatDate(row.created_at), hideOnMobile: true },
   { key: 'total', header: 'Total', cell: row => formatBRL(row.total), align: 'right' },
+  { key: 'actions', header: '', cell: row => row.status === 'awaiting_approval' ? <ResendWhatsAppButton id={row.id} number={row.number} /> : null, align: 'right' },
 ];
 function Orders() {
   const search = orderSearchSchema.parse(Route.useSearch()); const navigate = Route.useNavigate(); const { rows, count, advanced } = useSuspenseQuery(ordersOptions(search)).data;

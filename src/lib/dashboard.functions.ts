@@ -17,7 +17,7 @@ export const getDashboard = createServerFn({ method: "GET" })
       context.supabase.from("service_orders").select("id", head).eq("organization_id", org);
     const [inProgress, awaiting, ready, recent, agenda] = await Promise.all([
       orders().in("status", ["approved", "in_progress"]),
-      orders().in("status", ["draft", "awaiting_approval"]),
+      orders().eq("status", "awaiting_approval"),
       orders().eq("status", "completed"),
       context.supabase
         .from("service_orders")

@@ -99,6 +99,7 @@ export async function generateOrderPdf(order: OrderDetail): Promise<Uint8Array> 
   return pdf.save();
 }
 export function pdfFile(bytes: Uint8Array, number: number) { return new File([new Uint8Array(bytes)], `orcamento-${number}.pdf`, { type: 'application/pdf' }); }
+export async function orderPdf(order: OrderDetail) { return pdfFile(await generateOrderPdf(order), order.number); }
 export function downloadFile(file: File) {
   const url = URL.createObjectURL(file); const a = document.createElement('a'); a.href = url; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000);
 }

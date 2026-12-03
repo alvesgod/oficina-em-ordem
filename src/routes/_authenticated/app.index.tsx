@@ -116,8 +116,18 @@ function Painel() {
         <StatCard
           label="Esperando resposta"
           value={stat(data?.stats.awaiting)}
-          hint="Orçamentos"
+          hint="Ver orçamentos"
           icon={Hourglass}
+          wrap={(card) => (
+            <Link
+              to="/app/ordens-de-servico"
+              search={{ status: "awaiting_approval" }}
+              aria-label={`Esperando resposta: ${data?.stats.awaiting ?? "—"} orçamentos aguardando aprovação. Ver lista`}
+              className="group block rounded-lg outline-none"
+            >
+              {card}
+            </Link>
+          )}
         />
         <StatCard label="Prontos p/ entregar" value={stat(data?.stats.ready)} icon={CheckCircle2} />
       </div>
