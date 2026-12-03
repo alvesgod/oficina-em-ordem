@@ -38,13 +38,13 @@
     }
   },
   "pacote_2026-12-03": {
-    "status": "aguardando_dono",
-    "pecas": [
-      "como-nao-ig",
-      "como-nao-tt",
-      "bloquinho-tt",
-      "oficina-grande-ig"
-    ],
-    "supervisor": "APROVADO rodada 3"
+    "status": "aprovado_dono",
+    "publicados": {
+      "como-nao-ig": "https://www.instagram.com/reel/DggEfuNSOyt/"
+    },
+    "agendados": {
+      "oficina-grande-ig": "2026-12-03 20:30 BRT"
+    },
+    "tiktok": "manual (sem API ainda)"
   }
 }
