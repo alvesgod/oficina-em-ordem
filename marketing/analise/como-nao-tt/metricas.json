@@ -1,0 +1,48 @@
+{
+ "arquivo": "como-nao-tt.mp4",
+ "duracao_s": 23.12,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 7,
+ "primeiro_corte_s": 0.93,
+ "cortes_por_10s": 3.0,
+ "maior_trecho_sem_corte_s": 5.47,
+ "tem_audio": true,
+ "mudancas_visuais": 18,
+ "mudancas_por_10s": 7.8,
+ "maior_trecho_parado_s": 3.75,
+ "volume_LUFS": -14.5,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Como não mandar orçamento no WhatsApp?"
+  },
+  {
+   "t": 2.5,
+   "texto": "Mensagem picada, preço solto, sem validade, sem garantia."
+  },
+  {
+   "t": 6.4,
+   "texto": "O cliente lê isso e pensa, será que tá caro?"
+  },
+  {
+   "t": 9.7,
+   "texto": "Aborrevei-te o certo, pdf com a sua logo, peça por peça, validade e garantia."
+  },
+  {
+   "t": 14.7,
+   "texto": "Feito no celular em 2 minutos."
+  },
+  {
+   "t": 17.1,
+   "texto": "Test grátis por 15 dias."
+  },
+  {
+   "t": 19.1,
+   "texto": "Link no perfil."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 159
+}

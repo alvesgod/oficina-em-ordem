@@ -1,0 +1,44 @@
+{
+ "arquivo": "bloquinho-tt.mp4",
+ "duracao_s": 20.53,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 9,
+ "primeiro_corte_s": 2.23,
+ "cortes_por_10s": 4.4,
+ "maior_trecho_sem_corte_s": 3.7,
+ "tem_audio": true,
+ "mudancas_visuais": 17,
+ "mudancas_por_10s": 8.3,
+ "maior_trecho_parado_s": 3.75,
+ "volume_LUFS": -13.6,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Aquele bloquinho de orçamento aí no balcão pode aposentar."
+  },
+  {
+   "t": 4.1,
+   "texto": "Agora o orçamento sai do celular em PDF com o atual logo e você manda no WhatsApp do cliente."
+  },
+  {
+   "t": 10.0,
+   "texto": "Essa mão de obra total validade e garantia."
+  },
+  {
+   "t": 13.0,
+   "texto": "Tudo certinho."
+  },
+  {
+   "t": 14.5,
+   "texto": "Test grátis por 15 dias."
+  },
+  {
+   "t": 16.5,
+   "texto": "Link no perfil."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 158
+}

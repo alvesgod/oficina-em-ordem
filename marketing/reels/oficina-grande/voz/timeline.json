@@ -1,0 +1,49 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Oficina pequena, orçamento de oficina grande.",
+   "speed": 0.88,
+   "pause": 0.3,
+   "file": "voz/00.wav",
+   "start": 0.35,
+   "end": 3.102
+  },
+  {
+   "id": "corpo1",
+   "text": "Seu cliente não vê o tamanho da sua oficina.",
+   "speed": 0.9,
+   "pause": 0.15,
+   "file": "voz/01.wav",
+   "start": 3.402,
+   "end": 5.782
+  },
+  {
+   "id": "corpo2",
+   "text": "Ele vê o orçamento que você manda.",
+   "speed": 0.9,
+   "pause": 1.0,
+   "file": "voz/02.wav",
+   "start": 5.932,
+   "end": 7.859
+  },
+  {
+   "id": "prova",
+   "text": "Logo, dados da oficina, peças, mão de obra, validade e garantia. Tudo num PDF.",
+   "speed": 0.9,
+   "pause": 0.25,
+   "file": "voz/03.wav",
+   "start": 8.859,
+   "end": 14.339
+  },
+  {
+   "id": "cta",
+   "text": "Quinze dias grátis. Link na bio!",
+   "speed": 0.9,
+   "file": "voz/04.wav",
+   "start": 14.589,
+   "end": 17.201
+  }
+ ],
+ "duration": 19.98
+}

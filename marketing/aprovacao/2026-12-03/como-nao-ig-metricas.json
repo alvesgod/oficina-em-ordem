@@ -1,0 +1,52 @@
+{
+ "arquivo": "como-nao-ig.mp4",
+ "duracao_s": 22.63,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 9,
+ "primeiro_corte_s": 0.93,
+ "cortes_por_10s": 4.0,
+ "maior_trecho_sem_corte_s": 5.23,
+ "tem_audio": true,
+ "mudancas_visuais": 19,
+ "mudancas_por_10s": 8.4,
+ "maior_trecho_parado_s": 3.5,
+ "volume_LUFS": -14.3,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Quando não mandar orçamento no WhatsApp."
+  },
+  {
+   "t": 2.5,
+   "texto": "Mensagem picada, preço solto, sem validade, sem garantia."
+  },
+  {
+   "t": 6.2,
+   "texto": "O cliente lê isso e pensa, será que tá caro."
+  },
+  {
+   "t": 9.2,
+   "texto": "Agora o jeito certo. PDF com a sua logo."
+  },
+  {
+   "t": 11.6,
+   "texto": "Peça por peça, total, validade e garantia."
+  },
+  {
+   "t": 14.4,
+   "texto": "Feito no celular em dois minutos."
+  },
+  {
+   "t": 16.6,
+   "texto": "Feche grátis por 15 dias."
+  },
+  {
+   "t": 18.8,
+   "texto": "Link na bio."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 166
+}

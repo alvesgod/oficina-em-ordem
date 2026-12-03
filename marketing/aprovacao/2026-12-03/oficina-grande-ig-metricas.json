@@ -1,0 +1,48 @@
+{
+ "arquivo": "oficina-grande-ig.mp4",
+ "duracao_s": 19.97,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 7,
+ "primeiro_corte_s": 1.4,
+ "cortes_por_10s": 3.5,
+ "maior_trecho_sem_corte_s": 3.97,
+ "tem_audio": true,
+ "mudancas_visuais": 17,
+ "mudancas_por_10s": 8.5,
+ "maior_trecho_parado_s": 3.25,
+ "volume_LUFS": -13.3,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Oficina pequena, orçamento de oficina grande."
+  },
+  {
+   "t": 3.4,
+   "texto": "Seu cliente não vê o tamanho da sua oficina."
+  },
+  {
+   "t": 6.0,
+   "texto": "Ele vê o orçamento que você manda."
+  },
+  {
+   "t": 8.9,
+   "texto": "Logo, dados da oficina, peças, mão de obra, validade e garantia."
+  },
+  {
+   "t": 13.2,
+   "texto": "Tudo num PDF."
+  },
+  {
+   "t": 14.6,
+   "texto": "15 dias grátis."
+  },
+  {
+   "t": 16.2,
+   "texto": "Link na bio."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 150
+}

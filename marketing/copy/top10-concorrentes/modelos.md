@@ -53,21 +53,21 @@ Regras do lote: voz Faber · 20–30 s · troca visual a cada ≤1,2 s (concorre
  {"id":"cta","text":"Teste grátis por quinze dias. Link na bio!","speed":0.9}]
 ```
 
-## 5. "Dinheiro jogado no lixo" — modelo: Simplo (#5) — v2 (correções do supervisor)
-**O que funciona lá:** metáfora de dinheiro perdido + cortes rápidos (pátio, elevador, pessoa).
-**Formato:** motion graphics (moedas caindo numa lixeira) · IG
+## 5. "Orçamento sem resposta" — modelo: Simplo (#5) — v3 (correções do supervisor, rodada 2)
+**O que funciona lá:** dor de oportunidade perdida + cortes rápidos (pátio, elevador, pessoa).
+**Formato:** motion graphics (lista de orçamentos com etiqueta "aguardando aprovação" piscando) · IG
 ```json
 [{"id":"hook","text":"Mandou orçamento e o cliente sumiu?","speed":0.88},
  {"id":"dor","text":"Você manda, o cliente não responde, e o orçamento fica esquecido.","speed":0.9},
- {"id":"app","text":"No Oficina em Ordem, o painel mostra quantos orçamentos estão esperando resposta.","speed":0.9},
- {"id":"acao","text":"Filtra por aguardando aprovação, abre o orçamento e manda de novo no WhatsApp.","speed":0.9},
+ {"id":"app","text":"No Oficina em Ordem, você marca o orçamento como aguardando aprovação.","speed":0.9},
+ {"id":"acao","text":"Depois filtra a lista, acha quem não respondeu e manda o PDF de novo no WhatsApp.","speed":0.9},
  {"id":"cta","text":"Teste grátis por quinze dias. Link na bio!","speed":0.9}]
 ```
-Corrigido: o app não tem "um toque" para chamar o cliente; a fala agora descreve o caminho real (filtro + reenviar).
+Corrigido: descreve só o caminho real do app (status manual + filtro + reenviar o PDF). Sem "um toque" e sem "dinheiro jogado no lixo".
 
-## 6. Desafio de 10 dias — modelo: Diego Mensor (#6) — v2 (correções do supervisor)
+## 6. Teste de 15 dias — modelo: Diego Mensor (#6) — v3 (correções do supervisor, rodada 2)
 **O que funciona lá:** desafio com prazo + risco zero ("se não aumentar…").
-**Formato:** motion graphics com contador 1→10 · IG + TikTok
+**Formato:** motion graphics com contador 1→15 · IG + TikTok
 ```json
 [{"id":"hook","text":"Mecânico, faz esse teste de quinze dias.","speed":0.88},
  {"id":"regra","text":"Todo orçamento que sair, manda em PDF com a tua logo. Nada de papel.","speed":0.9},

@@ -1,0 +1,5 @@
+[{"id":"hook","text":"Oficina pequena, orçamento de oficina grande.","speed":0.88,"pause":0.3},
+ {"id":"corpo1","text":"Seu cliente não vê o tamanho da sua oficina.","speed":0.9,"pause":0.15},
+ {"id":"corpo2","text":"Ele vê o orçamento que você manda.","speed":0.9,"pause":1.0},
+ {"id":"prova","text":"Logo, dados da oficina, peças, mão de obra, validade e garantia. Tudo num PDF.","speed":0.9,"pause":0.25},
+ {"id":"cta","text":"Quinze dias grátis. Link na bio!","speed":0.9}]

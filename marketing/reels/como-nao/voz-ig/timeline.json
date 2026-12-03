@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Como NÃO mandar orçamento no WhatsApp.",
+   "speed": 0.86,
+   "pause": 0.12,
+   "file": "como-nao/voz-ig/00.wav",
+   "start": 0.35,
+   "end": 2.359
+  },
+  {
+   "id": "errado",
+   "text": "Mensagem picada, preço solto, sem validade, sem garantia.",
+   "speed": 0.86,
+   "pause": 0.12,
+   "file": "como-nao/voz-ig/01.wav",
+   "start": 2.479,
+   "end": 6.066
+  },
+  {
+   "id": "cliente",
+   "text": "O cliente lê isso e pensa: será que tá caro?",
+   "speed": 0.86,
+   "pause": 0.18,
+   "file": "como-nao/voz-ig/02.wav",
+   "start": 6.186,
+   "end": 8.938
+  },
+  {
+   "id": "certo",
+   "text": "Agora o jeito certo: PDF com a sua logo, peça por peça, total, validade e garantia.",
+   "speed": 0.88,
+   "pause": 0.15,
+   "file": "como-nao/voz-ig/03.wav",
+   "start": 9.118,
+   "end": 14.203
+  },
+  {
+   "id": "tempo",
+   "text": "Feito no celular em dois minutos.",
+   "speed": 0.88,
+   "pause": 0.22,
+   "file": "como-nao/voz-ig/04.wav",
+   "start": 14.353,
+   "end": 16.443
+  },
+  {
+   "id": "cta",
+   "text": "Teste grátis por quinze dias. Link na bio!",
+   "speed": 0.9,
+   "file": "como-nao/voz-ig/05.wav",
+   "start": 16.663,
+   "end": 19.855
+  }
+ ],
+ "duration": 22.64
+}

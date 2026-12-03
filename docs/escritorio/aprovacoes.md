@@ -13,3 +13,8 @@
 | 03/12 | top10 #9 POV | v1 | VOLTAR | 58 | "nem pechincha" = promessa |
 | 03/12 | top10 #10 Lista de públicos | v1 | VOLTAR | 55 | gancho 11 palavras, quase igual ao concorrente |
 | 03/12 | top10 #2,#4–#10 | v2 | PENDENTE | – | correções aplicadas; revisão rodada 2 no pacote da manhã |
+| 03/12 | top10 #2,#4,#7,#8,#9,#10 | v2 | APROVADO | 83–89 | correções da rodada 1 resolvidas |
+| 03/12 | top10 #5 Orçamento sem resposta | v2 | VOLTAR | – | descrever caminho real do app; tirar "dinheiro no lixo" → v3 feita |
+| 03/12 | top10 #6 Teste de 15 dias | v2 | VOLTAR | – | contador 1→15 e título → v3 feita |
+| 03/12 | vídeos pacote 03/12 (4) | v1 | VOLTAR | 81–86 | legendas nas zonas da interface, faltou "total", PDF tarde, ritmo |
+| 03/12 | legendas.md pacote 03/12 | v1 | APROVADO | 88 | ajustes opcionais aplicados ("sem cartão", CTA TikTok) |

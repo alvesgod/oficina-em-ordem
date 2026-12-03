@@ -1,0 +1,48 @@
+{
+ "arquivo": "como-nao-tt.mp4",
+ "duracao_s": 22.7,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 9,
+ "primeiro_corte_s": 0.93,
+ "cortes_por_10s": 4.0,
+ "maior_trecho_sem_corte_s": 3.57,
+ "tem_audio": true,
+ "mudancas_visuais": 19,
+ "mudancas_por_10s": 8.4,
+ "maior_trecho_parado_s": 3.5,
+ "volume_LUFS": -14.3,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Como não mandar orçamento no whatsapp?"
+  },
+  {
+   "t": 2.5,
+   "texto": "Mensagem picada, preço solto, sem validade, sem garantia."
+  },
+  {
+   "t": 6.1,
+   "texto": "O cliente lê isso e pensa, será que tá caro?"
+  },
+  {
+   "t": 9.1,
+   "texto": "Agora vejo o certo, pdf com a sua logo, peça por peça, total, validade e garantia."
+  },
+  {
+   "t": 14.4,
+   "texto": "Feito o celular em dois minutos."
+  },
+  {
+   "t": 16.6,
+   "texto": "Cache grátis por 15 dias."
+  },
+  {
+   "t": 18.7,
+   "texto": "Link no perfil."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 165
+}

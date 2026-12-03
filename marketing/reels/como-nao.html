@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Display", Inter, sans-serif; color: #fff; background: #0d2a4f; }
+  #bg { position: absolute; inset: 0; background: #0d2a4f; }
+  #stage { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  .abs { position: absolute; }
+  .big { left: 0; right: 0; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -4px; line-height: .9; opacity: 0; }
+  #h1 { top: 260px; font-size: 150px; } #h2 { top: 410px; font-size: 300px; color: #ff3b2f; } #h3 { top: 700px; font-size: 64px; letter-spacing: -1px; padding: 0 60px; }
+  #xstamp { left: 640px; top: 380px; width: 300px; height: 300px; border: 22px solid #ff3b2f; border-radius: 50%; opacity: 0; display: grid; place-items: center; font-size: 210px; font-weight: 900; color: #ff3b2f; }
+  /* celular com WhatsApp */
+  #phone { left: 190px; top: 560px; width: 700px; height: 1180px; border-radius: 80px; background: #111; padding: 22px; box-shadow: 0 50px 100px rgba(0,0,0,.55); opacity: 0; }
+  #scr { width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #efe7dd; position: relative; }
+  #wahead { height: 130px; background: #075E54; display: flex; align-items: center; gap: 22px; padding: 30px 34px 0; font: 700 38px Inter, sans-serif; }
+  #wahead i { width: 70px; height: 70px; border-radius: 50%; background: #C9D6E8; display: block; }
+  #chat { position: absolute; left: 0; right: 0; top: 150px; bottom: 0; padding: 20px 26px; display: flex; flex-direction: column; gap: 16px; align-items: flex-end; }
+  .msg { background: #DCF8C6; color: #111; font: 600 40px Inter, sans-serif; padding: 16px 24px; border-radius: 22px 22px 6px 22px; box-shadow: 0 2px 2px rgba(0,0,0,.12); opacity: 0; transform-origin: 100% 100%; }
+  .msg small { color: #667; font-size: 24px; margin-left: 12px; }
+  #pdfmsg { background: #DCF8C6; color: #111; border-radius: 26px 26px 6px 26px; padding: 18px; width: 560px; opacity: 0; transform-origin: 100% 100%; }
+  #pdfmsg img { width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 14px; display: block; }
+  #pdfmsg div { font: 700 34px Inter, sans-serif; margin-top: 12px; display: flex; gap: 14px; align-items: center; }
+  #pdfmsg b { background: #e74c3c; color: #fff; font-size: 24px; padding: 6px 10px; border-radius: 8px; }
+  .tag { font-weight: 900; font-size: 92px; color: #ff3b2f; border: 12px solid #ff3b2f; border-radius: 24px; padding: 4px 32px; opacity: 0; background: rgba(13,42,79,.85); white-space: nowrap; }
+  #t1 { left: 50px; top: 250px; } #t2 { right: 50px; top: 420px; }
+  /* cliente */
+  #cli { inset: 0; opacity: 0; }
+  #avatar { left: 340px; top: 760px; width: 400px; height: 400px; border-radius: 50%; background: #C9D6E8; display: grid; place-items: center; font-size: 230px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  #think { left: 120px; top: 300px; right: 120px; background: #fff; color: #111827; border-radius: 60px; padding: 50px; text-align: center; font-weight: 900; font-size: 104px; letter-spacing: -3px; line-height: 1; }
+  #q1, #q2, #q3 { font-size: 200px; font-weight: 900; color: #F7931E; opacity: 0; }
+  #q1 { left: 90px; top: 1240px; } #q2 { left: 470px; top: 1300px; } #q3 { left: 840px; top: 1220px; }
+  /* jeito certo */
+  #ok { left: 0; right: 0; top: 200px; text-align: center; font-weight: 900; font-size: 150px; letter-spacing: -5px; line-height: .9; opacity: 0; }
+  #ok span { color: #4ade80; }
+  #zoom { inset: 0; overflow: hidden; opacity: 0; background: #fff; }
+  #zoom img { position: absolute; left: 0; top: 0; width: 1075px; transform-origin: 0 0; }
+  #hl { position: absolute; border: 12px solid #F7931E; border-radius: 26px; box-shadow: 0 0 0 4000px rgba(7,23,44,.45); opacity: 0; }
+  #lbl { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; }
+  #lbl span { display: inline-block; background: #F7931E; color: #fff; font-weight: 900; font-size: 92px; padding: 14px 44px; border-radius: 999px; letter-spacing: -2px; }
+  /* tempo */
+  #timer { inset: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+  #clock { font-weight: 900; font-size: 330px; letter-spacing: -12px; font-variant-numeric: tabular-nums; color: #F7931E; }
+  #timer p { margin: 0; font-weight: 900; font-size: 110px; letter-spacing: -3px; }
+  /* legenda */
+  #cap { position: absolute; left: 60px; right: 60px; top: 1290px; text-align: center; font-weight: 900; font-size: 68px; line-height: 1.12; background: rgba(7,23,44,.8); border-radius: 30px; padding: 16px 18px; display: none; }
+  #cap span { display: inline-block; margin: 0 8px; padding: 0 8px; border-radius: 14px; }
+  #cap span.on { background: #F7931E; -webkit-text-stroke: 0; text-shadow: none; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; opacity: 0; background: radial-gradient(100% 70% at 50% 40%, #1b4f8c 0%, #0b2242 70%); }
+  #end img { width: 900px; background: #fff; border-radius: 40px; padding: 40px 50px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #end .cta { background: #F7931E; font-weight: 900; font-size: 80px; padding: 34px 70px; border-radius: 999px; letter-spacing: -1px; }
+  #end .price { font-size: 52px; font-weight: 700; text-align: center; line-height: 1.25; } #end .price b { color: #F7931E; font-size: 78px; }
+  #end .handle { color: #C9D6E8; font-size: 52px; font-weight: 800; background: rgba(255,255,255,.08); padding: 18px 44px; border-radius: 999px; }
+  #end.b { background: #F7931E; } #end.b .cta { background: #123E73; } #end.b .price b { color: #123E73; } #end.b .handle { background: #123E73; color: #fff; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+  <div class="abs big" id="h1">Como</div><div class="abs big" id="h2">NÃO</div><div class="abs" id="xstamp">✕</div>
+  <div class="abs big" id="h3">mandar orçamento no WhatsApp</div>
+  <div class="abs" id="phone"><div id="scr"><div id="wahead"><i></i>Seu Cliente</div>
+    <div id="chat">
+      <div class="msg">pastilha 120<small>14:02</small></div>
+      <div class="msg">disco 180?<small>14:02</small></div>
+      <div class="msg">mao de obra 140<small>14:03</small></div>
+      <div class="msg">fica uns 440<small>14:03</small></div>
+      <div class="msg">ou 400 no pix<small>14:04</small></div>
+      <div class="msg">😅<small>14:04</small></div>
+      <div id="pdfmsg"><img src="../assets/pdf-1.png" alt=""><div><b>PDF</b>orcamento-128.pdf</div></div>
+    </div></div></div>
+  <div class="abs tag" id="t1">SEM VALIDADE</div><div class="abs tag" id="t2">SEM GARANTIA</div>
+  <div class="abs" id="cli"><div class="abs" id="think">“Será que tá caro?”</div><div class="abs" id="avatar">🤔</div><div class="abs" id="q1">?</div><div class="abs" id="q2">?</div><div class="abs" id="q3">?</div></div>
+  <div class="abs" id="ok">O JEITO<br><span>CERTO ✓</span></div>
+  <div class="abs" id="zoom"><img id="pg1" src="../assets/pdf-1.png" alt=""><img id="pg2" src="../assets/pdf-2.png" alt=""><div id="hl"></div><div id="lbl"><span id="lbltxt"></span></div></div>
+  <div class="abs" id="timer"><div id="clock">0:00</div><p>NO CELULAR</p></div>
+</div>
+<div id="cap"></div>
+<div id="end">
+  <img src="../marca/logo-horizontal.svg" alt="">
+  <div class="cta">Teste grátis 15 dias</div>
+  <div class="price">a partir de <b>R$ 49,90</b>/mês<br>no plano anual</div>
+  <div class="handle" id="handle">@oficinaem_ordem · link na bio</div>
+</div>
+<div id="flash"></div>
+<script type="module">
+const prm = new URLSearchParams(location.search);
+const VOZ = prm.get('voz') || 'voz-ig';
+if (prm.get('cta') === 'tt') document.getElementById('handle').textContent = '@oficinaem_ordem · link no perfil';
+const TL = await (await fetch(`como-nao/${VOZ}/timeline.json`)).json();
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b) => ease((t - a) / (b - a));
+const pulse = (t, a, d = .25) => (t < a || t > a + d) ? 0 : Math.sin(Math.PI * (t - a) / d);
+const vis = (el, o, tf = '') => { el.style.opacity = o; el.style.transform = tf; };
+const pop = (t, a, d = .25) => t < a ? 0 : back((t - a) / d);
+// tempos das palavras (mesma conta da legenda)
+const words = TL.lines.map(l => { const ws = l.text.split(' '); const tot = ws.reduce((a, w) => a + w.length + 1, 0); let acc = 0; return { l, ws: ws.map(w => { const a = l.start + (l.end - l.start) * acc / tot; acc += w.length + 1; return { w, a }; }) }; });
+const W = (id, re) => { const x = words.find(z => z.l.id === id); const w = x.ws.find(w => re.test(w.w)); return w ? w.a : x.l.start; };
+const H = L.hook, E = L.errado, C = L.cliente, R = L.certo, T = L.tempo, F = L.cta;
+const tVal = W('errado', /validade/i), tGar = W('errado', /garantia/i);
+const tLogo = W('certo', /logo/i), tPeca = W('certo', /peça/i), tTot = W('certo', /total/i), tVal2 = W('certo', /validade/i), tGar2 = W('certo', /garantia/i);
+const msgs = [...document.querySelectorAll('.msg')];
+const msgT = msgs.map((_, i) => E.start + i * ((E.end - E.start) / msgs.length));
+const zooms = [ // [início, página, x, y, w, h, rótulo] em px do PDF 1075 de largura
+  [tLogo - .1, 1, 70, 40, 600, 140, 'SUA LOGO'], [tPeca - .1, 1, 70, 860, 900, 160, 'PEÇA POR PEÇA'],
+  [tTot - .1, 1, 70, 1150, 420, 60, 'TOTAL'], [tVal2 - .1, 1, 70, 240, 480, 60, 'VALIDADE'], [tGar2 - .1, 2, 70, 95, 920, 110, 'GARANTIA']];
+let capCur = null; const cap = $('cap');
+
+window.renderFrame = (t) => {
+  // cortes de câmera (punch-in) a cada batida
+  const beats = [H.start, H.start + .6, H.start + 1.2, ...msgT, tVal, tGar, C.start, C.start + .9, C.start + 1.8, R.start, R.start + .6, ...zooms.map(z => z[0]), T.start, T.start + 1, F.start];
+  let k = 0; for (const b of beats) if (t >= b) k++;
+  const punch = [1, 1.08, 1.0, 1.12, 1.04][k % 5];
+  $('stage').style.transform = `scale(${punch}) rotate(${k % 2 ? -.6 : .6}deg)`;
+  const red = t > E.start + .2 && t < R.start - .1, green = t >= R.start && t < F.start;
+  $('bg').style.background = red ? (k % 2 ? '#3a0d0a' : '#5a1510') : green ? (k % 2 ? '#0b3b24' : '#0f4d2f') : (k % 2 ? '#0d2a4f' : '#123E73');
+  $('flash').style.opacity = pulse(t, H.start + .55, .12) * .5 + pulse(t, R.start - .05, .3) * .8 + pulse(t, F.start - .05, .3) * .9;
+
+  // gancho
+  const hOut = 1 - win(t, Math.max(H.end + .05, 3.0), Math.max(H.end + .2, 3.15));
+  vis($('h1'), (t >= H.start) * hOut, `scale(${2 - pop(t, H.start)})`);
+  vis($('h2'), (t >= H.start + .5) * hOut, `scale(${2.4 - 1.4 * pop(t, H.start + .5)})`);
+  vis($('xstamp'), (t >= H.start + .9) * hOut, `rotate(-12deg) scale(${2.5 - 1.5 * pop(t, H.start + .9, .2)})`);
+  vis($('h3'), (t >= H.start + 1.2) * hOut, `translateY(${(1 - pop(t, H.start + 1.2)) * 80}px)`);
+
+  // celular: mensagens picadas → depois o PDF
+  const pS = Math.max(E.start - .2, 3.1);
+  const phoneOn = (t >= pS && t < C.start - .05) || (t >= R.start && t < tLogo - .15);
+  const pin = t < C.start ? pop(t, pS, .35) : pop(t, R.start, .3);
+  vis($('phone'), phoneOn ? 1 : 0, `translateY(${(1 - pin) * 900}px) rotate(${t < C.start ? -2 : 2}deg)`);
+  msgs.forEach((m, i) => { const on = t >= msgT[i] && t < R.start; m.style.display = t >= R.start ? 'none' : 'block'; vis(m, on ? 1 : 0, `scale(${on ? pop(t, msgT[i], .2) : 0})`); });
+  vis($('pdfmsg'), t >= R.start + .3 ? 1 : 0, `scale(${pop(t, R.start + .3, .3)})`);
+  vis($('t1'), t >= tVal && t < C.start ? 1 : 0, `rotate(-8deg) scale(${2.4 - 1.4 * pop(t, tVal, .18)})`);
+  vis($('t2'), t >= tGar && t < C.start ? 1 : 0, `rotate(6deg) scale(${2.4 - 1.4 * pop(t, tGar, .18)})`);
+
+  // cliente desconfiado
+  const cOn = t >= C.start && t < C.end + .05;
+  vis($('cli'), cOn ? 1 : 0, `translateX(${Math.sin(t * 70) * 10 * pulse(t, C.start + 1.8, .4)}px)`);
+  $('think').style.transform = `scale(${pop(t, C.start + .2, .3)})`;
+  $('avatar').style.transform = `scale(${pop(t, C.start, .3)}) rotate(${Math.sin(t * 3) * 6}deg)`;
+  ['q1', 'q2', 'q3'].forEach((q, i) => vis($(q), t >= C.start + .9 + i * .35 ? 1 : 0, `scale(${pop(t, C.start + .9 + i * .35, .2)}) rotate(${(i - 1) * 14}deg)`));
+
+  // jeito certo
+  vis($('ok'), t >= C.end + .05 && t < R.start ? 1 : 0, `scale(${2 - pop(t, C.end + .05, .25)})`);
+  const zi = zooms.findLastIndex(z => t >= z[0]);
+  const zOn = zi >= 0 && t < T.start - .05;
+  $('zoom').style.opacity = zOn ? 1 : 0;
+  if (zOn) {
+    const [a, pg, x, y, w, h, lab] = zooms[zi];
+    const sc = Math.min(980 / w, 3.2), k2 = back((t - a) / .35);
+    const prev = zi > 0 ? zooms[zi - 1] : [0, pg, 0, 0, 1075, 1521];
+    const sp = Math.min(980 / prev[4], 3.2);
+    const s = pg === prev[1] ? sp + (sc - sp) * clamp(k2) : sc;
+    const cx = (x + w / 2), cy = (y + h / 2);
+    const tx = 540 - cx * s, ty = 960 - cy * s;
+    $('pg1').style.display = pg === 1 ? 'block' : 'none'; $('pg2').style.display = pg === 2 ? 'block' : 'none';
+    const img = pg === 1 ? $('pg1') : $('pg2'); img.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    const hl = $('hl'); hl.style.opacity = 1; hl.style.left = 540 - w * s / 2 - 20 + 'px'; hl.style.top = 960 - h * s / 2 - 20 + 'px'; hl.style.width = w * s + 40 + 'px'; hl.style.height = h * s + 40 + 'px';
+    $('lbltxt').textContent = lab; $('lbl').style.transform = `scale(${pop(t, a, .25)})`;
+  }
+
+  // tempo
+  const tOn = t >= T.start - .05 && t < F.start - .05;
+  vis($('timer'), tOn ? 1 : 0, `scale(${1 + pulse(t, T.start + 1.6, .3) * .08})`);
+  const secs = Math.round(clamp((t - T.start) / 1.6) * 120);
+  $('clock').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+
+  const e = win(t, F.start - .1, F.start + .25); vis($('end'), e, `scale(${1.08 - .08 * e})`); $('end').classList.toggle('b', t > F.end + .3); if (t > F.end + .3) $('end').style.transform = `scale(${1 + .04 * Math.sin((t - F.end) * 6)})`;
+  // legenda (fora no gancho, que já é texto gigante, e no card final)
+  // legenda em blocos de 4 palavras (≤2 linhas), acima da zona da interface
+  { const cap = $('cap'); const skip = ['hook', 'cta'];
+  const cl = [...words].reverse().find(c => t >= c.l.start - .05 && t < c.l.end + .25 && !skip.includes(c.l.id));
+  let ch = null;
+  if (cl) { let wi = cl.ws.findLastIndex(w => t >= w.a); if (wi < 0) wi = 0; const c0 = Math.floor(wi / 4) * 4; ch = { key: cl.l.id + c0, ws: cl.ws.slice(c0, c0 + 4), end: cl.ws[c0 + 4] ? cl.ws[c0 + 4].a : cl.l.end }; }
+  const key = ch ? ch.key : ''; if (key !== cap.dataset.k) { cap.innerHTML = ch ? ch.ws.map(w => `<span>${w.w}</span>`).join(' ') : ''; cap.dataset.k = key; }
+  cap.style.display = ch ? 'block' : 'none';
+  if (ch) ch.ws.forEach((w, i) => { const s = cap.children[i]; s.style.opacity = clamp((t - w.a) / .08); s.style.transform = `scale(${.6 + .4 * back((t - w.a) / .15)})`; s.classList.toggle('on', t >= w.a && t < (ch.ws[i + 1] ? ch.ws[i + 1].a : ch.end)); }); }
+
+};
+window.ready = true;
+</script>
+</body>
+</html>

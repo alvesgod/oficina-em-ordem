@@ -1,0 +1,60 @@
+{
+ "arquivo": "como-nao-ig.mp4",
+ "duracao_s": 22.92,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 8,
+ "primeiro_corte_s": 0.93,
+ "cortes_por_10s": 3.5,
+ "maior_trecho_sem_corte_s": 3.97,
+ "tem_audio": true,
+ "mudancas_visuais": 19,
+ "mudancas_por_10s": 8.3,
+ "maior_trecho_parado_s": 3.5,
+ "volume_LUFS": -14.2,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Como não mandar orçamento no WhatsApp?"
+  },
+  {
+   "t": 2.7,
+   "texto": "Mensagem picada, preço solto, sem validade, sem garantia."
+  },
+  {
+   "t": 6.3,
+   "texto": "O cliente lê isso e pensa, será que tá caro?"
+  },
+  {
+   "t": 9.5,
+   "texto": "Agora o jeito certo."
+  },
+  {
+   "t": 10.8,
+   "texto": "Pidefe com a sua logo."
+  },
+  {
+   "t": 12.0,
+   "texto": "Peça por peça."
+  },
+  {
+   "t": 13.0,
+   "texto": "Validade e garantia."
+  },
+  {
+   "t": 14.7,
+   "texto": "Feito no celular em dois minutos."
+  },
+  {
+   "t": 17.0,
+   "texto": "Desche grátis por 15 dias."
+  },
+  {
+   "t": 19.1,
+   "texto": "Link na bio."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 161
+}
