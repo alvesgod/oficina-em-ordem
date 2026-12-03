@@ -20,3 +20,9 @@
 | 03/12 | legendas.md pacote 03/12 | v1 | APROVADO | 88 | ajustes opcionais aplicados ("sem cartão", CTA TikTok) |
 | 03/12 | vídeos pacote 03/12 (4) | v2 | VOLTAR | 72–84 | carimbo/gancho no topo, PDF em 42%, legenda sobre PDF/total, "tua"≠"sua" → v3 feita |
 | 03/12 | legendas.md pacote 03/12 | v2 | APROVADO | 88 | "Quinze" → "15" aplicado |
+| 03/12 | como-nao-ig.mp4 | v3 | APROVADO | 86 | correções da rodada 2 resolvidas |
+| 03/12 | como-nao-tt.mp4 | v3 | APROVADO | 86 | idem |
+| 03/12 | bloquinho-tt.mp4 | v3 | APROVADO | 84 | idem |
+| 03/12 | oficina-grande-ig.mp4 | v3 | APROVADO | 82 | idem |
+| 03/12 | legendas.md | v3 | APROVADO | 90 | — |
+| 03/12 | pacote 03/12 | – | ENVIADO AO DONO | – | aguardando "aprovado" |
