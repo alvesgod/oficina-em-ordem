@@ -27,4 +27,4 @@
 | 03/12 | legendas.md | v3 | APROVADO | 90 | — |
 | 03/12 | pacote 03/12 | – | ENVIADO AO DONO | – | aguardando "aprovado" |
 | 03/12 | pacote 03/12 (4 vídeos) | v3 | APROVADO PELO DONO | – | IG como-não publicado 18h14 (instagram.com/reel/DggEfuNSOyt); IG oficina-grande agendado 20h30; TikTok manual |
-| 03/12 | e-mails de autenticação (auth-templates.json) | v2 | APROVADO | 90 | aplicado no Supabase Auth + site_url corrigido; entrega depende de SMTP próprio (domínio) |
+| 03/12 | e-mails de autenticação (auth-templates.json) | v2 | APROVADO | 90 | pronto; Supabase só aceita templates com SMTP próprio → aplicar junto com o domínio; site_url corrigido |
