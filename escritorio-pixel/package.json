@@ -2,7 +2,7 @@
   "name": "escritorio-oficina-em-ordem",
   "displayName": "Escritório Oficina em Ordem",
   "description": "O escritório de agentes do Oficina em Ordem em pixel art: quem está trabalhando e em quê.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "oficinaemordem",
   "engines": { "vscode": "^1.80.0" },
   "categories": ["Visualization"],

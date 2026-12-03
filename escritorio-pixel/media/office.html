@@ -23,14 +23,14 @@ const px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x) * S, M
 const text = (s, x, y, c = '#fff', size = 9, bg) => { const f = Math.round(size * 2.6); g.font = `bold ${f}px ui-monospace, Menlo, monospace`; g.textAlign = 'center'; const w = g.measureText(s).width; if (bg) { g.fillStyle = bg; g.fillRect(x * S - w / 2 - 8, y * S - f - 2, w + 16, f + 10); } g.fillStyle = c; g.fillText(s, x * S, y * S); };
 
 const NOMES = {
-  'claude': 'Claude · Diretor', 'estrategista-produto': 'Estrategista', 'arquiteto-produto': 'Arquiteto', 'desenvolvedor': 'Dev', 'revisor-qa': 'QA', 'juridico-lgpd': 'Jurídico',
+  'claude': 'Claude · Diretor', 'supervisor-criativo': 'Supervisor', 'estrategista-produto': 'Estrategista', 'arquiteto-produto': 'Arquiteto', 'desenvolvedor': 'Dev', 'revisor-qa': 'QA', 'juridico-lgpd': 'Jurídico',
   'social-media': 'Social Media', 'copywriter': 'Copy', 'designer-marca': 'Designer', 'criador-conteudo': 'Vídeo 3D', 'gestor-trafego': 'Tráfego', 'pesquisador-mercado': 'Pesquisa',
   'analista-dados': 'Dados', 'analista-ofertas': 'Ofertas', 'vendas-whatsapp': 'Vendas', 'sucesso-cliente': 'Sucesso'
 };
 const TIMES = [
   { nome: 'PRODUTO & DEV', x0: 6, cor: '#1e3a5f', ids: ['estrategista-produto', 'arquiteto-produto', 'desenvolvedor', 'revisor-qa', 'juridico-lgpd'] },
   { nome: 'MARKETING', x0: 110, cor: '#5b2a12', ids: ['social-media', 'copywriter', 'designer-marca', 'criador-conteudo', 'gestor-trafego', 'pesquisador-mercado'] },
-  { nome: 'DIRETORIA & VENDAS', x0: 214, cor: '#173d2a', ids: ['claude', 'analista-dados', 'analista-ofertas', 'vendas-whatsapp', 'sucesso-cliente'] },
+  { nome: 'DIRETORIA & VENDAS', x0: 214, cor: '#173d2a', ids: ['claude', 'supervisor-criativo', 'analista-dados', 'analista-ofertas', 'vendas-whatsapp', 'sucesso-cliente'] },
 ];
 let team = Object.keys(NOMES).filter(k => k !== 'claude').map(id => ({ id, desc: '' }));
 let status = { agentes: { claude: { estado: 'trabalhando', tarefa: 'Coordenando o escritório' } } };
