@@ -21,7 +21,7 @@ Todos os vídeos são 3D gerados por script (este estúdio). 4 pilares em rodíz
 ## Calendário — semanas 1 e 2
 | Dia | Formato | Peça | Pilar |
 |---|---|---|---|
-| Seg S1 | Reel 3D 23s narrado | **Papel → PDF** (pronto: reels/papel-para-pdf-v2.mp4) | 1 |
+| Seg S1 | Reel 3D 23s narrado | **Papel → PDF** (pronto: reels/papel-para-pdf-v2-dora.mp4) | 1 |
 | Qua S1 | Carrossel 5 lâminas | "4 dinheiros que a oficina perde no papel" | 1 |
 | Sex S1 | Reel 3D | Placa digitada → histórico completo do carro | 2 |
 | Seg S2 | Reel 3D | "Seu cliente recebe isso" (WhatsApp + PDF) | 3 |
@@ -38,7 +38,7 @@ Cliente vê um documento profissional → confia mais → aprova mais serviço.
 #oficinamecanica #mecanico #mecanicoautomotivo #autocenter #orcamento #gestaodeoficina #oficina
 
 ## Padrão de todo reel (v2)
-- Narração gerada (voz Faber, Piper TTS) + batida sintetizada + efeitos (sem direitos autorais)
+- Narração gerada: voz feminina **Dora** (Kokoro, `narrar.py ... dora`) — padrão aprovado; vídeo segue o tempo da voz via `?voz=voz-dora` + batida sintetizada + efeitos (sem direitos autorais)
 - Gancho em 1s ("Mecânico, para tudo!"), legenda palavra por palavra, carimbos de dor, cards do app, card final com preço, teste grátis e @oficinaem_ordem
 - Pipeline: roteiro.json → `python3 /home/user/voz/narrar.py` → cena HTML lê voz/timeline.json → `node render.mjs` → `python3 mixar.py timeline sfx.json mix.wav` → ffmpeg junta
 

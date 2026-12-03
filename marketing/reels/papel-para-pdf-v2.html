@@ -70,6 +70,11 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const TL = await (await fetch('papel-para-pdf/voz/timeline.json')).json();
+// ?voz=voz-dora: o vídeo segue o tempo de outra narração (cena feita no tempo de voz/)
+const VOZ = new URLSearchParams(location.search).get('voz');
+const NT = VOZ ? await (await fetch(`papel-para-pdf/${VOZ}/timeline.json`)).json() : TL;
+const knots = [[0, 0], ...TL.lines.flatMap((l, i) => [[NT.lines[i].start, l.start], [NT.lines[i].end, l.end]]), [NT.duration, TL.duration]];
+const warp = t => { for (let i = 1; i < knots.length; i++) { const [a0, b0] = knots[i - 1], [a1, b1] = knots[i]; if (t <= a1) return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); } return t; };
 const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -243,6 +248,7 @@ window.renderFrame = (t) => {
   if (cl !== capCur) { cap.innerHTML = cl ? cl.words.map(w => `<span>${w.w}</span>`).join(' ') : ''; capCur = cl; }
   if (cl) cl.words.forEach((w, i) => { const s = cap.children[i]; const a = clamp((t - w.a) / .08); s.style.opacity = a; s.style.transform = `scale(${.6 + .4 * back((t - w.a) / .15)})`; s.classList.toggle('on', t >= w.a && (i === cl.words.length - 1 ? t < cl.l.end : t < cl.words[i + 1].a)); });
 };
+const draw = window.renderFrame; window.renderFrame = t => draw(warp(t));
 window.ready = true;
 </script>
 </body>
