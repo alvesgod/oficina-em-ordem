@@ -12,17 +12,6 @@ export async function membership(client: SupabaseClient<Database>, userId: strin
   return result.data;
 }
 
-/**
- * Untyped view of the same authenticated (RLS-bound) client, for tables/columns added after the
- * generated types were last refreshed (agenda_events, organizations quote settings).
- * Remove once src/integrations/supabase/types.ts is regenerated.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function loose(client: SupabaseClient<Database>): SupabaseClient<any> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return client as unknown as SupabaseClient<any>;
-}
-
 /** Removes characters that would break PostgREST filter syntax in .or()/.ilike(). */
 export function searchTerm(value: string) {
   return value

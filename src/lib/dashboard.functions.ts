@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { loose, membership } from "./tenant";
+import { membership } from "./tenant";
 import { addDays, localToIso, todayLocal } from "./registry";
 import { calculateOrder } from "./service-orders";
 
@@ -27,7 +27,7 @@ export const getDashboard = createServerFn({ method: "GET" })
         .eq("organization_id", org)
         .order("created_at", { ascending: false })
         .limit(6),
-      loose(context.supabase)
+      context.supabase
         .from("agenda_events")
         .select("id,title,starts_at,status", { count: "exact" })
         .eq("organization_id", org)

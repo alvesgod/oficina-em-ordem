@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { loose, membership } from "./tenant";
+import { membership } from "./tenant";
 import { addDays, agendaInput, agendaStatuses, idInput, localToIso, rangeInput } from "./registry";
 import { z } from "zod";
 
@@ -23,7 +23,7 @@ export const listAgenda = createServerFn({ method: "GET" })
   .handler(async ({ data, context }) => {
     const member = await membership(context.supabase, context.userId);
     const org = member.organization_id;
-    const events = await loose(context.supabase)
+    const events = await context.supabase
       .from("agenda_events")
       .select("id,title,starts_at,duration_minutes,status,notes,customer_id,vehicle_id")
       .eq("organization_id", org)
@@ -79,7 +79,7 @@ export const saveAgendaEvent = createServerFn({ method: "POST" })
       notes: data.notes,
       status: data.status,
     };
-    const table = loose(context.supabase).from("agenda_events");
+    const table = context.supabase.from("agenda_events");
     const result = data.id
       ? await table
           .update(row)
@@ -103,7 +103,7 @@ export const setAgendaStatus = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const member = await membership(context.supabase, context.userId);
-    const result = await loose(context.supabase)
+    const result = await context.supabase
       .from("agenda_events")
       .update({ status: data.status })
       .eq("organization_id", member.organization_id)
@@ -117,7 +117,7 @@ export const deleteAgendaEvent = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => idInput.parse(input))
   .handler(async ({ data, context }) => {
     const member = await membership(context.supabase, context.userId);
-    const result = await loose(context.supabase)
+    const result = await context.supabase
       .from("agenda_events")
       .delete()
       .eq("organization_id", member.organization_id)
