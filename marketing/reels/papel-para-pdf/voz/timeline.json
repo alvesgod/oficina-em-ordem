@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Mecânico, para tudo!",
+   "speed": 0.85,
+   "pause": 0.1,
+   "file": "voz/00.wav",
+   "start": 0.35,
+   "end": 1.941
+  },
+  {
+   "id": "dor",
+   "text": "Seu orçamento ainda é no papel?",
+   "speed": 0.9,
+   "file": "voz/01.wav",
+   "start": 2.041,
+   "end": 3.968
+  },
+  {
+   "id": "problemas",
+   "text": "Papel some, rasga, e o cliente desconfia do preço.",
+   "speed": 0.9,
+   "pause": 0.25,
+   "file": "voz/02.wav",
+   "start": 4.148,
+   "end": 7.468
+  },
+  {
+   "id": "solucao",
+   "text": "Com o Oficina em Ordem, você monta o orçamento no celular,",
+   "speed": 0.9,
+   "pause": 0.05,
+   "file": "voz/03.wav",
+   "start": 7.718,
+   "end": 10.656
+  },
+  {
+   "id": "pdf",
+   "text": "e ele sai em PDF, com a logo da sua oficina.",
+   "speed": 0.9,
+   "file": "voz/04.wav",
+   "start": 10.706,
+   "end": 13.527
+  },
+  {
+   "id": "whats",
+   "text": "Manda direto no WhatsApp do cliente, em dois minutos.",
+   "speed": 0.9,
+   "pause": 0.3,
+   "file": "voz/05.wav",
+   "start": 13.707,
+   "end": 16.876
+  },
+  {
+   "id": "cta",
+   "text": "Teste grátis por quinze dias. Link na bio!",
+   "speed": 0.9,
+   "file": "voz/06.wav",
+   "start": 17.176,
+   "end": 20.357
+  }
+ ],
+ "duration": 23.14
+}

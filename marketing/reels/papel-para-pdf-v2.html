@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Display", Inter, sans-serif; }
+  #bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 35%, #1b4f8c 0%, #0d2a4f 55%, #07172c 100%); }
+  #bgred { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 35%, #5a1a12 0%, #2a0d0a 60%, #120505 100%); opacity: 0; }
+  canvas { position: absolute; inset: 0; }
+  .o { color: #F7931E; }
+  .layer { position: absolute; left: 0; right: 0; opacity: 0; text-align: center; }
+  #hook { top: 560px; color: #fff; font-weight: 900; font-size: 150px; line-height: .95; letter-spacing: -4px; text-transform: uppercase; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  #hook .o { display: block; font-size: 190px; }
+  #q { top: 150px; color: #fff; font-weight: 800; font-size: 96px; line-height: 1.02; letter-spacing: -3px; padding: 0 60px; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+  .stamp { position: absolute; color: #ff3b2f; border: 14px solid #ff3b2f; border-radius: 26px; padding: 6px 40px; font-weight: 900; font-size: 130px; letter-spacing: 2px; opacity: 0; background: rgba(255,255,255,.06); text-shadow: 0 0 1px #ff3b2f; mix-blend-mode: screen; }
+  #s1 { left: 90px; top: 620px; }
+  #s2 { right: 80px; top: 900px; }
+  #s3 { left: 60px; top: 1200px; font-size: 92px; }
+  #sol { top: 120px; color: #fff; font-weight: 800; font-size: 78px; letter-spacing: -2px; line-height: 1.05; padding: 0 60px; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  .card { position: absolute; background: #fff; color: #111827; border-radius: 30px; padding: 26px 34px; font: 700 44px Inter, sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.45); opacity: 0; display: flex; gap: 20px; align-items: center; white-space: nowrap; }
+  .card small { display: block; font-size: 28px; color: #6b7280; font-weight: 600; }
+  .card .ic { width: 74px; height: 74px; border-radius: 20px; background: #C9D6E8; display: grid; place-items: center; font-size: 42px; }
+  #c1 { left: 40px; top: 560px; } #c2 { right: 40px; top: 760px; } #c3 { left: 40px; top: 1000px; } #c4 { right: 40px; top: 1220px; }
+  #c4 .ic { background: #F7931E; }
+  #logoChip { position: absolute; left: 50%; top: 380px; transform: translateX(-50%); background: #F7931E; color: #fff; font-weight: 900; font-size: 64px; padding: 22px 48px; border-radius: 999px; opacity: 0; white-space: nowrap; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  #bubble { position: absolute; right: 50px; top: 1180px; background: #DCF8C6; color: #111; border-radius: 34px 34px 8px 34px; padding: 30px 38px; font: 700 46px Inter, sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.45); opacity: 0; }
+  #bubble .row { display: flex; gap: 20px; align-items: center; }
+  #bubble .pdf { width: 80px; height: 96px; background: #e74c3c; border-radius: 12px; color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 900; }
+  #bubble small { display: block; color: #667; font-size: 30px; font-weight: 600; }
+  #bubble .tick { color: #34B7F1; font-size: 34px; text-align: right; margin-top: 6px; }
+  #timer { position: absolute; left: 50px; top: 1020px; background: #111827; color: #fff; border: 6px solid #F7931E; border-radius: 999px; padding: 18px 40px; font: 900 72px Inter, sans-serif; opacity: 0; font-variant-numeric: tabular-nums; }
+  #cap { position: absolute; left: 50px; right: 50px; bottom: 210px; text-align: center; font-weight: 900; font-size: 74px; line-height: 1.12; letter-spacing: -1px; color: #fff; }
+  #cap span { display: inline-block; margin: 0 10px; padding: 0 8px; border-radius: 14px; opacity: .0; -webkit-text-stroke: 3px #07172c; paint-order: stroke fill; text-shadow: 0 6px 20px rgba(0,0,0,.7); }
+  #cap span.on { background: #F7931E; -webkit-text-stroke: 0; color: #fff; text-shadow: none; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 46px; opacity: 0; background: radial-gradient(100% 70% at 50% 40%, #1b4f8c 0%, #0b2242 70%); }
+  #end img { width: 900px; background: #fff; border-radius: 40px; padding: 40px 50px; box-sizing: border-box; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #end .cta { background: #F7931E; color: #fff; font-weight: 900; font-size: 80px; padding: 34px 70px; border-radius: 999px; letter-spacing: -1px; box-shadow: 0 20px 50px rgba(247,147,30,.45); }
+  #end .price { color: #fff; font-size: 58px; font-weight: 700; }
+  #end .price b { color: #F7931E; font-size: 82px; }
+  #end .handle { color: #C9D6E8; font-size: 54px; font-weight: 800; background: rgba(255,255,255,.08); padding: 18px 44px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="bgred"></div>
+<div class="layer" id="hook">Mecânico,<span class="o">para tudo!</span></div>
+<div class="layer" id="q">Seu orçamento ainda é no <span class="o">papel?</span></div>
+<div class="stamp" id="s1">SOME</div>
+<div class="stamp" id="s2">RASGA</div>
+<div class="stamp" id="s3">CLIENTE DESCONFIA</div>
+<div class="layer" id="sol">Monta no <span class="o">celular</span></div>
+<div class="card" id="c1"><div class="ic">👤</div><div><small>Cliente</small>João Pereira</div></div>
+<div class="card" id="c2"><div class="ic">🚗</div><div><small>Placa</small>ABC1D23</div></div>
+<div class="card" id="c3"><div class="ic">🔧</div><div><small>Pastilha + disco</small>R$ 380,00</div></div>
+<div class="card" id="c4"><div class="ic">✅</div><div><small>Total</small>R$ 520,00</div></div>
+<div id="logoChip">PDF com a SUA logo</div>
+<div id="timer">⏱ 0:00</div>
+<div id="bubble"><div class="row"><div class="pdf">PDF</div><div>orcamento-128.pdf<small>1 página · 84 kB</small></div></div><div class="tick">14:32 ✓✓</div></div>
+<div id="cap"></div>
+<div id="end">
+  <img src="../marca/logo-horizontal.svg" alt="">
+  <div class="cta">Teste grátis 15 dias</div>
+  <div class="price">a partir de <b>R$ 49,90</b>/mês</div>
+  <div class="handle">@oficinaem_ordem · link na bio</div>
+</div>
+<div id="flash"></div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const TL = await (await fetch('papel-para-pdf/voz/timeline.json')).json();
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.insertBefore(renderer.domElement, document.getElementById('hook'));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
+scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 4, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xF7931E, 2.0); rim.position.set(-4, -2, -3); scene.add(rim);
+
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b) => ease((t - a) / (b - a));
+const pulse = (t, a, d = .25) => (t < a || t > a + d) ? 0 : Math.sin(Math.PI * (t - a) / d);
+
+// ---------- gears & bolts (background mechanics) ----------
+function gearGeo(r, teeth, depth) {
+  const s = new THREE.Shape(), n = teeth * 4;
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, rr = (i % 4 < 2) ? r : r * .82;
+    i ? s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  const hole = new THREE.Path(); hole.absarc(0, 0, r * .3, 0, Math.PI * 2, true); s.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2, curveSegments: 6 });
+  g.center(); return g;
+}
+const steel = new THREE.MeshStandardMaterial({ color: 0xb8c2cc, metalness: .85, roughness: .3 });
+const orange = new THREE.MeshStandardMaterial({ color: 0xF7931E, metalness: .5, roughness: .35 });
+const bits = [];
+for (let i = 0; i < 16; i++) {
+  const isGear = i % 3 !== 2;
+  const m = new THREE.Mesh(isGear ? gearGeo(.35 + rnd() * .45, 8 + Math.floor(rnd() * 6), .18) : new THREE.CylinderGeometry(.22, .22, .3, 6), i % 4 === 0 ? orange : steel);
+  bits.push({ m, x: (rnd() - .5) * 7, y: (rnd() - .5) * 11, z: -3 - rnd() * 4, sp: (rnd() - .5) * 2, rx: rnd() * 3, ph: rnd() * 6 });
+  scene.add(m);
+}
+
+// ---------- papers ----------
+function paperTexture(i) {
+  const c = document.createElement('canvas'); c.width = 300; c.height = 420; const g = c.getContext('2d');
+  g.fillStyle = i % 3 ? '#f3eedf' : '#fbf7ea'; g.fillRect(0, 0, 300, 420);
+  g.strokeStyle = 'rgba(120,150,200,.35)'; g.lineWidth = 1;
+  for (let y = 40; y < 420; y += 26) { g.beginPath(); g.moveTo(0, y); g.lineTo(300, y); g.stroke(); }
+  g.strokeStyle = '#1d3f8f'; g.fillStyle = '#1d3f8f'; g.lineWidth = 2.2; g.font = 'italic 600 24px Inter';
+  const words = ['Freio', 'Óleo 5w30', 'Pastilha', 'Mão de obra', 'R$ 350', 'Filtro', 'Correia', 'Total?'];
+  for (let y = 62; y < 400; y += 52) {
+    if (rnd() < .45) g.fillText(words[Math.floor(rnd() * words.length)], 18 + rnd() * 30, y);
+    else { g.beginPath(); let x = 18; g.moveTo(x, y); while (x < 250 + rnd() * 30) { x += 6; g.lineTo(x, y + Math.sin(x * .4 + i) * 4 * rnd()); } g.stroke(); }
+  }
+  g.fillStyle = 'rgba(90,60,20,.25)'; g.beginPath(); g.arc(220, 330, 40 + rnd() * 20, 0, 7); g.fill(); // mancha de graxa
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const papers = [];
+for (let i = 0; i < 30; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.26), new THREE.MeshStandardMaterial({ map: paperTexture(i), side: THREE.DoubleSide, roughness: .9 }));
+  papers.push({ m, x: (rnd() - .5) * 5.5, y: 6 + rnd() * 9, z: (rnd() - .5) * 3 - .5, rx: rnd() * 6, ry: rnd() * 6, rz: rnd() * 6, s: .6 + rnd() * .6, sp: 1.6 + rnd() * 1.6, d: rnd() * 8, tear: rnd() < .5 });
+  scene.add(m);
+}
+
+// ---------- phone ----------
+const phone = new THREE.Group();
+phone.add(new THREE.Mesh(new RoundedBoxGeometry(2.3, 4.7, 0.24, 8, 0.28), new THREE.MeshStandardMaterial({ color: 0x15181d, metalness: .6, roughness: .3 })));
+const pdfTex = await new THREE.TextureLoader().loadAsync('../assets/pdf-1.png');
+pdfTex.colorSpace = THREE.SRGBColorSpace; pdfTex.anisotropy = 8;
+const screenAspect = 2.1 / 4.45, pdfAspect = pdfTex.image.width / pdfTex.image.height;
+pdfTex.repeat.set(1, screenAspect / pdfAspect); pdfTex.offset.set(0, 1 - pdfTex.repeat.y);
+const pdfScreen = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 4.45), new THREE.MeshBasicMaterial({ map: pdfTex, toneMapped: false }));
+pdfScreen.position.z = 0.125; phone.add(pdfScreen);
+// app screen (form being filled)
+const appC = document.createElement('canvas'); appC.width = 630; appC.height = 1335; const ag = appC.getContext('2d');
+const appTex = new THREE.CanvasTexture(appC); appTex.colorSpace = THREE.SRGBColorSpace;
+function drawApp(k) { // k = quantos campos preenchidos (0..4)
+  ag.fillStyle = '#F4F6FA'; ag.fillRect(0, 0, 630, 1335);
+  ag.fillStyle = '#123E73'; ag.fillRect(0, 0, 630, 190);
+  ag.fillStyle = '#fff'; ag.font = '800 46px Inter'; ag.fillText('Novo orçamento', 40, 140);
+  const rows = [['Cliente', 'João Pereira'], ['Veículo', 'ABC1D23 · Gol 1.6'], ['Serviço', 'Pastilha + disco'], ['Peças', 'R$ 380,00'], ['Mão de obra', 'R$ 140,00']];
+  rows.forEach(([l, v], i) => {
+    const y = 240 + i * 175; ag.fillStyle = '#fff'; ag.beginPath(); ag.roundRect(30, y, 570, 140, 24); ag.fill();
+    ag.fillStyle = '#6b7280'; ag.font = '600 30px Inter'; ag.fillText(l, 60, y + 50);
+    ag.fillStyle = i < k ? '#111827' : '#c4c9d1'; ag.font = '700 40px Inter'; ag.fillText(i < k ? v : '—', 60, y + 105);
+  });
+  ag.fillStyle = k >= 4 ? '#F7931E' : '#d1d5db'; ag.beginPath(); ag.roundRect(30, 1150, 570, 130, 65); ag.fill();
+  ag.fillStyle = '#fff'; ag.font = '800 44px Inter'; ag.textAlign = 'center'; ag.fillText('Gerar PDF', 315, 1230); ag.textAlign = 'left';
+  appTex.needsUpdate = true;
+}
+let appK = -1;
+const appScreen = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 4.45), new THREE.MeshBasicMaterial({ map: appTex, toneMapped: false }));
+appScreen.position.z = 0.126; phone.add(appScreen);
+const notch = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.4, 4, 12), new THREE.MeshBasicMaterial({ color: 0x0a0a0a }));
+notch.rotation.z = Math.PI / 2; notch.position.set(0, 2.08, 0.13); phone.add(notch);
+scene.add(phone);
+
+// ---------- captions (palavra por palavra) ----------
+const cap = document.getElementById('cap');
+const capLines = TL.lines.map(l => {
+  const words = l.text.split(' '); const tot = words.reduce((a, w) => a + w.length + 1, 0); let acc = 0;
+  return { l, words: words.map(w => { const a = l.start + (l.end - l.start) * acc / tot; acc += w.length + 1; return { w, a }; }) };
+});
+let capCur = null;
+
+const $ = id => document.getElementById(id);
+const set = (id, o, tf = '') => { const e = $(id); e.style.opacity = o; e.style.transform = tf; };
+const stamp = (id, a, out, rot) => { const k = back((0 + (window._t - a)) / .18); const o = window._t < a ? 0 : (1 - win(window._t, out, out + .25)); set(id, o, `rotate(${rot}deg) scale(${2.4 - 1.4 * k})`); };
+
+window.renderFrame = (t) => {
+  window._t = t;
+  const sol = L.solucao.start, pdfT = L.pdf.start, wa = L.whats.start, cta = L.cta.start;
+  // camera shake on impacts
+  const shake = pulse(t, .3, .35) + pulse(t, 4.45, .2) * .7 + pulse(t, 5.05, .2) * .7 + pulse(t, 6.2, .2) * .7 + pulse(t, cta, .35);
+  camera.position.set(Math.sin(t * 90) * .06 * shake, Math.cos(t * 77) * .06 * shake, 9 - win(t, 0, 2) * .6 + win(t, 2, 4) * .6);
+  camera.lookAt(0, 0, 0);
+  $('flash').style.opacity = pulse(t, .3, .3) * .8 + pulse(t, cta - .05, .35) * .9;
+  $('bgred').style.opacity = win(t, 4.0, 4.5) * (1 - win(t, sol - .2, sol + .3));
+
+  for (const b of bits) {
+    const vis = 1 - win(t, cta - .3, cta);
+    b.m.position.set(b.x + Math.sin(t * .5 + b.ph) * .3, b.y + Math.sin(t * .4 + b.ph) * .5 - (t * .15), b.z);
+    b.m.rotation.set(b.rx, t * .3, t * b.sp * 1.5 + b.ph);
+    b.m.scale.setScalar(vis * (.6 + .4 * win(t, 0, .6)));
+  }
+  // papers: rain 1.9-4.2, chaos/torn 4.2-7.5, sucked into phone sol..sol+1.1
+  const pull = win(t, sol, sol + 1.1);
+  for (const p of papers) {
+    const f = t * .8 + p.d, rainT = Math.max(0, t - 1.9);
+    const fall = Math.min(p.y, rainT * p.sp * 1.3);
+    let x = p.x + Math.sin(f * 1.3) * .4, y = p.y - fall - 4 + Math.cos(f) * .3, z = p.z;
+    y = Math.max(y, -5 + (p.d % 3) * 2.5);
+    const jit = (pulse(t, 4.45, .2) + pulse(t, 5.05, .2) + pulse(t, 6.2, .2)) * .25;
+    p.m.position.set((x + Math.sin(t * 60 + p.d) * jit) * (1 - pull), y * (1 - pull), z * (1 - pull));
+    const tearRot = p.tear ? win(t, 5.05, 5.3) * 1.2 : 0;
+    p.m.rotation.set(p.rx + f * .8 + pull * 4, p.ry + f * .6, p.rz + f * .5 + pull * 6 + tearRot);
+    p.m.scale.setScalar(p.s * (1 - pull) * (t < 1.9 ? 0 : 1));
+    p.m.visible = pull < .999 && t >= 1.9;
+  }
+  // phone
+  const enter = back((t - (sol + .4)) / .9) * (t > sol + .4 ? 1 : 0);
+  const exit = win(t, cta - .4, cta);
+  phone.scale.setScalar(Math.max(0, enter * .74 * (1 - exit)));
+  phone.rotation.set(-0.12 + Math.sin(t * .8) * .05, (1 - clamp(enter)) * Math.PI * 1.2 - .22 + Math.sin(t * .6) * .1 + win(t, wa - .3, wa + .4) * .35, .04);
+  phone.position.set(-win(t, wa - .3, wa + .4) * .55, -0.15 + Math.sin(t * 1.1) * .05, 0);
+  const k = t < 8.6 ? 0 : t < 9.1 ? 1 : t < 9.6 ? 2 : t < 10.1 ? 3 : 4;
+  if (k !== appK) { drawApp(k); appK = k; }
+  const showPdf = t >= pdfT;
+  appScreen.visible = !showPdf; pdfScreen.visible = showPdf;
+  pdfTex.offset.y = (1 - pdfTex.repeat.y) * (1 - win(t, pdfT + .6, wa + 1.5));
+  renderer.render(scene, camera);
+
+  // texts
+  const hk = back((t - .3) / .35);
+  set('hook', t < .3 ? 0 : 1 - win(t, 1.85, 2.05), `scale(${t < .3 ? 2 : 2.2 - 1.2 * hk})`);
+  set('q', win(t, 2.0, 2.25) * (1 - win(t, 3.95, 4.15)), `translateY(${(1 - win(t, 2, 2.3)) * 60}px)`);
+  stamp('s1', 4.45, sol - .25, -12); stamp('s2', 5.05, sol - .25, 9); stamp('s3', 6.2, sol - .25, -5);
+  set('sol', win(t, sol, sol + .3) * (1 - win(t, pdfT - .2, pdfT)), `translateY(${(1 - win(t, sol, sol + .3)) * 50}px)`);
+  [['c1', 8.6], ['c2', 9.1], ['c3', 9.6], ['c4', 10.1]].forEach(([id, a]) => {
+    const k = back((t - a) / .3); set(id, t < a ? 0 : 1 - win(t, wa - .3, wa), `scale(${t < a ? 0 : .3 + .7 * k})`);
+  });
+  const lc = back((t - (pdfT + .3)) / .3);
+  set('logoChip', t < pdfT + .3 ? 0 : 1 - win(t, cta - .4, cta), `translateX(-50%) scale(${t < pdfT + .3 ? 0 : .4 + .6 * lc})`);
+  const bt = back((t - 14.4) / .35);
+  set('bubble', t < 14.4 ? 0 : 1 - win(t, cta - .4, cta), `scale(${t < 14.4 ? 0 : .3 + .7 * bt}) translateY(${(1 - clamp(bt)) * 80}px)`);
+  set('timer', win(t, wa, wa + .25) * (1 - win(t, cta - .4, cta)), `scale(${1 + pulse(t, 15.7, 1.4) * .08})`);
+  const secs = Math.round(Math.min(1, win(t, wa + .2, wa + 2.6)) * 118);
+  $('timer').textContent = `⏱ ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  const e = win(t, cta - .1, cta + .25);
+  set('end', e, `scale(${1.08 - .08 * e})`);
+
+  // karaoke captions (escondidas no card final)
+  const cl = [...capLines].reverse().find(c => t >= c.l.start - .05 && t < c.l.end + .35 && c.l.id !== 'cta');
+  if (cl !== capCur) { cap.innerHTML = cl ? cl.words.map(w => `<span>${w.w}</span>`).join(' ') : ''; capCur = cl; }
+  if (cl) cl.words.forEach((w, i) => { const s = cap.children[i]; const a = clamp((t - w.a) / .08); s.style.opacity = a; s.style.transform = `scale(${.6 + .4 * back((t - w.a) / .15)})`; s.classList.toggle('on', t >= w.a && (i === cl.words.length - 1 ? t < cl.l.end : t < cl.words[i + 1].a)); });
+};
+window.ready = true;
+</script>
+</body>
+</html>
