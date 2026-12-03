@@ -51,7 +51,7 @@ const modules = [
     items: [
       "Tudo o que já foi feito",
       "Data, quilometragem e valor",
-      "Refaça um orçamento em 1 toque",
+      "Novo orçamento a partir do histórico",
       "Fim do “quanto cobrei da última vez?”",
     ],
   },

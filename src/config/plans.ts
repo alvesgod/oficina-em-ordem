@@ -29,7 +29,7 @@ export const planTotal = (p: (typeof PLANS)[number]) =>
   Math.round(p.monthly * p.months * 100) / 100;
 export const PLAN_FEATURES = [
   "Orçamentos ilimitados em PDF com a sua logo",
-  "Envio pelo WhatsApp em um toque",
+  "Envio do PDF pelo WhatsApp, direto do celular",
   "Clientes, veículos e histórico de cada carro",
   "Agenda de visitas",
   "Funciona no celular, sem instalar nada",
