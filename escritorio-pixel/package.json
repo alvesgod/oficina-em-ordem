@@ -1,0 +1,16 @@
+{
+  "name": "escritorio-oficina-em-ordem",
+  "displayName": "Escritório Oficina em Ordem",
+  "description": "O escritório de agentes do Oficina em Ordem em pixel art: quem está trabalhando e em quê.",
+  "version": "0.1.0",
+  "publisher": "oficinaemordem",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Visualization"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [{ "command": "escritorio.abrir", "title": "Abrir o escritório", "category": "Oficina em Ordem" }],
+    "configuration": { "title": "Escritório", "properties": {
+      "escritorio.abrirAoIniciar": { "type": "boolean", "default": true, "description": "Abrir o escritório quando o projeto abrir" } } }
+  }
+}

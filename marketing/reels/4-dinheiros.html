@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Display", Inter, sans-serif; background: #0d2a4f; color: #fff; }
+  #bg { position: absolute; inset: -200px; background: repeating-linear-gradient(135deg, #0d2a4f 0 70px, #0f3060 70px 140px); }
+  #redbg { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 45%, #7a1d14, #2a0b08); opacity: 0; }
+  .abs { position: absolute; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  /* barra de lucro */
+  #bar { left: 70px; right: 70px; top: 120px; height: 120px; opacity: 0; }
+  #bar .lbl { font-weight: 900; font-size: 40px; letter-spacing: 3px; color: #C9D6E8; margin-bottom: 14px; display: flex; justify-content: space-between; }
+  #bar .track { height: 56px; border-radius: 999px; background: rgba(255,255,255,.12); border: 4px solid rgba(255,255,255,.25); overflow: hidden; }
+  #bar .fill { height: 100%; width: 100%; background: linear-gradient(90deg, #F7931E, #ffb347); border-radius: 999px; }
+  /* gancho */
+  .slam { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -4px; line-height: .9; opacity: 0; }
+  #w1 { top: 470px; font-size: 120px; } #w2 { top: 610px; font-size: 230px; color: #ff4a3d; } #w3 { top: 830px; font-size: 175px; } #w4 { top: 1010px; font-size: 120px; color: #F7931E; }
+  .coin { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd08a, #F7931E 55%, #b8650c); border: 8px solid #ffcf7a; display: grid; place-items: center; font-weight: 900; font-size: 44px; color: #7a3f00; }
+  #culpa { top: 520px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 110px; letter-spacing: -3px; line-height: 1; }
+  #culpa b { display: block; font-size: 250px; color: #F7931E; letter-spacing: -8px; }
+  #paper { left: 340px; top: 1040px; width: 400px; height: 520px; background: #f3eedf; border-radius: 10px; box-shadow: 0 30px 60px rgba(0,0,0,.5); overflow: hidden; }
+  #paper i { position: absolute; left: 40px; height: 8px; border-radius: 4px; background: #1d3f8f; opacity: .7; }
+  /* itens */
+  .num { position: absolute; left: -30px; top: 330px; font-weight: 900; font-size: 760px; line-height: 1; color: transparent; -webkit-text-stroke: 12px #F7931E; opacity: .9; }
+  .card { position: absolute; left: 90px; right: 90px; top: 720px; background: #fff; color: #111827; border-radius: 48px; padding: 56px 56px 60px; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+  .card .ic { width: 170px; height: 170px; border-radius: 40px; background: #C9D6E8; display: grid; place-items: center; font-size: 100px; margin-bottom: 30px; }
+  .card h2 { margin: 0; font-size: 96px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .card p { margin: 22px 0 0; font-size: 46px; color: #4b5563; font-weight: 600; line-height: 1.2; }
+  .loss { position: absolute; right: 60px; top: -50px; background: #ff3b2f; color: #fff; font-weight: 900; font-size: 64px; padding: 14px 34px; border-radius: 999px; transform: rotate(8deg); box-shadow: 0 16px 40px rgba(255,59,47,.5); }
+  /* solução */
+  #solTitle { top: 330px; left: 70px; right: 70px; text-align: center; font-weight: 900; font-size: 92px; letter-spacing: -3px; line-height: 1; }
+  #solTitle .o { color: #F7931E; }
+  .row { position: absolute; left: 90px; right: 90px; height: 170px; background: rgba(255,255,255,.08); border: 4px solid rgba(255,255,255,.18); border-radius: 36px; display: flex; align-items: center; gap: 34px; padding: 0 40px; font-size: 60px; font-weight: 800; }
+  .row .ck { width: 100px; height: 100px; border-radius: 50%; background: #ff3b2f; display: grid; place-items: center; font-size: 60px; flex: none; }
+  .row .old { color: #fca5a5; text-decoration: line-through; text-decoration-thickness: 6px; }
+  .row .new { position: absolute; left: 174px; color: #fff; }
+  /* legenda */
+  #cap { position: absolute; left: 50px; right: 50px; bottom: 200px; text-align: center; font-weight: 900; font-size: 70px; line-height: 1.12; color: #fff; }
+  #cap span { display: inline-block; margin: 0 9px; padding: 0 8px; border-radius: 14px; -webkit-text-stroke: 3px #07172c; paint-order: stroke fill; text-shadow: 0 6px 20px rgba(0,0,0,.7); }
+  #cap span.on { background: #F7931E; -webkit-text-stroke: 0; text-shadow: none; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 46px; opacity: 0; background: radial-gradient(100% 70% at 50% 40%, #1b4f8c 0%, #0b2242 70%); }
+  #end img { width: 900px; background: #fff; border-radius: 40px; padding: 40px 50px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #end .cta { background: #F7931E; color: #fff; font-weight: 900; font-size: 80px; padding: 34px 70px; border-radius: 999px; letter-spacing: -1px; }
+  #end .price { font-size: 58px; font-weight: 700; } #end .price b { color: #F7931E; font-size: 82px; }
+  #end .handle { color: #C9D6E8; font-size: 54px; font-weight: 800; background: rgba(255,255,255,.08); padding: 18px 44px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="redbg"></div>
+<div id="world">
+  <div class="abs" id="bar"><div class="lbl"><span>LUCRO DA OFICINA</span><span id="pct">100%</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+  <div class="scene" id="sHook">
+    <div class="slam" id="w1">Sua oficina</div><div class="slam" id="w2">perde</div><div class="slam" id="w3">dinheiro</div><div class="slam" id="w4">todo dia</div>
+    <div id="coins"></div>
+  </div>
+  <div class="scene" id="sCulpa"><div class="abs" id="culpa">A culpa é do<b>PAPEL</b></div><div class="abs" id="paper"></div></div>
+  <div id="items"></div>
+  <div class="scene" id="sSol">
+    <div class="abs" id="solTitle"><span class="o">Oficina em Ordem</span><br>fecha os 4 buracos</div>
+    <div id="rows"></div>
+  </div>
+</div>
+<div id="cap"></div>
+<div id="end">
+  <img src="../marca/logo-horizontal.svg" alt="">
+  <div class="cta">Teste grátis 15 dias</div>
+  <div class="price">a partir de <b>R$ 49,90</b>/mês</div>
+  <div class="handle">@oficinaem_ordem · link na bio</div>
+</div>
+<div id="flash"></div>
+<script type="module">
+const TL = await (await fetch('4-dinheiros/voz/timeline.json')).json();
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b) => ease((t - a) / (b - a));
+const pulse = (t, a, d = .25) => (t < a || t > a + d) ? 0 : Math.sin(Math.PI * (t - a) / d);
+const vis = (el, o, tf = '') => { el.style.opacity = o; el.style.transform = tf; };
+let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// moedas caindo
+const coins = Array.from({ length: 14 }, () => { const c = document.createElement('div'); c.className = 'coin'; c.textContent = 'R$'; $('coins').appendChild(c); return { c, x: rnd() * 960, d: rnd() * 2.2, s: .6 + rnd() * .7, r: rnd() * 360, v: 900 + rnd() * 700 }; });
+// papel rabiscado
+for (let i = 0; i < 12; i++) { const l = document.createElement('i'); l.style.top = 50 + i * 38 + 'px'; l.style.width = 120 + rnd() * 200 + 'px'; l.style.transform = `rotate(${(rnd() - .5) * 6}deg)`; $('paper').appendChild(l); }
+
+const ITEMS = [
+  { id: 'um', ic: '📝', h: 'Orçamento em rabisco', p: 'Cliente não confia e não aprova o serviço.', fix: 'PDF com a sua logo' },
+  { id: 'dois', ic: '🤔', h: 'Preço no chute', p: '“Quanto cobrei desse carro da última vez?”', fix: 'Histórico pela placa' },
+  { id: 'tres', ic: '📞', h: 'Visita esquecida', p: 'Cliente ligou, ninguém anotou. Foi pro concorrente.', fix: 'Agenda no celular' },
+  { id: 'quatro', ic: '🗄️', h: 'Papel perdido', p: 'Meia hora revirando a gaveta atrás de um orçamento.', fix: 'Busca em 1 segundo' },
+];
+ITEMS.forEach((it, i) => {
+  const s = document.createElement('div'); s.className = 'scene';
+  s.innerHTML = `<div class="num">${i + 1}</div><div class="card"><div class="loss">– R$</div><div class="ic">${it.ic}</div><h2>${it.h}</h2><p>${it.p}</p></div>`;
+  $('items').appendChild(s); it.el = s;
+  const r = document.createElement('div'); r.className = 'row'; r.style.top = 640 + i * 200 + 'px';
+  r.innerHTML = `<div class="ck">✕</div><span class="old">${it.h}</span><span class="new">${it.fix}</span>`;
+  $('rows').appendChild(r); it.row = r;
+});
+
+const cap = $('cap');
+const capLines = TL.lines.map(l => { const ws = l.text.split(' '); const tot = ws.reduce((a, w) => a + w.length + 1, 0); let acc = 0; return { l, words: ws.map(w => { const a = l.start + (l.end - l.start) * acc / tot; acc += w.length + 1; return { w, a }; }) }; });
+let capCur = null;
+
+window.renderFrame = (t) => {
+  const H = L.hook, C = L.hook2, S = L.solucao, E = L.cta;
+  $('bg').style.transform = `translate(${(t * 60) % 198}px, 0)`;
+  // tremida nas pancadas
+  let shake = pulse(t, .3, .3);
+  ITEMS.forEach(it => { shake += pulse(t, L[it.id].start + .55, .25) * .8; });
+  $('world').style.transform = `translate(${Math.sin(t * 95) * 18 * shake}px, ${Math.cos(t * 80) * 18 * shake}px)`;
+  $('flash').style.opacity = pulse(t, .3, .3) * .7 + pulse(t, E.start - .05, .35) * .9;
+  $('redbg').style.opacity = win(t, L.um.start - .3, L.um.start) * (1 - win(t, S.start - .3, S.start + .2));
+
+  // gancho: palavras batendo no ritmo da fala
+  const ws = [['w1', H.start], ['w2', H.start + .55], ['w3', H.start + 1.05], ['w4', H.start + 1.65]];
+  ws.forEach(([id, a]) => { const k = back((t - a) / .22); vis($(id), t < a ? 0 : 1, `scale(${t < a ? 2 : 2.4 - 1.4 * k})`); });
+  vis($('sHook'), 1 - win(t, C.start - .2, C.start), '');
+  for (const c of coins) { const tt = t - c.d; c.c.style.opacity = tt > 0 && t < C.start ? 1 : 0; c.c.style.transform = `translate(${c.x}px, ${-200 + tt * c.v}px) rotate(${c.r + tt * 200}deg) scale(${c.s})`; }
+  // culpa do papel
+  const cIn = win(t, C.start - .1, C.start + .25);
+  vis($('sCulpa'), cIn * (1 - win(t, L.um.start - .25, L.um.start)), `scale(${1.15 - .15 * cIn})`);
+  const crump = win(t, C.end - .6, C.end + .2);
+  $('paper').style.transform = `rotate(${-6 + crump * 220}deg) scale(${1 - crump * .75})`; $('paper').style.borderRadius = 10 + crump * 200 + 'px';
+  $('paper').style.opacity = 1 - win(t, C.end + .1, C.end + .3);
+
+  // barra de lucro
+  const drained = ITEMS.reduce((a, it) => a + win(t, L[it.id].start + .55, L[it.id].start + 1.1) * .22, 0);
+  const refill = win(t, S.start + 1.2, S.start + 3.0);
+  const level = (1 - drained) + drained * refill;
+  vis($('bar'), win(t, L.um.start - .4, L.um.start) * (1 - win(t, E.start - .4, E.start)));
+  $('fill').style.width = level * 100 + '%';
+  $('fill').style.background = refill > .02 ? 'linear-gradient(90deg,#16a34a,#4ade80)' : drained > .01 ? 'linear-gradient(90deg,#ff3b2f,#ff7a6e)' : 'linear-gradient(90deg,#F7931E,#ffb347)';
+  $('pct').textContent = Math.round(level * 100) + '%';
+
+  // itens 1..4: número entra pela esquerda, card pela direita, selo "– R$"
+  ITEMS.forEach((it, i) => {
+    const a = L[it.id].start, b = (ITEMS[i + 1] ? L[ITEMS[i + 1].id].start : S.start);
+    const inn = win(t, a - .25, a + .2), out = win(t, b - .25, b);
+    vis(it.el, t > a - .25 && t < b ? 1 : 0, '');
+    it.el.querySelector('.num').style.transform = `translateX(${(1 - inn) * -500 + out * -600}px)`;
+    const card = it.el.querySelector('.card'); card.style.transform = `translateX(${(1 - inn) * 1000 + out * -1100}px) rotate(${(1 - inn) * 6}deg)`;
+    const lk = back((t - (a + .55)) / .25); it.el.querySelector('.loss').style.transform = `rotate(8deg) scale(${t < a + .55 ? 0 : lk})`;
+  });
+
+  // solução: linhas entram, cada uma vira check verde
+  const sIn = win(t, S.start - .2, S.start + .3);
+  vis($('sSol'), sIn * (1 - win(t, E.start - .3, E.start)), `scale(${1.1 - .1 * sIn})`);
+  ITEMS.forEach((it, i) => {
+    const a = S.start + .1 + i * .12, fx = S.start + 1.2 + i * .45;
+    const k = back((t - a) / .3); it.row.style.transform = `translateX(${(1 - clamp(k)) * 900}px)`;
+    const f = t >= fx, ck = it.row.querySelector('.ck');
+    ck.style.background = f ? '#16a34a' : '#ff3b2f'; ck.textContent = f ? '✓' : '✕'; ck.style.transform = `scale(${1 + pulse(t, fx, .3) * .35})`;
+    it.row.querySelector('.old').style.opacity = f ? 0 : 1; const nw = it.row.querySelector('.new'); nw.style.opacity = f ? 1 : 0; nw.style.transform = `translateY(${f ? (1 - clamp((t - fx) / .2)) * 30 : 30}px)`;
+    it.row.style.borderColor = f ? 'rgba(74,222,128,.7)' : 'rgba(255,255,255,.18)';
+  });
+
+  const e = win(t, E.start - .1, E.start + .25); vis($('end'), e, `scale(${1.08 - .08 * e})`);
+
+  const cl = [...capLines].reverse().find(c => t >= c.l.start - .05 && t < c.l.end + .3 && c.l.id !== 'cta' && c.l.id !== 'hook');
+  if (cl !== capCur) { cap.innerHTML = cl ? cl.words.map(w => `<span>${w.w}</span>`).join(' ') : ''; capCur = cl; }
+  if (cl) cl.words.forEach((w, i) => { const s = cap.children[i]; s.style.opacity = clamp((t - w.a) / .08); s.style.transform = `scale(${.6 + .4 * back((t - w.a) / .15)})`; s.classList.toggle('on', t >= w.a && (i === cl.words.length - 1 ? t < cl.l.end : t < cl.words[i + 1].a)); });
+};
+window.ready = true;
+</script>
+</body>
+</html>

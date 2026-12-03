@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<style>
+  html, body { margin: 0; background: #0b1220; color: #e5e7eb; font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; height: 100%; }
+  #wrap { position: relative; width: 100vw; height: 100vh; display: grid; place-items: center; }
+  canvas { image-rendering: pixelated; max-width: 100vw; max-height: 100vh; cursor: pointer; }
+  #tip { position: absolute; pointer-events: none; background: #111827; border: 3px solid #F7931E; padding: 10px 12px; max-width: 320px; font-size: 12px; line-height: 1.45; display: none; box-shadow: 4px 4px 0 #000; }
+  #tip b { color: #F7931E; font-size: 13px; }
+  #tip .st { display: inline-block; margin: 4px 0; padding: 1px 6px; background: #1f2937; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c"></canvas><div id="tip"></div></div>
+<script>
+const vscode = typeof acquireVsCodeApi === 'function' ? acquireVsCodeApi() : null;
+const LW = 320, LH = 200, S = 4; // mundo em pixels lógicos, desenhado 4x
+const cv = document.getElementById('c'); cv.width = LW * S; cv.height = LH * S;
+const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+const px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x) * S, Math.round(y) * S, w * S, h * S); };
+const text = (s, x, y, c = '#fff', size = 9, bg) => { const f = Math.round(size * 2.6); g.font = `bold ${f}px ui-monospace, Menlo, monospace`; g.textAlign = 'center'; const w = g.measureText(s).width; if (bg) { g.fillStyle = bg; g.fillRect(x * S - w / 2 - 8, y * S - f - 2, w + 16, f + 10); } g.fillStyle = c; g.fillText(s, x * S, y * S); };
+
+const NOMES = {
+  'claude': 'Claude · Diretor', 'estrategista-produto': 'Estrategista', 'arquiteto-produto': 'Arquiteto', 'desenvolvedor': 'Dev', 'revisor-qa': 'QA', 'juridico-lgpd': 'Jurídico',
+  'social-media': 'Social Media', 'copywriter': 'Copy', 'designer-marca': 'Designer', 'criador-conteudo': 'Vídeo 3D', 'gestor-trafego': 'Tráfego', 'pesquisador-mercado': 'Pesquisa',
+  'analista-dados': 'Dados', 'analista-ofertas': 'Ofertas', 'vendas-whatsapp': 'Vendas', 'sucesso-cliente': 'Sucesso'
+};
+const TIMES = [
+  { nome: 'PRODUTO & DEV', x0: 6, cor: '#1e3a5f', ids: ['estrategista-produto', 'arquiteto-produto', 'desenvolvedor', 'revisor-qa', 'juridico-lgpd'] },
+  { nome: 'MARKETING', x0: 110, cor: '#5b2a12', ids: ['social-media', 'copywriter', 'designer-marca', 'criador-conteudo', 'gestor-trafego', 'pesquisador-mercado'] },
+  { nome: 'DIRETORIA & VENDAS', x0: 214, cor: '#173d2a', ids: ['claude', 'analista-dados', 'analista-ofertas', 'vendas-whatsapp', 'sucesso-cliente'] },
+];
+let team = Object.keys(NOMES).filter(k => k !== 'claude').map(id => ({ id, desc: '' }));
+let status = { agentes: { claude: { estado: 'trabalhando', tarefa: 'Coordenando o escritório' } } };
+
+function hash(s) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+const PELE = ['#f1c27d', '#e0ac69', '#c68642', '#8d5524', '#ffdbac'], CABELO = ['#2b1d0e', '#4a2f1b', '#111', '#a0522d', '#d4a056', '#6b6b6b'], CAMISA = ['#2563eb', '#16a34a', '#9333ea', '#dc2626', '#0891b2', '#ca8a04', '#db2777', '#475569'];
+
+let desks = [];
+function layout() {
+  desks = [];
+  const known = new Set(team.map(t => t.id));
+  const extras = team.map(t => t.id).filter(id => !TIMES.some(t => t.ids.includes(id)));
+  TIMES.forEach((t, ti) => {
+    const ids = t.ids.filter(id => id === 'claude' || known.has(id)).concat(ti === 1 ? extras : []);
+    ids.forEach((id, i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const h = hash(id);
+      desks.push({ id, x: t.x0 + 8 + col * 48, y: 52 + row * 46, boss: id === 'claude',
+        pele: PELE[h % 5], cabelo: CABELO[(h >> 3) % 6], camisa: id === 'claude' ? '#F7931E' : CAMISA[(h >> 6) % 8], fase: (h % 100) / 100 * 6 });
+    });
+  });
+}
+const st = id => (status.agentes || {})[id] || { estado: 'livre' };
+
+function room() {
+  px(0, 0, LW, LH, '#3b2f2a');
+  for (let y = 30; y < LH; y += 8) for (let x = 0; x < LW; x += 16) px(x + ((y / 8) % 2) * 8, y, 15, 7, ((x + y) / 8) % 3 ? '#8b6b4a' : '#7d5f41');
+  px(0, 0, LW, 30, '#2b3a55'); px(0, 28, LW, 2, '#1c2638');
+  TIMES.forEach(t => {
+    px(t.x0 + 2, 40, 96, 154, t.cor + 'cc');
+    text(t.nome, t.x0 + 50, 26, '#C9D6E8', 9 * 1.2 | 0);
+    // janela
+    px(t.x0 + 20, 4, 26, 16, '#9fd3ff'); px(t.x0 + 20, 4, 26, 2, '#cfeaff'); px(t.x0 + 32, 4, 2, 16, '#2b3a55'); px(t.x0 + 20, 11, 26, 2, '#2b3a55');
+  });
+  for (const x of [104, 208]) px(x, 30, 4, LH - 30, '#1c2638');
+  // quadro da meta, relógio, café, plantas
+  px(262, 4, 44, 18, '#f8fafc'); px(262, 4, 44, 2, '#94a3b8'); text('META: 100', 284, 14, '#123E73', 6); px(266, 16, 26, 3, '#F7931E'); px(292, 16, 10, 3, '#cbd5e1');
+  px(70, 6, 10, 10, '#f8fafc'); px(74, 8, 1, 4, '#111'); px(75, 11, 3, 1, '#111');
+  px(176, 8, 14, 18, '#334155'); px(178, 10, 10, 5, '#0f172a'); px(181, 18, 5, 5, '#f8fafc'); text('CAFÉ', 183, 30, '#fff', 6);
+  for (const [x, y] of [[96, 180], [200, 180], [304, 180], [8, 34]]) { px(x, y + 6, 8, 6, '#92400e'); px(x - 1, y, 10, 7, '#15803d'); px(x + 1, y - 3, 6, 4, '#22c55e'); }
+}
+
+function person(d, t) {
+  const s = st(d.id), work = s.estado === 'trabalhando';
+  const bob = work ? 0 : Math.round(Math.sin(t * 1.5 + d.fase) * 0.6);
+  const x = d.x + 11, y = d.y + 2 + bob;
+  px(x - 1, y + 13, 14, 10, '#1f2937'); // cadeira
+  px(x + 2, y + 8, 8, 9, d.camisa); px(x + 4, y + 8, 4, 2, d.pele); // corpo
+  px(x + 3, y, 6, 7, d.pele); px(x + 2, y - 1, 8, 3, d.cabelo); px(x + 2, y + 1, 1, 3, d.cabelo); px(x + 9, y + 1, 1, 3, d.cabelo);
+  const pisca = ((t + d.fase) % 4) < .12; px(x + 4, y + 3, 1, pisca ? 0.3 : 1, '#111'); px(x + 7, y + 3, 1, pisca ? 0.3 : 1, '#111');
+  if (d.boss) { px(x + 1, y - 3, 10, 2, '#F7931E'); px(x + 2, y - 5, 2, 2, '#F7931E'); px(x + 5, y - 6, 2, 3, '#F7931E'); px(x + 8, y - 5, 2, 2, '#F7931E'); }
+  if (work) { const a = Math.floor((t + d.fase) * 8) % 2; px(x, y + 15 - a, 3, 2, d.pele); px(x + 9, y + 14 + a, 3, 2, d.pele); }
+  else { px(x + 10, y + 11, 3, 4, '#f8fafc'); px(x + 13, y + 12, 1, 2, '#f8fafc'); px(x, y + 13, 3, 2, d.pele); }
+}
+function desk(d, t) {
+  const s = st(d.id), work = s.estado === 'trabalhando';
+  px(d.x, d.y + 17, 34, 4, '#a16207'); px(d.x, d.y + 21, 34, 2, '#713f12'); px(d.x + 2, d.y + 23, 2, 8, '#713f12'); px(d.x + 30, d.y + 23, 2, 8, '#713f12');
+  px(d.x + 8, d.y + 16, 18, 2, '#374151'); // teclado
+  // monitor lateral (mostra código quando trabalha)
+  px(d.x + 25, d.y + 5, 9, 10, '#111827'); px(d.x + 28, d.y + 15, 3, 2, '#374151');
+  if (work) for (let i = 0; i < 3; i++) px(d.x + 26, d.y + 7 + i * 2.5, 2 + ((Math.floor(t * 4) + i + d.fase * 3) % 5), 1, i === 1 ? '#F7931E' : '#60a5fa');
+  else px(d.x + 26, d.y + 6, 7, 8, '#1e293b');
+  const nome = NOMES[d.id] || d.id;
+  text(nome, d.x + 17, d.y + 39, '#fff', 9, d.boss ? '#9a3412' : '#0b1220');
+  const dot = s.estado === 'trabalhando' ? '#22c55e' : s.estado === 'bloqueado' ? '#ef4444' : '#64748b';
+  px(d.x - 2, d.y + 33, 3, 3, dot);
+  if (work && s.tarefa && Math.floor((t + d.fase) / 3) % 3 === 0) bubble(d.x + 17, d.y - 6, s.tarefa);
+}
+function bubble(x, y, s) {
+  const msg = s.length > 22 ? s.slice(0, 21) + '…' : s;
+  g.font = `bold 24px ui-monospace, Menlo, monospace`; const w = g.measureText(msg).width / S + 6;
+  px(x - w / 2, y - 9, w, 10, '#f8fafc'); px(x - 1, y + 1, 3, 2, '#f8fafc');
+  g.fillStyle = '#111827'; g.textAlign = 'center'; g.fillText(msg, x * S, (y - 2) * S);
+}
+function frame(ms) {
+  const t = ms / 1000; room();
+  for (const d of desks) { person(d, t); desk(d, t); }
+  const ativos = desks.filter(d => st(d.id).estado === 'trabalhando').length;
+  text(`${ativos}/${desks.length} trabalhando` + (status.atualizado ? ` · ${status.atualizado}` : ''), LW / 2, LH - 3, '#C9D6E8', 8, '#0b1220');
+  requestAnimationFrame(frame);
+}
+// dica ao passar o mouse; clique abre o arquivo do agente
+const tip = document.getElementById('tip');
+function hit(e) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * LW, y = (e.clientY - r.top) / r.height * LH; return desks.find(d => x > d.x - 3 && x < d.x + 36 && y > d.y - 6 && y < d.y + 42); }
+cv.addEventListener('mousemove', e => {
+  const d = hit(e); if (!d) { tip.style.display = 'none'; return; }
+  const s = st(d.id), info = team.find(t => t.id === d.id);
+  tip.innerHTML = `<b>${NOMES[d.id] || d.id}</b><br><span class="st">${s.estado}</span>${s.tarefa ? '<br>▶ ' + s.tarefa : ''}${info?.desc ? '<br><br>' + info.desc.slice(0, 220) : d.boss ? '<br><br>Coordena a operação e distribui as tarefas.' : ''}`;
+  tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + 'px'; tip.style.top = Math.min(e.clientY + 14, innerHeight - 160) + 'px';
+});
+cv.addEventListener('mouseleave', () => tip.style.display = 'none');
+cv.addEventListener('click', e => { const d = hit(e); if (d && !d.boss && vscode) vscode.postMessage({ abrir: d.id }); });
+window.addEventListener('message', e => { if (e.data.team?.length) team = e.data.team; if (e.data.status) status = e.data.status; layout(); });
+window.preview = (tm, stt) => { if (tm) team = tm; if (stt) status = stt; layout(); };
+layout(); requestAnimationFrame(frame);
+vscode?.postMessage({ pronto: true });
+</script>
+</body>
+</html>

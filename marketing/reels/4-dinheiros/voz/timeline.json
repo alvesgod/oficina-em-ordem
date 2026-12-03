@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Mecânico: sua oficina perde dinheiro todo dia.",
+   "speed": 0.88,
+   "pause": 0.1,
+   "file": "voz/00.wav",
+   "start": 0.35,
+   "end": 2.997
+  },
+  {
+   "id": "hook2",
+   "text": "E é tudo culpa do papel.",
+   "speed": 0.9,
+   "pause": 0.3,
+   "file": "voz/01.wav",
+   "start": 3.097,
+   "end": 4.676
+  },
+  {
+   "id": "um",
+   "text": "Um: orçamento em rabisco, o cliente não aprova.",
+   "speed": 0.9,
+   "pause": 0.25,
+   "file": "voz/02.wav",
+   "start": 4.976,
+   "end": 7.913
+  },
+  {
+   "id": "dois",
+   "text": "Dois: você chuta o preço, porque não lembra quanto cobrou da última vez.",
+   "speed": 0.88,
+   "pause": 0.25,
+   "file": "voz/03.wav",
+   "start": 8.163,
+   "end": 12.122
+  },
+  {
+   "id": "tres",
+   "text": "Três: o cliente liga, e a visita não fica marcada.",
+   "speed": 0.9,
+   "pause": 0.25,
+   "file": "voz/04.wav",
+   "start": 12.372,
+   "end": 15.553
+  },
+  {
+   "id": "quatro",
+   "text": "Quatro: meia hora procurando papel na gaveta.",
+   "speed": 0.9,
+   "pause": 0.3,
+   "file": "voz/05.wav",
+   "start": 15.803,
+   "end": 18.52
+  },
+  {
+   "id": "solucao",
+   "text": "O Oficina em Ordem fecha os quatro buracos, direto no celular.",
+   "speed": 0.9,
+   "pause": 0.2,
+   "file": "voz/06.wav",
+   "start": 18.82,
+   "end": 22.408
+  },
+  {
+   "id": "cta",
+   "text": "Teste grátis por quinze dias. Link na bio!",
+   "speed": 0.9,
+   "file": "voz/07.wav",
+   "start": 22.608,
+   "end": 25.742
+  }
+ ],
+ "duration": 28.52
+}

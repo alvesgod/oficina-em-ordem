@@ -12,7 +12,7 @@
 - **Destaques (capas em marca/destaques):** Como funciona · Orçamento PDF · Agenda · Histórico · Planos · Dúvidas
 
 ## Linha editorial (100% produto, sem vídeo caseiro)
-Todos os vídeos são 3D gerados por script (este estúdio). 4 pilares em rodízio:
+Todos os vídeos são gerados por script (este estúdio), alternando 3D (three.js) e motion graphics 2D (HTML/CSS), sempre narrados com a voz Faber. 4 pilares em rodízio:
 1. **Dor → solução** (papel some, letra ilegível, cliente desconfia do preço) — o que mais converte nos concorrentes analisados
 2. **Demonstração** (o app no celular 3D fazendo a tarefa em segundos)
 3. **Resultado para o cliente do mecânico** (o PDF bonito chegando no WhatsApp) — brecha que nenhum concorrente usa
@@ -21,8 +21,8 @@ Todos os vídeos são 3D gerados por script (este estúdio). 4 pilares em rodíz
 ## Calendário — semanas 1 e 2
 | Dia | Formato | Peça | Pilar |
 |---|---|---|---|
-| Seg S1 | Reel 3D 23s narrado | **Papel → PDF** (pronto: reels/papel-para-pdf-v2-dora.mp4) | 1 |
-| Qua S1 | Carrossel 5 lâminas | "4 dinheiros que a oficina perde no papel" | 1 |
+| Seg S1 | Reel 3D 23s narrado | **Papel → PDF** (pronto: reels/papel-para-pdf-v2.mp4 — voz Faber) | 1 |
+| Qua S1 | Reel motion graphics 28s narrado | "4 dinheiros que a oficina perde no papel" (pronto: reels/4-dinheiros.mp4) | 1 |
 | Sex S1 | Reel 3D | Placa digitada → histórico completo do carro | 2 |
 | Seg S2 | Reel 3D | "Seu cliente recebe isso" (WhatsApp + PDF) | 3 |
 | Qua S2 | Carrossel | Antes × Depois do orçamento | 1 |
@@ -38,7 +38,7 @@ Cliente vê um documento profissional → confia mais → aprova mais serviço.
 #oficinamecanica #mecanico #mecanicoautomotivo #autocenter #orcamento #gestaodeoficina #oficina
 
 ## Padrão de todo reel (v2)
-- Narração gerada: voz feminina **Dora** (Kokoro, `narrar.py ... dora`) — padrão aprovado; vídeo segue o tempo da voz via `?voz=voz-dora` + batida sintetizada + efeitos (sem direitos autorais)
+- Narração gerada: voz masculina **Faber** (Piper, padrão escolhido pelo dono). Alternativa feminina: `narrar.py ... dora` + `?voz=voz-dora` + batida sintetizada + efeitos (sem direitos autorais)
 - Gancho em 1s ("Mecânico, para tudo!"), legenda palavra por palavra, carimbos de dor, cards do app, card final com preço, teste grátis e @oficinaem_ordem
 - Pipeline: roteiro.json → `python3 /home/user/voz/narrar.py` → cena HTML lê voz/timeline.json → `node render.mjs` → `python3 mixar.py timeline sfx.json mix.wav` → ffmpeg junta
 

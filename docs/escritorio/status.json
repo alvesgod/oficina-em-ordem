@@ -1,0 +1,13 @@
+{
+ "atualizado": "03/12 05:40",
+ "agentes": {
+  "claude": { "estado": "trabalhando", "tarefa": "Coordenando a semana 1" },
+  "criador-conteudo": { "estado": "trabalhando", "tarefa": "Reel histórico pela placa" },
+  "pesquisador-mercado": { "estado": "bloqueado", "tarefa": "Esperando vídeos dos concorrentes" },
+  "copywriter": { "estado": "trabalhando", "tarefa": "Carrossel 4 dinheiros perdidos" },
+  "designer-marca": { "estado": "trabalhando", "tarefa": "Lâminas do carrossel" },
+  "social-media": { "estado": "trabalhando", "tarefa": "Calendário semanas 1 e 2" },
+  "desenvolvedor": { "estado": "livre" },
+  "analista-dados": { "estado": "livre", "tarefa": "Aguardando 1ª semana de métricas" }
+ }
+}

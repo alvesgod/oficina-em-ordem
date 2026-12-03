@@ -1,0 +1,10 @@
+[
+ {"id": "hook", "text": "Mecânico: sua oficina perde dinheiro todo dia.", "speed": 0.88, "pause": 0.1},
+ {"id": "hook2", "text": "E é tudo culpa do papel.", "speed": 0.9, "pause": 0.3},
+ {"id": "um", "text": "Um: orçamento em rabisco, o cliente não aprova.", "speed": 0.9, "pause": 0.25},
+ {"id": "dois", "text": "Dois: você chuta o preço, porque não lembra quanto cobrou da última vez.", "speed": 0.88, "pause": 0.25},
+ {"id": "tres", "text": "Três: o cliente liga, e a visita não fica marcada.", "speed": 0.9, "pause": 0.25},
+ {"id": "quatro", "text": "Quatro: meia hora procurando papel na gaveta.", "speed": 0.9, "pause": 0.3},
+ {"id": "solucao", "text": "O Oficina em Ordem fecha os quatro buracos, direto no celular.", "speed": 0.9, "pause": 0.2},
+ {"id": "cta", "text": "Teste grátis por quinze dias. Link na bio!", "speed": 0.9}
+]
