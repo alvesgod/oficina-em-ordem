@@ -1,0 +1,56 @@
+{
+ "arquivo": "atencao-ig.mp4",
+ "duracao_s": 25.73,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 17,
+ "primeiro_corte_s": 0.37,
+ "cortes_por_10s": 6.6,
+ "maior_trecho_sem_corte_s": 3.53,
+ "tem_audio": true,
+ "mudancas_visuais": 22,
+ "mudancas_por_10s": 8.5,
+ "maior_trecho_parado_s": 3.25,
+ "volume_LUFS": -14.6,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Atenção, mecânico. Três coisas no orçamento."
+  },
+  {
+   "t": 3.4,
+   "texto": "1. Validade."
+  },
+  {
+   "t": 5.0,
+   "texto": "Se não um cliente volta daqui a três meses querendo o mesmo preço."
+  },
+  {
+   "t": 8.2,
+   "texto": "2. Garantia escrita."
+  },
+  {
+   "t": 10.3,
+   "texto": "Passa confiança e evita a discussão."
+  },
+  {
+   "t": 12.2,
+   "texto": "3. Espaço para o cliente assinar e aprovar o serviço."
+  },
+  {
+   "t": 15.9,
+   "texto": "O oficina em ordem, as três já saem no PDF com a sua logo."
+  },
+  {
+   "t": 19.9,
+   "texto": "Teste grátis por 15 dias."
+  },
+  {
+   "t": 21.9,
+   "texto": "Link na bio."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 165
+}

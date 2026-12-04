@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "text": "POV: mecânico com orçamento profissional.",
+   "speed": 0.88,
+   "pause": 0.15,
+   "file": "pov/voz/00.wav",
+   "start": 0.35,
+   "end": 2.858
+  },
+  {
+   "id": "corpo",
+   "text": "O cliente pede o preço, você digita a placa, lança as peças, e em dois minutos ele recebe isso.",
+   "speed": 0.9,
+   "pause": 0.15,
+   "file": "pov/voz/01.wav",
+   "start": 3.008,
+   "end": 8.186
+  },
+  {
+   "id": "fim",
+   "text": "Com a tua logo, validade e garantia. Cara de oficina grande.",
+   "speed": 0.9,
+   "pause": 0.22,
+   "file": "pov/voz/02.wav",
+   "start": 8.336,
+   "end": 12.051
+  },
+  {
+   "id": "cta",
+   "text": "Teste grátis por quinze dias. Link no perfil.",
+   "speed": 0.9,
+   "file": "pov/voz/03.wav",
+   "start": 12.271,
+   "end": 15.499
+  }
+ ],
+ "duration": 18.28
+}

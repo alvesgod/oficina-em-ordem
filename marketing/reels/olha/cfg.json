@@ -1,0 +1,147 @@
+{
+ "banner": null,
+ "bg": [
+  "#0d2a4f",
+  "#123E73"
+ ],
+ "cta": "perfil",
+ "skipCap": [
+  "cta"
+ ],
+ "beats": [
+  {
+   "line": "hook",
+   "type": "big",
+   "text": "Olha o<br><span class=o>orçamento</span>"
+  },
+  {
+   "line": "hook",
+   "word": "cliente",
+   "type": "big",
+   "text": "que seu cliente<br><span class=o>recebe 👇</span>"
+  },
+  {
+   "line": "c1",
+   "word": "Placa",
+   "type": "zoom",
+   "r": [
+    70,
+    505,
+    400,
+    44
+   ],
+   "text": "PLACA"
+  },
+  {
+   "line": "c1",
+   "word": "carro",
+   "type": "zoom",
+   "r": [
+    70,
+    500,
+    760,
+    100
+   ],
+   "text": "CARRO"
+  },
+  {
+   "line": "c1",
+   "word": "peça",
+   "type": "zoom",
+   "r": [
+    70,
+    887,
+    620,
+    26
+   ],
+   "text": "PEÇA"
+  },
+  {
+   "line": "c1",
+   "word": "mão",
+   "type": "zoom",
+   "r": [
+    70,
+    931,
+    620,
+    26
+   ],
+   "text": "MÃO DE OBRA"
+  },
+  {
+   "line": "c1",
+   "word": "total",
+   "type": "zoom",
+   "r": [
+    70,
+    1150,
+    440,
+    60
+   ],
+   "text": "TOTAL"
+  },
+  {
+   "line": "c1",
+   "word": "Pronto",
+   "type": "big",
+   "text": "<span class=g>Pronto ✓</span>",
+   "bg": [
+    "#0b3b24",
+    "#0f4d2f"
+   ]
+  },
+  {
+   "line": "c2",
+   "type": "phone",
+   "text": "PDF"
+  },
+  {
+   "line": "c2",
+   "word": "logo",
+   "type": "zoom",
+   "r": [
+    70,
+    40,
+    620,
+    140
+   ],
+   "text": "SUA LOGO"
+  },
+  {
+   "line": "c2",
+   "word": "validade",
+   "type": "zoom",
+   "r": [
+    70,
+    262,
+    520,
+    50
+   ],
+   "text": "VALIDADE"
+  },
+  {
+   "line": "c2",
+   "word": "garantia",
+   "type": "zoom",
+   "pg": 2,
+   "r": [
+    70,
+    95,
+    920,
+    110
+   ],
+   "text": "GARANTIA"
+  },
+  {
+   "line": "c2",
+   "word": "WhatsApp",
+   "type": "big",
+   "text": "📲<br>no WhatsApp<br><span class=o>dele</span>"
+  },
+  {
+   "line": "c3",
+   "type": "timer",
+   "text": "NO CELULAR"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "arquivo": "olha-tt.mp4",
+ "duracao_s": 18.63,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 13,
+ "primeiro_corte_s": 0.3,
+ "cortes_por_10s": 7.0,
+ "maior_trecho_sem_corte_s": 3.53,
+ "tem_audio": true,
+ "mudancas_visuais": 15,
+ "mudancas_por_10s": 8.1,
+ "maior_trecho_parado_s": 3.5,
+ "volume_LUFS": -13.9,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Olha o orçamento que seu cliente recebe, placa, carro, peça, mão de obra, total."
+  },
+  {
+   "t": 5.8,
+   "texto": "Pronto."
+  },
+  {
+   "t": 6.6,
+   "texto": "PDF com a sua logo, qualidade e garantia no WhatsApp dele."
+  },
+  {
+   "t": 10.4,
+   "texto": "Feito no celular em dois minutos."
+  },
+  {
+   "t": 12.7,
+   "texto": "Peste grátis por 15 dias."
+  },
+  {
+   "t": 14.7,
+   "texto": "Link no perfil."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 154
+}

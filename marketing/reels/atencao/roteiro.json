@@ -1,0 +1,6 @@
+[{"id":"hook","text":"Atenção, mecânico: três coisas no orçamento.","speed":0.88,"pause":0.15},
+ {"id":"um","text":"Um: validade. Senão o cliente volta daqui a três meses querendo o mesmo preço.","speed":0.88,"pause":0.15},
+ {"id":"dois","text":"Dois: garantia escrita. Passa confiança e evita discussão.","speed":0.88,"pause":0.15},
+ {"id":"tres","text":"Três: espaço para o cliente assinar e aprovar o serviço.","speed":0.88,"pause":0.15},
+ {"id":"app","text":"No Oficina em Ordem, as três já saem no PDF, com a sua logo.","speed":0.88,"pause":0.22},
+ {"id":"cta","text":"Teste grátis por quinze dias. Link na bio!","speed":0.9}]

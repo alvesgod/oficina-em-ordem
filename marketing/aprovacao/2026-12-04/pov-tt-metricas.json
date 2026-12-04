@@ -1,0 +1,48 @@
+{
+ "arquivo": "pov-tt.mp4",
+ "duracao_s": 18.27,
+ "resolucao": "1080x1920",
+ "vertical_9x16": true,
+ "cortes": 4,
+ "primeiro_corte_s": 0.67,
+ "cortes_por_10s": 2.2,
+ "maior_trecho_sem_corte_s": 6.0,
+ "tem_audio": true,
+ "mudancas_visuais": 15,
+ "mudancas_por_10s": 8.2,
+ "maior_trecho_parado_s": 3.5,
+ "volume_LUFS": -13.7,
+ "silencio_inicial_s": 0,
+ "fala": [
+  {
+   "t": 0.0,
+   "texto": "Óbvio, mecânico com orçamento profissional."
+  },
+  {
+   "t": 3.0,
+   "texto": "O cliente pede o preço ou você digita a placa, lança as peças e em dois minutos ele recebe"
+  },
+  {
+   "t": 7.5,
+   "texto": "isso."
+  },
+  {
+   "t": 8.3,
+   "texto": "Quatro alogo, qualidade e garantia."
+  },
+  {
+   "t": 10.5,
+   "texto": "Cara de oficina grande."
+  },
+  {
+   "t": 12.4,
+   "texto": "Peste grátis por 15 dias."
+  },
+  {
+   "t": 14.3,
+   "texto": "Link no perfil."
+  }
+ ],
+ "primeira_palavra_s": 0.0,
+ "palavras_por_min": 166
+}

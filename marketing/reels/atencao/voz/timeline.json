@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Atenção, mecânico: três coisas no orçamento.",
+   "speed": 0.88,
+   "pause": 0.15,
+   "file": "atencao/voz/00.wav",
+   "start": 0.35,
+   "end": 3.287
+  },
+  {
+   "id": "um",
+   "text": "Um: validade. Senão o cliente volta daqui a três meses querendo o mesmo preço.",
+   "speed": 0.88,
+   "pause": 0.15,
+   "file": "atencao/voz/01.wav",
+   "start": 3.437,
+   "end": 8.174
+  },
+  {
+   "id": "dois",
+   "text": "Dois: garantia escrita. Passa confiança e evita discussão.",
+   "speed": 0.88,
+   "pause": 0.15,
+   "file": "atencao/voz/02.wav",
+   "start": 8.324,
+   "end": 12.132
+  },
+  {
+   "id": "tres",
+   "text": "Três: espaço para o cliente assinar e aprovar o serviço.",
+   "speed": 0.88,
+   "pause": 0.15,
+   "file": "atencao/voz/03.wav",
+   "start": 12.282,
+   "end": 15.684
+  },
+  {
+   "id": "app",
+   "text": "No Oficina em Ordem, as três já saem no PDF, com a sua logo.",
+   "speed": 0.88,
+   "pause": 0.22,
+   "file": "atencao/voz/04.wav",
+   "start": 15.834,
+   "end": 19.549
+  },
+  {
+   "id": "cta",
+   "text": "Teste grátis por quinze dias. Link na bio!",
+   "speed": 0.9,
+   "file": "atencao/voz/05.wav",
+   "start": 19.769,
+   "end": 22.962
+  }
+ ],
+ "duration": 25.74
+}

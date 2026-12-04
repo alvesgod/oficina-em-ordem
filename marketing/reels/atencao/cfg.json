@@ -1,0 +1,124 @@
+{
+ "banner": "⚠ ATENÇÃO, MECÂNICO",
+ "bg": [
+  "#0d2a4f",
+  "#123E73"
+ ],
+ "cta": "bio",
+ "skipCap": [
+  "cta"
+ ],
+ "beats": [
+  {
+   "line": "hook",
+   "type": "big",
+   "text": "<span class=o>3 coisas</span><br>no orçamento",
+   "word": "três"
+  },
+  {
+   "line": "hook",
+   "type": "big",
+   "text": "Mecânico,<br><span class=o>presta atenção</span>",
+   "dt": 0.06
+  },
+  {
+   "line": "um",
+   "type": "num",
+   "n": "1",
+   "text": "VALIDADE"
+  },
+  {
+   "line": "um",
+   "word": "Senão",
+   "type": "big",
+   "text": "3 meses depois:<br><span class=o>“faz pelo<br>mesmo preço?”</span>"
+  },
+  {
+   "line": "um",
+   "word": "mesmo",
+   "type": "zoom",
+   "r": [
+    70,
+    262,
+    520,
+    50
+   ],
+   "text": "VÁLIDO POR 7 DIAS"
+  },
+  {
+   "line": "dois",
+   "type": "num",
+   "n": "2",
+   "text": "GARANTIA"
+  },
+  {
+   "line": "dois",
+   "word": "Passa",
+   "type": "zoom",
+   "pg": 2,
+   "r": [
+    70,
+    95,
+    920,
+    110
+   ],
+   "text": "GARANTIA ESCRITA"
+  },
+  {
+   "line": "dois",
+   "word": "evita",
+   "type": "big",
+   "text": "<span class=g>Sem</span><br>discussão",
+   "bg": [
+    "#0b3b24",
+    "#0f4d2f"
+   ]
+  },
+  {
+   "line": "tres",
+   "type": "num",
+   "n": "3",
+   "text": "ASSINATURA"
+  },
+  {
+   "line": "tres",
+   "word": "cliente",
+   "type": "zoom",
+   "pg": 2,
+   "r": [
+    70,
+    270,
+    920,
+    130
+   ],
+   "text": "CLIENTE APROVA"
+  },
+  {
+   "line": "app",
+   "type": "phone",
+   "text": "OFICINA EM ORDEM"
+  },
+  {
+   "line": "app",
+   "word": "saem",
+   "type": "big",
+   "text": "As 3 já saem<br><span class=g>no PDF ✓</span>",
+   "bg": [
+    "#0b3b24",
+    "#0f4d2f"
+   ]
+  },
+  {
+   "line": "app",
+   "word": "logo",
+   "type": "zoom",
+   "r": [
+    70,
+    40,
+    620,
+    140
+   ],
+   "text": "COM A SUA LOGO"
+  }
+ ]
+}

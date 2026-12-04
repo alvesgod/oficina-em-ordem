@@ -1,0 +1,49 @@
+{
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Olha o orçamento que seu cliente recebe.",
+   "speed": 0.9,
+   "pause": 0.12,
+   "file": "olha/voz/00.wav",
+   "start": 0.35,
+   "end": 2.568
+  },
+  {
+   "id": "c1",
+   "text": "Placa, carro, peça, mão de obra, total. Pronto.",
+   "speed": 0.92,
+   "pause": 0.12,
+   "file": "olha/voz/01.wav",
+   "start": 2.688,
+   "end": 6.461
+  },
+  {
+   "id": "c2",
+   "text": "PDF com a sua logo, validade e garantia, no WhatsApp dele.",
+   "speed": 0.92,
+   "pause": 0.12,
+   "file": "olha/voz/02.wav",
+   "start": 6.581,
+   "end": 10.18
+  },
+  {
+   "id": "c3",
+   "text": "Feito no celular em dois minutos.",
+   "speed": 0.92,
+   "pause": 0.2,
+   "file": "olha/voz/03.wav",
+   "start": 10.3,
+   "end": 12.448
+  },
+  {
+   "id": "cta",
+   "text": "Teste grátis por quinze dias. Link no perfil.",
+   "speed": 0.9,
+   "file": "olha/voz/04.wav",
+   "start": 12.648,
+   "end": 15.852
+  }
+ ],
+ "duration": 18.63
+}

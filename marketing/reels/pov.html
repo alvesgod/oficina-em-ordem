@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Display", Inter, sans-serif; color: #fff; }
+  #bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 40%, #1b4f8c 0%, #0d2a4f 55%, #07172c 100%); }
+  canvas#gl { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+  #banner { left: 0; right: 0; top: 240px; height: 130px; background: #F7931E; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 52px; letter-spacing: -1px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .big { left: 40px; right: 40px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -4px; line-height: .92; opacity: 0; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  #w1 { top: 420px; font-size: 128px; } #w1 b { color: #C9D6E8; }
+  #w2 { top: 420px; font-size: 118px; } #w2 b { color: #F7931E; display: block; font-size: 150px; }
+  #cli { left: 60px; top: 420px; right: 60px; background: #fff; color: #111827; border-radius: 50px; padding: 40px 50px; font-weight: 900; font-size: 76px; letter-spacing: -2px; line-height: 1.05; opacity: 0; display: flex; gap: 30px; align-items: center; }
+  #cli i { font-style: normal; font-size: 120px; }
+  #cli s { color: #ef4444; text-decoration-thickness: 8px; }
+  .chip { background: #fff; color: #123E73; font-weight: 900; font-size: 64px; padding: 14px 38px; border-radius: 999px; opacity: 0; white-space: nowrap; box-shadow: 0 16px 40px rgba(0,0,0,.4); border: 6px solid #F7931E; }
+  #cap { position: absolute; left: 60px; right: 60px; top: 1290px; text-align: center; font-weight: 900; font-size: 68px; line-height: 1.12; background: rgba(7,23,44,.8); border-radius: 30px; padding: 16px 18px; display: none; }
+  #cap span { display: inline-block; margin: 0 8px; padding: 0 8px; border-radius: 14px; }
+  #cap span.on { background: #F7931E; -webkit-text-stroke: 0; text-shadow: none; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; opacity: 0; background: radial-gradient(100% 70% at 50% 40%, #1b4f8c 0%, #0b2242 70%); }
+  #end img { width: 900px; background: #fff; border-radius: 40px; padding: 40px 50px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #end .cta { background: #F7931E; font-weight: 900; font-size: 80px; padding: 34px 70px; border-radius: 999px; letter-spacing: -1px; }
+  #end .price { font-size: 52px; font-weight: 700; text-align: center; line-height: 1.25; } #end .price b { color: #F7931E; font-size: 78px; }
+  #end .handle { color: #C9D6E8; font-size: 52px; font-weight: 800; background: rgba(255,255,255,.08); padding: 18px 44px; border-radius: 999px; }
+  #end.b { background: #F7931E; } #end.b .cta { background: #123E73; } #end.b .price b { color: #123E73; } #end.b .handle { background: #123E73; color: #fff; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="floor" style="position:absolute;left:0;right:0;top:1262px;bottom:0;background:linear-gradient(#0e2c52,#07172c 40%);border-top:8px solid #F7931E;opacity:0"></div>
+<div class="abs big" id="w1">POV:</div>
+<div class="abs big" id="w2">mecânico com<b>orçamento profissional</b></div><div class="abs big" id="w3" style="top:420px;font-size:118px">cara de<b style="display:block;color:#F7931E;font-size:150px">oficina grande</b></div>
+<div class="abs" id="cli"><i>👀</i><span>“Quanto fica o serviço?”</span></div>
+<div class="abs chip" id="c0" style="left:50px;top:420px">PLACA</div>
+<div class="abs chip" id="c1" style="right:50px;top:560px">PEÇAS</div>
+<div class="abs chip" id="c2" style="left:50px;top:700px">2 MINUTOS</div>
+<div class="abs chip" id="c3" style="right:50px;top:840px">SUA LOGO</div>
+<div class="abs chip" id="c4" style="left:50px;top:980px">VALIDADE</div>
+<div class="abs chip" id="c5" style="right:50px;top:1120px">GARANTIA</div>
+<div class="abs" id="banner">POV: VOCÊ É O MECÂNICO 🔧</div>
+<div id="cap"></div>
+<div id="end">
+  <img src="../marca/logo-horizontal.svg" alt="">
+  <div class="cta">Teste grátis 15 dias</div>
+  <div class="price">a partir de <b>R$ 49,90</b>/mês<br>no plano anual</div>
+  <div class="handle">@oficinaem_ordem · link no perfil</div>
+</div>
+<div id="flash"></div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const TL = await (await fetch('pov/voz/timeline.json')).json();
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 2.0; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const pulse = (t, a, d = .25) => (t < a || t > a + d) ? 0 : Math.sin(Math.PI * (t - a) / d);
+const pop = (t, a, d = .25) => t < a ? 0 : back((t - a) / d);
+const vis = (el, o, tf = '') => { el.style.opacity = o; el.style.transform = tf; };
+const words = TL.lines.map(l => { const ws = l.text.split(' '); const tot = ws.reduce((a, w) => a + w.length + 1, 0); let acc = 0; return { l, ws: ws.map(w => { const a = l.start + (l.end - l.start) * acc / tot; acc += w.length + 1; return { w, a }; }) }; });
+words.forEach(c => { c.g = []; let a = 0; c.ws.forEach((w, i) => { if (i + 1 - a >= 4 || /[.!?:]$/.test(w.w) || i === c.ws.length - 1) { c.g.push([a, i + 1]); a = i + 1; } }); });
+const Wd = (id, re) => { const x = words.find(z => z.l.id === id); const w = x.ws.find(w => re.test(w.w)); return w ? w.a : x.l.start; };
+const H = L.hook, F = L.cta, Fm = L.fim;
+const C1 = { start: L.corpo.start }, C2 = { start: Wd('corpo', /digita/), end: L.corpo.end };
+const tGrande = Wd('hook', /mecânico/);
+const tItems = [Wd('corpo', /placa/), Wd('corpo', /peças/), Wd('corpo', /dois/), Wd('fim', /logo/), Wd('fim', /validade/), Wd('fim', /garantia/)];
+const tIsso = Wd('corpo', /isso/), tTudo = Wd('fim', /Cara/);
+
+const W = 1080, Hh = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, Hh); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.domElement.id = 'gl'; document.body.insertBefore(renderer.domElement, $('floor'));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, W / Hh, 0.1, 100);
+scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(3, 5, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xF7931E, 2.0); rim.position.set(-4, -1, -4); scene.add(rim);
+
+// chão
+const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 48), new THREE.MeshStandardMaterial({ color: 0x0b2242, roughness: .9 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -1.6; scene.add(floor);
+// oficina pequena
+function signTex() { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#123E73'; g.fillRect(0, 0, 512, 128); g.fillStyle = '#fff'; g.font = '900 72px Inter'; g.textAlign = 'center'; g.fillText('OFICINA', 256, 92); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function doorTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'); for (let y = 0; y < 256; y += 20) { g.fillStyle = y % 40 ? '#9aa5b1' : '#b8c2cc'; g.fillRect(0, y, 256, 20); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const garage = new THREE.Group();
+const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1, 1.2), new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: .8 })); garage.add(body);
+const roof = new THREE.Mesh(new THREE.CylinderGeometry(.01, 1.15, .5, 4, 1), new THREE.MeshStandardMaterial({ color: 0xF7931E, roughness: .6 })); roof.rotation.y = Math.PI / 4; roof.scale.set(1.05, 1, .78); roof.position.y = .75; garage.add(roof);
+const door = new THREE.Mesh(new THREE.PlaneGeometry(1, .7), new THREE.MeshStandardMaterial({ map: doorTex() })); door.position.set(0, -.15, .601); garage.add(door);
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .3), new THREE.MeshBasicMaterial({ map: signTex() })); sign.position.set(0, .33, .602); garage.add(sign);
+garage.position.set(0, -1.1, 0); scene.add(garage);
+// celular com tela desenhada em canvas (recorte do PDF)
+const imgs = await Promise.all(['../assets/pdf-1.png', '../assets/pdf-2.png'].map(src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; })));
+const sc = document.createElement('canvas'); sc.width = 630; sc.height = 1335; const sg = sc.getContext('2d');
+const screenTex = new THREE.CanvasTexture(sc); screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.anisotropy = 8;
+function drawRegion(pg, x, y, w) { const h = w * 1335 / 630; sg.fillStyle = '#fff'; sg.fillRect(0, 0, 630, 1335); sg.drawImage(imgs[pg], x, y, w, h * (1335 - 110) / 1335, 0, 110, 630, 1335 - 110); screenTex.needsUpdate = true; }
+const phone = new THREE.Group();
+phone.add(new THREE.Mesh(new RoundedBoxGeometry(2.3, 4.7, .24, 8, .28), new THREE.MeshStandardMaterial({ color: 0x15181d, metalness: .6, roughness: .3 })));
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 4.45), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false })); screen.position.z = .125; phone.add(screen);
+const notch = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .4, 4, 12), new THREE.MeshBasicMaterial({ color: 0x0a0a0a })); notch.rotation.z = Math.PI / 2; notch.position.set(0, 2.08, .13); phone.add(notch);
+scene.add(phone);
+const REG = [[0, 0, 0, 1075], [0, 60, 470, 560], [0, 60, 820, 600], [0, 60, 820, 600], [0, 40, 30, 420], [0, 40, 190, 520], [1, 60, 90, 600]];
+let regCur = '';
+
+// posições de câmera por batida (cortes secos = ritmo de mercado)
+const CAMS = [[0, .2, 11, 0, -.6], [2.2, 1.2, 8, 0, -.4], [-2.4, .6, 8.5, 0, -.2], [0, .4, 9.5, 0, 0], [1.8, -.6, 7.8, 0, .1], [-1.6, .9, 7.6, 0, 0]];
+window.renderFrame = (t) => {
+  const beats = [H.start, tGrande, Wd('hook', /profissional/), C1.start, Wd('corpo', /preço/), ...tItems, Wd('corpo', /lança/), Wd('corpo', /minutos/), tIsso, tIsso + 1, Wd('fim', /tua/), tTudo, Wd('fim', /grande/), F.start].sort((a, b) => a - b);
+  let k = 0; for (const b of beats) if (t >= b) k++;
+  const cam = CAMS[k % CAMS.length];
+  const drift = (t - (beats[k - 1] || 0)) * .25;
+  camera.position.set(cam[0] + drift * .3, cam[1], cam[2] - drift * .6); camera.lookAt(cam[3], cam[4], 0);
+  $('flash').style.opacity = pulse(t, tGrande, .25) * .6 + pulse(t, C2.start, .25) * .4 + pulse(t, F.start - .05, .3) * .9;
+
+  // oficina pequena: some quando o orçamento cresce; volta no "tamanho"
+  const gOn = t < H.end + .25 || (t >= C1.start && t < C2.start);
+  garage.visible = gOn; garage.scale.setScalar(gOn ? (t < tGrande ? pop(t, H.start, .35) * .9 : .9) : 0);
+  garage.rotation.y = Math.sin(t * .8) * .4 + (t >= C1.start ? .5 : 0);
+  // celular cresce ("oficina grande") e domina
+  const grow = pop(t, tGrande, .45);
+  const phOn = t >= tGrande && t < F.start;
+  phone.visible = phOn;
+  const inGarage = t >= C1.start && t < C2.start;
+  $('floor').style.opacity = phOn && !inGarage && t > H.end ? 1 : 0; $('floor').style.background = k % 2 ? 'linear-gradient(#0e2c52,#07172c 40%)' : 'linear-gradient(#1b4f8c,#0b2242 45%)';
+  phone.scale.setScalar(phOn ? (inGarage ? .35 : grow * .62) : 0);
+  const inHook = t < H.end + .25;
+  phone.position.set(inGarage ? 1.6 : 0, inGarage ? -.9 : inHook ? -1.3 : .38 + Math.sin(t * 1.2) * .05, inGarage ? .5 : 0);
+  const spin = (t >= tIsso ? ease((t - tIsso) / 1.1) * Math.PI * 2 : 0) + (t >= tTudo ? ease((t - tTudo) / 1.1) * Math.PI * 2 : 0);
+  phone.rotation.set(-.08, (1 - clamp(grow)) * 2.5 - .18 + Math.sin(t * .7) * .1 + spin, .03);
+  // recorte do PDF na tela
+  const ri = t < tItems[0] ? 0 : 1 + tItems.filter(a => t >= a).length - 1;
+  const r = (t >= tIsso && t < tItems[3]) || t >= tTudo ? REG[0] : REG[Math.min(ri, REG.length - 1)];
+  const key2 = r.join(); if (key2 !== regCur) { drawRegion(r[0], r[1], r[2], r[3]); regCur = key2; }
+  renderer.render(scene, camera);
+
+  // textos
+  vis($('w1'), t >= H.start && t < tGrande ? 1 : 0, `scale(${2 - pop(t, H.start)})`);
+  vis($('w2'), t >= tGrande && t < H.end + .25 ? 1 : 0, `scale(${2.2 - 1.2 * pop(t, tGrande, .3)})`);
+  vis($('w3'), t >= tTudo && t < F.start - .1 ? 1 : 0, `scale(${2.2 - 1.2 * pop(t, tTudo, .3)})`);
+  vis($('cli'), t >= C1.start && t < C2.start ? 1 : 0, `scale(${pop(t, C1.start, .3)})`);
+  tItems.forEach((a, i) => vis($('c' + i), t >= a && t < (i === 2 ? tIsso : (tItems[i + 1] ?? tTudo)) ? 1 : 0, `rotate(${i % 2 ? 4 : -4}deg) scale(${pop(t, a, .22)})`));
+  $('banner').style.opacity = t < F.start ? 1 : 0;
+  const e = clamp((t - (F.start - .1)) / .35); vis($('end'), e, `scale(${1.08 - .08 * e})`); $('end').classList.toggle('b', t > F.end + .3); if (t > F.end + .3) $('end').style.transform = `scale(${1 + .04 * Math.sin((t - F.end) * 6)})`;
+  // legenda em blocos de 4 palavras (≤2 linhas), acima da zona da interface
+  { const cap = $('cap'); const skip = ['hook', 'cta'];
+  const cl = [...words].reverse().find(c => t >= c.l.start - .05 && t < c.l.end + .25 && !skip.includes(c.l.id));
+  let ch = null;
+  if (cl) { let wi = cl.ws.findLastIndex(w => t >= w.a); if (wi < 0) wi = 0; const g = cl.g.find(([a, z]) => wi >= a && wi < z); ch = { key: cl.l.id + g[0], ws: cl.ws.slice(g[0], g[1]), end: cl.ws[g[1]] ? cl.ws[g[1]].a : cl.l.end }; }
+  const key = ch ? ch.key : ''; if (key !== cap.dataset.k) { cap.innerHTML = ch ? ch.ws.map(w => `<span>${w.w}</span>`).join(' ') : ''; cap.dataset.k = key; }
+  cap.style.display = ch ? 'block' : 'none';
+  if (ch) ch.ws.forEach((w, i) => { const s = cap.children[i]; s.style.opacity = 1; s.style.transform = `scale(${1 + .12 * pulse(t, w.a, .18)})`; s.classList.toggle('on', t >= w.a && t < (ch.ws[i + 1] ? ch.ws[i + 1].a : ch.end)); }); }
+
+};
+window.ready = true;
+</script>
+</body>
+</html>

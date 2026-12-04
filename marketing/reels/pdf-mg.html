@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Motion graphics genérico: batidas (texto gigante, número, zoom no PDF, celular, cronômetro) guiadas por <peça>/cfg.json + <peça>/voz/timeline.json. Uso: pdf-mg.html?p=atencao -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Display", Inter, sans-serif; color: #fff; background: #0d2a4f; }
+  #bg { position: absolute; inset: 0; }
+  #stage { position: absolute; inset: 0; transform-origin: 50% 40%; }
+  .abs { position: absolute; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  #big { left: 50px; right: 50px; top: 420px; height: 760px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; font-size: 132px; letter-spacing: -4px; line-height: .95; text-transform: uppercase; opacity: 0; }
+  #big .o { color: #F7931E; } #big .g { color: #4ade80; } #big .r { color: #ff3b2f; } #big small { display: block; font-size: .5em; letter-spacing: -2px; margin-top: 20px; }
+  #num { left: 0; right: 0; top: 400px; text-align: center; opacity: 0; }
+  #num b { display: block; font-size: 520px; line-height: .85; font-weight: 900; color: #F7931E; letter-spacing: -20px; }
+  #num span { display: inline-block; margin-top: 30px; background: #fff; color: #123E73; font-weight: 900; font-size: 110px; padding: 10px 50px; border-radius: 999px; letter-spacing: -3px; }
+  #zoom { left: 0; right: 0; top: 0; height: 1230px; overflow: hidden; opacity: 0; background: #fff; border-radius: 0 0 50px 50px; }
+  #zoom img { position: absolute; left: 0; top: 0; width: 1075px; transform-origin: 0 0; }
+  #hl { position: absolute; border: 12px solid #F7931E; border-radius: 26px; box-shadow: 0 0 0 4000px rgba(7,23,44,.45); }
+  #lbl { position: absolute; left: 40px; right: 40px; text-align: center; }
+  #lbl span { display: inline-block; background: #F7931E; color: #fff; font-weight: 900; font-size: 96px; padding: 12px 46px; border-radius: 999px; letter-spacing: -3px; white-space: nowrap; }
+  #phone { left: 200px; top: 560px; width: 680px; height: 1180px; border-radius: 80px; background: #111; padding: 22px; box-shadow: 0 50px 100px rgba(0,0,0,.55); opacity: 0; transform-origin: 50% 0; }
+  #scr { width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #fff; position: relative; }
+  #scr img { width: 100%; display: block; }
+  #ptag { left: 0; right: 0; text-align: center; opacity: 0; }
+  #ptag span { display: inline-block; background: #F7931E; font-weight: 900; font-size: 84px; padding: 12px 44px; border-radius: 999px; letter-spacing: -2px; }
+  #timer { left: 0; right: 0; top: 480px; height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; opacity: 0; }
+  #clock { font-weight: 900; font-size: 330px; letter-spacing: -12px; font-variant-numeric: tabular-nums; color: #F7931E; }
+  #timer p { margin: 0; font-weight: 900; font-size: 110px; letter-spacing: -3px; }
+  #banner { left: 0; right: 0; top: 240px; height: 130px; background: #F7931E; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 74px; letter-spacing: -2px; box-shadow: 0 16px 40px rgba(0,0,0,.35); opacity: 0; }
+  #cap { position: absolute; left: 60px; right: 60px; top: 1290px; text-align: center; font-weight: 900; font-size: 68px; line-height: 1.12; background: rgba(7,23,44,.8); border-radius: 30px; padding: 16px 18px; display: none; }
+  #cap span { display: inline-block; margin: 0 8px; padding: 0 8px; border-radius: 14px; }
+  #cap span.on { background: #F7931E; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; opacity: 0; background: radial-gradient(100% 70% at 50% 40%, #1b4f8c 0%, #0b2242 70%); }
+  #end img { width: 900px; background: #fff; border-radius: 40px; padding: 40px 50px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #end .cta { background: #F7931E; font-weight: 900; font-size: 80px; padding: 34px 70px; border-radius: 999px; letter-spacing: -1px; }
+  #end .price { font-size: 52px; font-weight: 700; text-align: center; line-height: 1.25; } #end .price b { color: #F7931E; font-size: 78px; }
+  #end .handle { color: #C9D6E8; font-size: 52px; font-weight: 800; background: rgba(255,255,255,.08); padding: 18px 44px; border-radius: 999px; }
+  #end.b { background: #F7931E; } #end.b .cta { background: #123E73; } #end.b .price b { color: #123E73; } #end.b .handle { background: #123E73; color: #fff; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+  <div class="abs" id="big"></div>
+  <div class="abs" id="num"><b id="numb"></b><span id="numt"></span></div>
+  <div class="abs" id="phone"><div id="scr"><img id="ph" src="../assets/pdf-1.png" alt=""></div></div>
+  <div class="abs" id="ptag"><span id="ptagt"></span></div>
+  <div class="abs" id="timer"><div id="clock">0:00</div><p id="timert">NO CELULAR</p></div>
+  <div class="abs" id="zoom"><img id="pg1" src="../assets/pdf-1.png" alt=""><img id="pg2" src="../assets/pdf-2.png" alt=""><div id="hl"></div><div id="lbl"><span id="lbltxt"></span></div></div>
+  <div class="abs" id="banner"></div>
+</div>
+<div id="cap"></div>
+<div id="end">
+  <img src="../marca/logo-horizontal.svg" alt="">
+  <div class="cta">Teste grátis 15 dias</div>
+  <div class="price">a partir de <b>R$ 49,90</b>/mês<br>no plano anual</div>
+  <div class="handle" id="handle">@oficinaem_ordem · link na bio</div>
+</div>
+<div id="flash"></div>
+<script type="module">
+const P = new URLSearchParams(location.search).get('p');
+const CFG = await (await fetch(`${P}/cfg.json`)).json();
+const TL = await (await fetch(`${P}/voz/timeline.json`)).json();
+const $ = id => document.getElementById(id);
+if (CFG.cta === 'perfil') $('handle').textContent = '@oficinaem_ordem · link no perfil';
+if (CFG.banner) $('banner').textContent = CFG.banner;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const clamp = x => Math.max(0, Math.min(1, x));
+const back = x => { x = clamp(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const pulse = (t, a, d = .25) => (t < a || t > a + d) ? 0 : Math.sin(Math.PI * (t - a) / d);
+const pop = (t, a, d = .25) => t < a ? 0 : back((t - a) / d);
+const words = TL.lines.map(l => { const ws = l.text.split(' '); const tot = ws.reduce((a, w) => a + w.length + 1, 0); let acc = 0; return { l, ws: ws.map(w => { const a = l.start + (l.end - l.start) * acc / tot; acc += w.length + 1; return { w, a }; }) }; });
+words.forEach(c => { c.g = []; let a = 0; c.ws.forEach((w, i) => { if (i + 1 - a >= 4 || /[.!?:]$/.test(w.w) || i === c.ws.length - 1) { c.g.push([a, i + 1]); a = i + 1; } }); });
+const W = (id, re) => { const x = words.find(z => z.l.id === id); if (!re) return x.l.start; const w = x.ws.find(w => new RegExp(re, 'i').test(w.w)); return w ? w.a : x.l.start; };
+const F = L.cta;
+const beats = CFG.beats.map(b => ({ ...b, a: W(b.line, b.word) - .06 + (b.dt || 0) })).sort((x, y) => x.a - y.a);
+beats.forEach((b, i) => b.z = i + 1 < beats.length ? beats[i + 1].a : F.start - .05);
+// sub-batidas: punch extra a cada 1,1 s dentro de batidas longas (ritmo ≥ 8 trocas/10 s)
+const ticks = []; beats.forEach(b => { ticks.push(b.a); for (let s = b.a + 1.1; s < b.z - .4; s += 1.1) ticks.push(s); }); ticks.push(F.start);
+window.SFX = beats.map(b => ({ t: +b.a.toFixed(3), fx: b.type === 'num' ? 'stamp' : b.type === 'zoom' ? 'whoosh' : b.type === 'timer' ? 'riser' : 'pop' }));
+const hide = ['big', 'num', 'phone', 'ptag', 'timer', 'zoom'];
+
+window.renderFrame = (t) => {
+  let k = 0; for (const s of ticks) if (t >= s) k++;
+  $('stage').style.transform = `scale(${[1, 1.07, 1.0, 1.11, 1.04][k % 5]}) rotate(${k % 2 ? -.6 : .6}deg)`;
+  const bi = beats.findLastIndex(b => t >= b.a);
+  const b = bi >= 0 && t < F.start - .05 ? beats[bi] : null;
+  const pal = b && b.bg ? b.bg : CFG.bg;
+  $('bg').style.background = pal[k % 2];
+  $('flash').style.opacity = (b ? pulse(t, b.a, .12) * .35 : 0) + pulse(t, F.start - .05, .3) * .9;
+  hide.forEach(id => $(id).style.opacity = 0);
+  if (b) {
+    const p = pop(t, b.a, .25);
+    if (b.type === 'big') { const el = $('big'); if (el.dataset.k !== b.text) { el.innerHTML = `<div>${b.text}</div>`; el.dataset.k = b.text; } el.style.opacity = 1; el.style.transform = `scale(${2 - p})`; }
+    if (b.type === 'num') { $('numb').textContent = b.n; $('numt').textContent = b.text; $('num').style.opacity = 1; $('numb').style.transform = `scale(${2.6 - 1.6 * p})`; $('numt').style.transform = `scale(${pop(t, b.a + .2, .25)})`; }
+    if (b.type === 'phone') {
+      $('phone').style.opacity = 1; $('phone').style.transform = `translateY(${(1 - p) * 900}px) rotate(${bi % 2 ? -2 : 2}deg) scale(.6)`;
+      $('ph').style.transform = `translateY(${-clamp((t - b.a) / Math.max(b.z - b.a, .5)) * 380}px)`;
+      if (b.text) { $('ptagt').textContent = b.text; $('ptag').style.top = (CFG.banner ? 400 : 300) + 'px'; $('ptag').style.opacity = 1; $('ptag').style.transform = `rotate(-3deg) scale(${pop(t, b.a + .15, .25)})`; }
+    }
+    if (b.type === 'timer') { $('timer').style.opacity = 1; $('timert').textContent = b.text || 'NO CELULAR'; const s = Math.round(clamp((t - b.a) / 1.4) * 120); $('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('timer').style.transform = `scale(${1 + pulse(t, b.a + 1.4, .3) * .08})`; }
+    if (b.type === 'zoom') {
+      const [x, y, w, h] = b.r, pg = b.pg || 1, cy0 = CFG.banner ? 780 : 720;
+      const s = Math.min(980 / w, 3.0) * (1 + .05 * clamp((t - b.a) / 1));
+      $('zoom').style.opacity = 1; $('zoom').style.transform = `scale(${.92 + .08 * clamp((t - b.a) / .2)})`;
+      $('pg1').style.display = pg === 1 ? 'block' : 'none'; $('pg2').style.display = pg === 2 ? 'block' : 'none';
+      $(pg === 1 ? 'pg1' : 'pg2').style.transform = `translate(${540 - (x + w / 2) * s}px, ${cy0 - (y + h / 2) * s}px) scale(${s})`;
+      const hl = $('hl'); hl.style.left = 540 - w * s / 2 - 20 + 'px'; hl.style.top = cy0 - h * s / 2 - 20 + 'px'; hl.style.width = w * s + 40 + 'px'; hl.style.height = h * s + 40 + 'px';
+      $('lbltxt').textContent = b.text; $('lbl').style.top = (CFG.banner ? 420 : 330) + 'px'; $('lbl').style.transform = `scale(${pop(t, b.a, .2)})`;
+    }
+  }
+  $('banner').style.opacity = CFG.banner && t < F.start - .05 ? 1 : 0;
+  $('banner').style.transform = `scaleY(${pop(t, .05, .25)})`;
+  const e = clamp((t - (F.start - .1)) / .35); $('end').style.opacity = e; $('end').style.transform = `scale(${1.08 - .08 * e})`;
+  $('end').classList.toggle('b', t > F.end + .3); if (t > F.end + .3) $('end').style.transform = `scale(${1 + .04 * Math.sin((t - F.end) * 6)})`;
+  // legenda em blocos de 4 palavras, acima da zona da interface
+  { const cap = $('cap'); const skip = CFG.skipCap || ['cta'];
+  const cl = [...words].reverse().find(c => t >= c.l.start - .05 && t < c.l.end + .25 && !skip.includes(c.l.id));
+  let ch = null;
+  if (cl) { let wi = cl.ws.findLastIndex(w => t >= w.a); if (wi < 0) wi = 0; const g = cl.g.find(([a, z]) => wi >= a && wi < z); ch = { key: cl.l.id + g[0], ws: cl.ws.slice(g[0], g[1]), end: cl.ws[g[1]] ? cl.ws[g[1]].a : cl.l.end }; }
+  const key = ch ? ch.key : ''; if (key !== cap.dataset.k) { cap.innerHTML = ch ? ch.ws.map(w => `<span>${w.w}</span>`).join(' ') : ''; cap.dataset.k = key; }
+  cap.style.display = ch ? 'block' : 'none';
+  if (ch) ch.ws.forEach((w, i) => { const s = cap.children[i]; s.style.transform = `scale(${1 + .12 * pulse(t, w.a, .18)})`; s.classList.toggle('on', t >= w.a && t < (ch.ws[i + 1] ? ch.ws[i + 1].a : ch.end)); }); }
+};
+window.ready = true;
+</script>
+</body>
+</html>
