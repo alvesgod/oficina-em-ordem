@@ -7,7 +7,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Display", Inter, sans-serif; color: #fff; background: #0d2a4f; }
   #bg { position: absolute; inset: 0; }
-  #stage { position: absolute; inset: 0; transform-origin: 50% 40%; }
+  #stage { position: absolute; inset: 0; transform-origin: 50% 50%; }
   .abs { position: absolute; }
   .layer { position: absolute; inset: 0; opacity: 0; }
   #big { left: 50px; right: 50px; top: 420px; height: 760px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; font-size: 132px; letter-spacing: -4px; line-height: .95; text-transform: uppercase; opacity: 0; }
@@ -15,12 +15,12 @@
   #num { left: 0; right: 0; top: 400px; text-align: center; opacity: 0; }
   #num b { display: block; font-size: 520px; line-height: .85; font-weight: 900; color: #F7931E; letter-spacing: -20px; }
   #num span { display: inline-block; margin-top: 30px; background: #fff; color: #123E73; font-weight: 900; font-size: 110px; padding: 10px 50px; border-radius: 999px; letter-spacing: -3px; }
-  #zoom { left: 0; right: 0; top: 0; height: 1230px; overflow: hidden; opacity: 0; background: #fff; border-radius: 0 0 50px 50px; }
+  #zoom { left: 30px; right: 30px; top: 280px; height: 950px; border-radius: 40px; overflow: hidden; opacity: 0; background: #fff; border-radius: 0 0 50px 50px; }
   #zoom img { position: absolute; left: 0; top: 0; width: 1075px; transform-origin: 0 0; }
   #hl { position: absolute; border: 12px solid #F7931E; border-radius: 26px; box-shadow: 0 0 0 4000px rgba(7,23,44,.45); }
   #lbl { position: absolute; left: 40px; right: 40px; text-align: center; }
   #lbl span { display: inline-block; background: #F7931E; color: #fff; font-weight: 900; font-size: 96px; padding: 12px 46px; border-radius: 999px; letter-spacing: -3px; white-space: nowrap; }
-  #phone { left: 200px; top: 560px; width: 680px; height: 1180px; border-radius: 80px; background: #111; padding: 22px; box-shadow: 0 50px 100px rgba(0,0,0,.55); opacity: 0; transform-origin: 50% 0; }
+  #phone { left: 200px; top: 540px; width: 680px; height: 1180px; border-radius: 80px; background: #111; padding: 22px; box-shadow: 0 50px 100px rgba(0,0,0,.55); opacity: 0; transform-origin: 50% 0; }
   #scr { width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #fff; position: relative; }
   #scr img { width: 100%; display: block; }
   #ptag { left: 0; right: 0; text-align: center; opacity: 0; }
@@ -50,8 +50,8 @@
   <div class="abs" id="ptag"><span id="ptagt"></span></div>
   <div class="abs" id="timer"><div id="clock">0:00</div><p id="timert">NO CELULAR</p></div>
   <div class="abs" id="zoom"><img id="pg1" src="../assets/pdf-1.png" alt=""><img id="pg2" src="../assets/pdf-2.png" alt=""><div id="hl"></div><div id="lbl"><span id="lbltxt"></span></div></div>
-  <div class="abs" id="banner"></div>
 </div>
+<div class="abs" id="banner"></div>
 <div id="cap"></div>
 <div id="end">
   <img src="../marca/logo-horizontal.svg" alt="">
@@ -77,6 +77,7 @@ words.forEach(c => { c.g = []; let a = 0; c.ws.forEach((w, i) => { if (i + 1 - a
 const W = (id, re) => { const x = words.find(z => z.l.id === id); if (!re) return x.l.start; const w = x.ws.find(w => new RegExp(re, 'i').test(w.w)); return w ? w.a : x.l.start; };
 const F = L.cta;
 const beats = CFG.beats.map(b => ({ ...b, a: W(b.line, b.word) - .06 + (b.dt || 0) })).sort((x, y) => x.a - y.a);
+beats[0].a = 0;
 beats.forEach((b, i) => b.z = i + 1 < beats.length ? beats[i + 1].a : F.start - .05);
 // sub-batidas: punch extra a cada 1,1 s dentro de batidas longas (ritmo ≥ 8 trocas/10 s)
 const ticks = []; beats.forEach(b => { ticks.push(b.a); for (let s = b.a + 1.1; s < b.z - .4; s += 1.1) ticks.push(s); }); ticks.push(F.start);
@@ -85,7 +86,7 @@ const hide = ['big', 'num', 'phone', 'ptag', 'timer', 'zoom'];
 
 window.renderFrame = (t) => {
   let k = 0; for (const s of ticks) if (t >= s) k++;
-  $('stage').style.transform = `scale(${[1, 1.07, 1.0, 1.11, 1.04][k % 5]}) rotate(${k % 2 ? -.6 : .6}deg)`;
+  $('stage').style.transform = `scale(${[1, 1.05, 1.0, 1.07, 1.03][k % 5]}) rotate(${k % 2 ? -.6 : .6}deg)`;
   const bi = beats.findLastIndex(b => t >= b.a);
   const b = bi >= 0 && t < F.start - .05 ? beats[bi] : null;
   const pal = b && b.bg ? b.bg : CFG.bg;
@@ -94,7 +95,7 @@ window.renderFrame = (t) => {
   hide.forEach(id => $(id).style.opacity = 0);
   if (b) {
     const p = pop(t, b.a, .25);
-    if (b.type === 'big') { const el = $('big'); if (el.dataset.k !== b.text) { el.innerHTML = `<div>${b.text}</div>`; el.dataset.k = b.text; } el.style.opacity = 1; el.style.transform = `scale(${2 - p})`; }
+    if (b.type === 'big') { const el = $('big'); if (el.dataset.k !== b.text) { el.innerHTML = `<div>${b.text}</div>`; el.dataset.k = b.text; } el.style.opacity = 1; el.style.transform = `scale(${bi === 0 ? 1 + .06 * (1 - p) : 2 - p})`; }
     if (b.type === 'num') { $('numb').textContent = b.n; $('numt').textContent = b.text; $('num').style.opacity = 1; $('numb').style.transform = `scale(${2.6 - 1.6 * p})`; $('numt').style.transform = `scale(${pop(t, b.a + .2, .25)})`; }
     if (b.type === 'phone') {
       $('phone').style.opacity = 1; $('phone').style.transform = `translateY(${(1 - p) * 900}px) rotate(${bi % 2 ? -2 : 2}deg) scale(.6)`;
@@ -103,17 +104,18 @@ window.renderFrame = (t) => {
     }
     if (b.type === 'timer') { $('timer').style.opacity = 1; $('timert').textContent = b.text || 'NO CELULAR'; const s = Math.round(clamp((t - b.a) / 1.4) * 120); $('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('timer').style.transform = `scale(${1 + pulse(t, b.a + 1.4, .3) * .08})`; }
     if (b.type === 'zoom') {
-      const [x, y, w, h] = b.r, pg = b.pg || 1, cy0 = CFG.banner ? 780 : 720;
-      const s = Math.min(980 / w, 3.0) * (1 + .05 * clamp((t - b.a) / 1));
+      const [x, y, w, h] = b.r, pg = b.pg || 1, top0 = CFG.banner ? 390 : 280, cy0 = (1230 - top0) / 2 + 50;
+      $('zoom').style.top = top0 + 'px'; $('zoom').style.height = (1230 - top0) + 'px';
+      const s = Math.min(940 / w, 3.0) * (1 + .05 * clamp((t - b.a) / 1));
       $('zoom').style.opacity = 1; $('zoom').style.transform = `scale(${.92 + .08 * clamp((t - b.a) / .2)})`;
       $('pg1').style.display = pg === 1 ? 'block' : 'none'; $('pg2').style.display = pg === 2 ? 'block' : 'none';
-      $(pg === 1 ? 'pg1' : 'pg2').style.transform = `translate(${540 - (x + w / 2) * s}px, ${cy0 - (y + h / 2) * s}px) scale(${s})`;
-      const hl = $('hl'); hl.style.left = 540 - w * s / 2 - 20 + 'px'; hl.style.top = cy0 - h * s / 2 - 20 + 'px'; hl.style.width = w * s + 40 + 'px'; hl.style.height = h * s + 40 + 'px';
-      $('lbltxt').textContent = b.text; $('lbl').style.top = (CFG.banner ? 420 : 330) + 'px'; $('lbl').style.transform = `scale(${pop(t, b.a, .2)})`;
+      $(pg === 1 ? 'pg1' : 'pg2').style.transform = `translate(${510 - (x + w / 2) * s}px, ${cy0 - (y + h / 2) * s}px) scale(${s})`;
+      const hl = $('hl'); hl.style.left = 510 - w * s / 2 - 20 + 'px'; hl.style.top = cy0 - h * s / 2 - 20 + 'px'; hl.style.width = w * s + 40 + 'px'; hl.style.height = h * s + 40 + 'px';
+      $('lbltxt').textContent = b.text; $('lbl').style.top = '24px'; $('lbl').style.transform = `scale(${pop(t, b.a, .2)})`;
     }
   }
   $('banner').style.opacity = CFG.banner && t < F.start - .05 ? 1 : 0;
-  $('banner').style.transform = `scaleY(${pop(t, .05, .25)})`;
+  
   const e = clamp((t - (F.start - .1)) / .35); $('end').style.opacity = e; $('end').style.transform = `scale(${1.08 - .08 * e})`;
   $('end').classList.toggle('b', t > F.end + .3); if (t > F.end + .3) $('end').style.transform = `scale(${1 + .04 * Math.sin((t - F.end) * 6)})`;
   // legenda em blocos de 4 palavras, acima da zona da interface

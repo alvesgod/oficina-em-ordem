@@ -6,7 +6,7 @@
  "cortes": 4,
  "primeiro_corte_s": 0.67,
  "cortes_por_10s": 2.2,
- "maior_trecho_sem_corte_s": 6.0,
+ "maior_trecho_sem_corte_s": 5.97,
  "tem_audio": true,
  "mudancas_visuais": 15,
  "mudancas_por_10s": 8.2,

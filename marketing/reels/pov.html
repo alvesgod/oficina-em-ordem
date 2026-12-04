@@ -109,7 +109,7 @@ let regCur = '';
 // posições de câmera por batida (cortes secos = ritmo de mercado)
 const CAMS = [[0, .2, 11, 0, -.6], [2.2, 1.2, 8, 0, -.4], [-2.4, .6, 8.5, 0, -.2], [0, .4, 9.5, 0, 0], [1.8, -.6, 7.8, 0, .1], [-1.6, .9, 7.6, 0, 0]];
 window.renderFrame = (t) => {
-  const beats = [H.start, tGrande, Wd('hook', /profissional/), C1.start, Wd('corpo', /preço/), ...tItems, Wd('corpo', /lança/), Wd('corpo', /minutos/), tIsso, tIsso + 1, Wd('fim', /tua/), tTudo, Wd('fim', /grande/), F.start].sort((a, b) => a - b);
+  const beats = [H.start, tGrande, Wd('hook', /profissional/), C1.start, Wd('corpo', /preço/), ...tItems, Wd('corpo', /lança/), Wd('corpo', /minutos/), tIsso, tIsso + 1, Wd('fim', /tua/), tTudo, Wd('fim', /grande/), tTudo + .55, tTudo + 1.1, F.start].sort((a, b) => a - b);
   let k = 0; for (const b of beats) if (t >= b) k++;
   const cam = CAMS[k % CAMS.length];
   const drift = (t - (beats[k - 1] || 0)) * .25;
@@ -122,7 +122,7 @@ window.renderFrame = (t) => {
   garage.rotation.y = Math.sin(t * .8) * .4 + (t >= C1.start ? .5 : 0);
   // celular cresce ("oficina grande") e domina
   const grow = pop(t, tGrande, .45);
-  const phOn = t >= tGrande && t < F.start;
+  const phOn = t >= tGrande && t < tTudo - .05;
   phone.visible = phOn;
   const inGarage = t >= C1.start && t < C2.start;
   $('floor').style.opacity = phOn && !inGarage && t > H.end ? 1 : 0; $('floor').style.background = k % 2 ? 'linear-gradient(#0e2c52,#07172c 40%)' : 'linear-gradient(#1b4f8c,#0b2242 45%)';
@@ -138,9 +138,10 @@ window.renderFrame = (t) => {
   renderer.render(scene, camera);
 
   // textos
-  vis($('w1'), t >= H.start && t < tGrande ? 1 : 0, `scale(${2 - pop(t, H.start)})`);
+  vis($('w1'), t < tGrande ? 1 : 0, `scale(${2 - pop(t, 0)})`);
   vis($('w2'), t >= tGrande && t < H.end + .25 ? 1 : 0, `scale(${2.2 - 1.2 * pop(t, tGrande, .3)})`);
   vis($('w3'), t >= tTudo && t < F.start - .1 ? 1 : 0, `scale(${2.2 - 1.2 * pop(t, tTudo, .3)})`);
+  $('bg').style.background = t >= tTudo && t < F.start ? (k % 2 ? '#1f7a4d' : '#06301c') : '';
   vis($('cli'), t >= C1.start && t < C2.start ? 1 : 0, `scale(${pop(t, C1.start, .3)})`);
   tItems.forEach((a, i) => vis($('c' + i), t >= a && t < (i === 2 ? tIsso : (tItems[i + 1] ?? tTudo)) ? 1 : 0, `rotate(${i % 2 ? 4 : -4}deg) scale(${pop(t, a, .22)})`));
   $('banner').style.opacity = t < F.start ? 1 : 0;

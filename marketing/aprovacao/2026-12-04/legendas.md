@@ -9,10 +9,10 @@ No Oficina em Ordem, as três já saem no PDF, com a sua logo.
 
 ## 2. Olha o orçamento que seu cliente recebe
 **TikTok (olha-tt.mp4) — 12h10**
-Olha o orçamento que seu cliente recebe 👀 Teste grátis 15 dias, link no perfil.
+Olha o orçamento que seu cliente recebe 👀 Teste grátis 15 dias, sem cartão. Link no perfil.
 #mecanico #oficinamecanica #orcamento #mecanicobrasil
 
 ## 3. POV: mecânico com orçamento profissional
 **TikTok (pov-tt.mp4) — 19h30**
-POV: você é o mecânico com orçamento profissional 🔧 Teste grátis 15 dias, link no perfil.
+POV: você é o mecânico com orçamento profissional 🔧 Teste grátis 15 dias, sem cartão. Link no perfil.
 #pov #mecanico #oficinamecanica #orcamento
