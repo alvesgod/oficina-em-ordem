@@ -51,5 +51,14 @@
     "site": "https://oficinaemordem.lovable.app",
     "bio_instagram": "https://oficinaemordem.lovable.app/?utm_source=instagram&utm_medium=bio",
     "bio_tiktok": "https://oficinaemordem.lovable.app/?utm_source=tiktok&utm_medium=bio"
+  },
+  "pacote_2026-12-04": {
+    "status": "aguardando_dono",
+    "pecas": [
+      "atencao-ig",
+      "olha-tt",
+      "pov-tt"
+    ],
+    "supervisor": "APROVADO rodada 2"
   }
 }

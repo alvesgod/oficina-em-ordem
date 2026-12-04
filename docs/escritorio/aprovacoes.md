@@ -30,3 +30,7 @@
 | 03/12 | e-mails de autenticação (auth-templates.json) | v2 | APROVADO | 90 | pronto; Supabase só aceita templates com SMTP próprio → aplicar junto com o domínio; site_url corrigido |
 | 04/12 | vídeos pacote 04/12 (atenção IG, olha TT, POV TT) | v1 | VOLTAR | 82–84 | faixa subindo no topo, PDF no topo/encostando na legenda, título sobre o celular, gancho só em 0,5 s → v2 feita |
 | 04/12 | legendas.md pacote 04/12 | v1 | APROVADO | 86 | "sem cartão" nos TikToks aplicado |
+| 04/12 | atencao-ig.mp4 | v2 | APROVADO | 92 | — |
+| 04/12 | olha-tt.mp4 | v2 | APROVADO | 90 | — |
+| 04/12 | pov-tt.mp4 | v2 | APROVADO | 88 | — |
+| 04/12 | pacote 04/12 | – | ENVIADO AO DONO | – | aguardando "aprovado" |
