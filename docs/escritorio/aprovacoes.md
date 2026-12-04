@@ -34,3 +34,4 @@
 | 04/12 | olha-tt.mp4 | v2 | APROVADO | 90 | — |
 | 04/12 | pov-tt.mp4 | v2 | APROVADO | 88 | — |
 | 04/12 | pacote 04/12 | – | ENVIADO AO DONO | – | aguardando "aprovado" |
+| 04/12 | oficina-grande-ig.mp4 (pacote 03/12) | v3 | PUBLICADO | – | 12h11 instagram.com/reel/Dgh_tpuBUbz |
