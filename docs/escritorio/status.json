@@ -62,5 +62,9 @@
   "pacote_2026-12-05": {
     "status": "nao_produzido",
     "motivo": "pacote 04/12 aprovado pelo supervisor ainda sem resposta do dono; evitar fila de vídeos não postados"
+  },
+  "pacote_2026-12-06": {
+    "status": "nao_produzido",
+    "motivo": "pacote 04/12 ainda sem resposta do dono"
   }
 }
