@@ -74,5 +74,10 @@
   "pacote_2026-12-08": {
     "status": "nao_produzido",
     "motivo": "pacote 04/12 ainda sem resposta do dono"
+  },
+  "operacao": {
+    "status": "PAUSADO pelo dono em 10/12",
+    "pacote_da_manha": "desativado (trig_017gAuvKigGqjMBcvnVTeDpK)",
+    "postagens_agendadas": "nenhuma"
   }
 }
